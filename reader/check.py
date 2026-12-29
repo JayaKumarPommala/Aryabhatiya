@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===88')
-    assert page.locator('#commentRows .studyCard').count()==88
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===100')
+    assert page.locator('#commentRows .studyCard').count()==100
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -149,6 +149,35 @@ def run(browser,width):
     assert all(any(name in entry['title'] for entry in history) for name in ('Haridatta','Parameśvara','Saha and Lahiri'))
     sky=exported['sky']
     assert sky['scan']['days']==56354196 and sky['control_day']==sky['control']['elapsed']
+    go('commentary-recent')
+    assert page.locator('#commentRows .studyCard').count()==12
+    assert page.locator('#recentRows button').count()==10
+    page.select_option('#recentFilter','all')
+    assert page.locator('#recentRows button').count()==49
+    page.select_option('#recentFilter','extra')
+    assert page.locator('#recentRows button').count()==2
+    page.select_option('#recentYear','2025')
+    assert page.locator('#recentTrace').is_hidden()
+    page.select_option('#recentYear','2026')
+    page.locator('#recentRows button').last.click()
+    assert 'total · sunlit' in page.locator('#recentTrace').inner_text()
+    page.select_option('#recentFilter','paired')
+    assert '0.090′' in page.locator('#recentTrace').inner_text()
+    page.locator('#recentRows button').last.click()
+    assert '2026-08-27 23:32:51' in page.locator('#recentTrace').inner_text()
+    page.evaluate("all('#commentIntro details').forEach(n=>n.open=true)")
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.fill('#commentQuery','LE09706')
+    assert page.locator('#commentRows .studyCard').count()==1
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    saved=json.loads(dl.value.path().read_text())
+    assert saved['entries'][0]['eclipse']['nasa']['id']=='LE09706'
+    assert len(saved['recent']['rows'])==49
+    for ev in saved['recent']['rows']:
+        if ev['site'] or (ev['body']=='LE' and ev['kind']):
+            kind=page.evaluate("""e=>eclipses(e.ahargana-.5,1,...(e.site||[0,0]))[0]?.kind""",ev)
+            assert kind==ev['kind'],(ev['k'],kind)
     go('commentary-history')
     assert page.locator('#commentRows .studyCard').count()==8
     assert '45 of 45' in page.locator('#commentIntro').inner_text()
@@ -184,6 +213,8 @@ def run(browser,width):
         page.click('#export')
     logged=json.loads(dl.value.path().read_text())['historyLog']
     assert all(row['utc'] and row['session'] for row in logged)
+    assert any(row['stage']=='commentary.recentScan' for row in logged)
+    assert max(abs(row['data']['phase_residual_deg']) for row in logged if row['stage']=='commentary.recentCase')<1e-6
     assert any(row['stage']=='commentary.history' for row in logged)
     assert any(row['stage']=='commentary.originFilter' and row['data']['mode']=='nights' for row in logged)
     assert any(row['stage']=='commentary.skySearch' for row in logged)

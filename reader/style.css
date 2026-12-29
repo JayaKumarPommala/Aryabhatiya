@@ -64,3 +64,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 13px
 #skyAngles th,#skyAngles td{white-space:nowrap}
 .angleTrack{position:relative;height:16px;min-width:125px;background:linear-gradient(to right,var(--wash) 49.6%,#819382 49.6% 50.4%,var(--wash) 50.4%);border-radius:4px}
 .angleTrack span{position:absolute;top:3px;height:10px;border-radius:2px}
+
+#recentRows button{white-space:nowrap;font-variant-numeric:tabular-nums;padding:5px 8px}
+#recentRows button[aria-pressed=true]{background:var(--ink);color:white}
+#recentTrace{scroll-margin-top:28px}
+#recentTrace td{overflow-wrap:anywhere}

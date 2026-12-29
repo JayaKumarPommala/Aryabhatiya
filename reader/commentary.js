@@ -1,5 +1,5 @@
 // Register only reviewed findings. The original text is read from the same ranges as the verses.
-const commentPages=new Set(['commentaries','commentary-index','bhaskara','somesvara','commentary-issues','commentary-sky','commentary-history','commentary-phases','commentary-epoch','commentary-checks'])
+const commentPages=new Set(['commentaries','commentary-index','bhaskara','somesvara','commentary-issues','commentary-sky','commentary-history','commentary-recent','commentary-phases','commentary-epoch','commentary-checks'])
 const writers=['Bhāskara I','Someśvara']
 const writer=r=>writers[Number(r.commentaryStart>=6407)]
 const studySource='https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_AryabhaTa-AryabhaTIya-comm.htm'
@@ -17,6 +17,91 @@ finding('Discrepancy','No common Kali day from the seven positions','For 28 Dece
 finding('Calculation','The weekday narrows the search','Monday requires three elapsed days modulo seven from Friday. With the model clock fixed, the smallest maximum angular error among 56,354,196 days is 3.089°. Relaxing the limit to 10° admits 19 choices.','1.4 1.5 3.5','sky','commentary-sky')
 finding('Discrepancy','Check of the eclipse-derived count','The eclipse count of 1,872,937 was withheld until the search finished. At that count Saturn differs from the input by −10.34° relative to the Sun. The result leaves the calendar evidence conditional.','1.3 1.5 3.22 3.23','sky epoch','commentary-epoch')
 finding('Calculation','Why recovering a generated position is circular','The search recovered synthetic day 12,345,678 even after rotating all seven longitudes by 37°. This tests the inverse calculation. Using the atlas’s own dated positions would put its stored epoch into the input.','1.3 1.4 1.5 3.17','sky checks','commentary-sky')
+const recent=audit.recent
+const eventRows=recent.rows.filter(r=>r.status!=='neither')
+const utcLabel=s=>s.replace('T',' ')
+const minuteLabel=x=>(x<0?'−':'+')+fx(Math.abs(x),1)+' min'
+const bodyLabel=r=>r.body==='SE'?'Solar':'Lunar'
+const dayLabel=r=>(r.nasa?.maximum_ut||r.closest_ut).slice(0,10)
+const outcome=r=>({miss:'Missed',paired:'Different type',extra:'Extra',neither:'No eclipse'})[r.status]
+function recentFinding(r){
+ const body=bodyLabel(r)
+ const model=r.kind||'no overlap'
+ const title=dayLabel(r)+' · '+body+' · '+(r.nasa?.id||'extra prediction')
+ const ref=r.nasa?'NASA lists a '+r.nasa.kind+' eclipse. ':'NASA lists no eclipse for this new Moon. '
+ const result=r.status==='miss'?
+  'The model misses contact by '+fx(r.clearance,2)+'′ '+(r.body==='SE'?'even allowing for parallax.':'at the edge of the umbra.'):
+  'The model gives '+model+' at '+utcLabel(r.local_or_umbral_peak)+' UT'+(r.site?' at a sunlit test location.':'.')
+ const local=r.reference_site?' At the rounded NASA coordinates '+(r.reference_site.kind?'the modeled contacts and maximum fall below the horizon.':'the model has no contact.'):''
+ const inner=r.kind==='partial'&&r.body==='LE'?' Totality falls short by '+fx(r.inner_gap,3)+'′.':''
+ finding('Discrepancy',title,ref+result+local+inner,r.body==='SE'?'1.7 4.3 4.33 4.34 4.37 4.38 4.41 4.47':'1.7 4.3 4.37 4.39 4.40 4.41 4.42','recent','commentary-recent')
+ register[register.length-1].eclipse=r
+}
+finding('Calculation','From Kali zero through 28 December 2026','The unbroken phase count gives 63,423 new moons and 63,424 full moons. At the mean origin, the corrected Sun and Moon already differ. The first positive alignment is a full moon. NASA enters only after prediction.','1.3 1.4 1.5 3.5 3.22 3.23 3.24','recent','commentary-recent')
+finding('Discrepancy','All 49 lunar phases arrive early in 2025–2026','The true conjunctions and oppositions precede NASA’s phase times by 79 to 379 minutes. Four of eight eclipses have a counterpart. Two more solar predictions have no NASA eclipse. The Earth-centre search alone misses these two.','1.3 1.4 4.3 4.33 4.34 4.37 4.38','recent','commentary-recent')
+eventRows.forEach(recentFinding)
+
+function recentPanel(){
+ const {sources:s,scan:run,counts:n}=recent
+ return `<p>From mean dawn on 18 February 3102 BCE (Julian) through 28 December 2026 UT. The frozen engine starts at Kali zero and advances without resetting the Sun, Moon or node. NASA supplies the comparison after the scan.</p>
+ <div class="stats">${[[8,'NASA eclipses'],[n.paired,'Same lunar cycle'],[n.miss,'Missed'],[n.extra,'Extra solar']].map(([v,t])=>`<div class="box"><strong>${v}</strong>${t}</div>`).join('')}</div>
+ <div class="box"><h3>Which eclipses did the model reproduce?</h3>
+ <p>Four predictions fall in the correct lunar cycle. All four differ in type when the model includes solar parallax. No visible solar contact was recovered at NASA’s four rounded locations of greatest eclipse.</p>
+ <div class="tools"><label>Year <select id="recentYear"><option value="">Both</option><option>2025</option><option>2026</option></select></label>
+ <label>Show <select id="recentFilter"><option value="events">Eclipses and extras</option><option value="paired">Same lunar cycle</option><option value="miss">Missed</option><option value="extra">Extra predictions</option><option value="all">All new and full moons</option></select></label></div>
+ <div id="recentRows"></div>
+ <p>Choose a date for the calculation. The table uses NASA’s date when available and the model’s date for extras. Lunar types refer to the umbra. Solar types use a test observer on Earth. The geocentric result is shown separately below.</p></div>
+ <div id="recentTrace" class="box" aria-live="polite"></div>
+ <details class="box"><summary>How the scan and comparisons work</summary>
+ <p>Every half-cycle starts from k × 1,577,917,500 / (2 × 53,433,336) elapsed days. The engine solves for the corrected 0° or 180° angle. It reached ${fmt(run.total.new)} new and ${fmt(run.total.full)} full moons. The final two years include 49 phases through the cutoff. All 49 occur earlier than the NASA phase times.</p>
+ <p>Solar parallax can bring two discs into contact at one location while they are separated at Earth’s centre. We screen the whole projected Earth, then require actual model contact above the horizon at a calculated test site. This gives a location for verification, not a reconstructed path. For the Moon, the comparison covers umbral events only.</p>
+ <p>Greatest eclipse uses the catalogue’s dynamical time minus its listed ΔT. Phase times already use UT. A pair refers to one new or full moon even if the date crosses midnight.</p>
+ ${a(s.SE,'NASA solar')} · ${a(s.LE,'NASA lunar')} · ${a(s.PH,'NASA phases')} · ${a(repo+'docs/RECENT.md','Method and checks')} · ${a(repo+'validation/recent.json','All records')}</details>`
+}
+function initRecent(){
+ function trace(r){
+  const site=r.site, loc=r.reference_site, solar=r.body==='SE'
+  const angle=delta(planet(1,r.ahargana).lon-planet(0,r.ahargana).lon-(solar?0:180))
+  const signed=v=>(v<0?'−':'+')+fx(Math.abs(v),3)+'′'
+  const eventTime=r.nasa?utcLabel(r.nasa.maximum_ut):'No event'
+  const peak=solar?r.closest_ut:r.local_or_umbral_peak
+  const parts=[
+   ['Kali day at phase',fx(r.ahargana,6)],['Moon latitude at phase',fx(r.latitude,4)+'°'],['Ascending node',fx(r.node,4)+'°'],
+   ['NASA '+(solar?'new':'full')+' moon',utcLabel(r.nasa_phase)],['Model phase',utcLabel(r.phase_ut)],['Phase difference',minuteLabel(r.phase_error_min)],
+   ['NASA greatest eclipse',eventTime],['Earth-centre overlap',r.geocentric||'None'],
+   [solar?'Gap allowing maximum parallax':'Gap to umbral contact',signed(r.clearance)]]
+  if(r.kind)parts.push([solar?'Closest shadow axis':'Model umbral maximum',utcLabel(peak)])
+  if(r.timing_min!==undefined)parts.push([solar?'Axis time minus greatest':'Maximum minus greatest',minuteLabel(r.timing_min)])
+  if(r.inner_gap!==undefined)parts.push(['Gap to totality',signed(r.inner_gap)])
+  if(loc)parts.push(['NASA latitude, east longitude',r.nasa.site.join('°, ')+'°'],['Model at NASA location',loc.kind?'Below horizon':'No contact'],['Local gap',signed(loc.clearance)])
+  if(site)parts.push(['Test latitude, east longitude',site.join('°, ')+'°'],['Model at test location',r.kind+' · sunlit'])
+  $('recentTrace').innerHTML=`<h3>${dayLabel(r)} · ${bodyLabel(r)} · ${r.nasa?.id||outcome(r)}</h3>
+   <p>All times use UT. A positive gap means separation and a negative gap means overlap. A negative time difference means the model is early.</p>
+   ${table(['Quantity','Result'],parts)}
+   ${r.contacts?'<h4>'+(solar?'Test location':'Umbral')+' contacts</h4>'+table(['Stage','UT'],r.contacts.map(v=>[v.contact,utcLabel(v.ut)])):''}
+   <small>Phase index ${r.k} · Browser check of the phase angle · ${Math.abs(angle).toExponential(2)}° from target</small>`
+  log('commentary.recentCase',{record:r,phase_residual_deg:angle})
+ }
+ function render(){
+  const year=$('recentYear').value,filter=$('recentFilter').value
+  const chosen=recent.rows.filter(r=>dayLabel(r).startsWith(year)&&(filter==='all'||(filter==='events'?r.status!=='neither':r.status===filter)))
+  $('recentRows').innerHTML=chosen.length?table(['UT date','Body','NASA','Model','Result'],chosen.map(r=>[
+   `<button type="button" data-k="${r.k}">${dayLabel(r)}</button>`,bodyLabel(r),r.nasa?.kind||'—',r.kind||'—',outcome(r)])):'<p>No events for this selection.</p>'
+  $('recentTrace').hidden=!chosen.length
+  const buttons=all('#recentRows button')
+  function choose(i){
+   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+   trace(chosen[i])
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>{choose(i);$('recentTrace').scrollIntoView({block:'start'})})
+  if(chosen.length)choose(0)
+  log('commentary.recentFilter',{year,filter,count:chosen.length})
+ }
+ $('recentFilter').onchange=$('recentYear').onchange=render
+ log('commentary.recentScan',{source:'validation/recent.json',verses:['1.3','1.5','4.3','4.33','4.37','4.40','4.41'],scan:recent.scan,counts:recent.counts})
+ render()
+}
+
 function historyNote(title,summary,refs,label,url){
  finding('Historical evidence',title,summary,refs,'sky history','commentary-history')
  register[register.length-1].source={label,url}
@@ -257,14 +342,14 @@ const studyNotes=r=>register.filter(f=>f.refs.includes(r.id))
 const noteMarkup=f=>`<div class="studyCard"><b>${f.kind}${f.basis?' · '+f.basis:''}</b><h3>${f.title}</h3><p>${f.summary}</p>${f.source?a(f.source.url,f.source.label):''}${phaseMarkup(f)}${reviewMarkup(f.review)}<div class="citations">${refsFor(f.refs)}${f.related?`<a href="#${f.related}">${routeName(f.related)} →</a>`:''}</div></div>`
 const labels={
  'commentaries':'All findings','commentary-index':'Verse-by-verse index',bhaskara:writers[0],somesvara:writers[1],
- 'commentary-history':'Kali day zero and corrections','commentary-sky':'Planetary backtracking','commentary-phases':'Eclipse phase audit','commentary-checks':'Mathematical checks','commentary-epoch':'Kali epoch evidence','commentary-issues':'Variants & open questions'
+ 'commentary-recent':'NASA eclipses · 2025–2026','commentary-history':'Kali day zero and corrections','commentary-sky':'Planetary backtracking','commentary-phases':'Eclipse phase audit','commentary-checks':'Mathematical checks','commentary-epoch':'Kali epoch evidence','commentary-issues':'Variants & open questions'
 }
 const introCopy={
  'commentaries':`<div class="grid studyAuthors"><a href="#bhaskara" class="box"><b>I.1 – IV.5</b><h3>Bhāskara I</h3>76 verses · 75 passages →</a><a href="#somesvara" class="box"><b>IV.6 – IV.50</b><h3>Someśvara</h3>45 verses · 45 passages →</a></div><p>Choose a verse number to read its original Sanskrit commentary alongside the English explanation. The register separates commentary readings, calculations, historical evidence and open questions. <a href="#commentary-index">Browse all 121 verses →</a> · <a href="#commentary-issues">Review all 22 variants and questions →</a> · <a href="#commentary-phases">Three eclipse phases →</a> · <a href="#commentary-sky">Planetary backtracking →</a></p>`,
  'commentary-index':'<p>Use a verse number, subject or Sanskrit term to locate a passage. The 121 entries span 120 source ranges because II.32–33 share one explanation.</p>',
  bhaskara:`<p>From the opening invocation through the illumination of the spheres. Bhāskara I’s surviving exposition covers all of the first three chapters and the first five verses of Golapāda. <a href="#sources">Edition and attribution →</a></p>`,
  somesvara:`<p>Someśvara continues the composite edition from the description of the globe through the final verse. IV.50 preserves both closing texts. <a href="#sources">Edition and attribution →</a></p>`,
- 'commentary-history':'','commentary-sky':'',
+ 'commentary-recent':'','commentary-history':'','commentary-sky':'',
  'commentary-phases':'',
  'commentary-issues':reviewIntro(),
  'commentary-epoch':'<p>Read the weekday argument alongside the historical comparison. The transmitted intervals and the external calendar test answer different questions. <a href="#commentary-sky">Compare the planetary search →</a></p>',
@@ -517,7 +602,8 @@ function showCommentPage(id,passage){
  studyFilterPage=id
  $('commentHeading').innerHTML=`<b>Commentaries · Sanskrit sources</b><h2>${labels[id]}</h2>`
  $('commentKind').hidden=isIndex()
- $('commentIntro').innerHTML=introCopy[id]+(id==='commentary-history'?historyPanel():id==='commentary-sky'?skyPanel():id==='commentary-phases'?phaseIntro():id==='commentary-epoch'?epochPanel():id==='commentary-checks'?numberPanel():'')
+ $('commentIntro').innerHTML=introCopy[id]+(id==='commentary-recent'?recentPanel():id==='commentary-history'?historyPanel():id==='commentary-sky'?skyPanel():id==='commentary-phases'?phaseIntro():id==='commentary-epoch'?epochPanel():id==='commentary-checks'?numberPanel():'')
+ if(id==='commentary-recent')initRecent()
  if(id==='commentary-history')initHistory()
  if(id==='commentary-sky')initSky()
  if(id==='commentary-epoch')initBacktrack()
@@ -538,7 +624,7 @@ for(const k of new Set(register.map(f=>f.kind)))$('commentKind').add(new Option(
 $('commentQuery').oninput=$('commentChapter').onchange=$('commentKind').onchange=renderIndex
 $('saveFindings').onclick=()=>{
  const refs=new Set(filteredEntries.flatMap(f=>f.refs||[f.verse]))
- save('commentaries',{edition:studySource,credit:'Danielle Feller after K. S. Shukla (1976), GRETIL',license:'https://creativecommons.org/licenses/by-nc-sa/4.0/',view:current,entries:filteredEntries,history:current==='commentary-history'?historical:undefined,sky:current==='commentary-sky'?skyProof:undefined,backtrack:current==='commentary-epoch'?dayResult:undefined,
+ save('commentaries',{edition:studySource,credit:'Danielle Feller after K. S. Shukla (1976), GRETIL',license:'https://creativecommons.org/licenses/by-nc-sa/4.0/',view:current,entries:filteredEntries,recent:current==='commentary-recent'?recent:undefined,history:current==='commentary-history'?historical:undefined,sky:current==='commentary-sky'?skyProof:undefined,backtrack:current==='commentary-epoch'?dayResult:undefined,
  ranges:catalog.filter(r=>refs.has(r.id)).map(r=>({verse:r.id,author:writer(r),start:r.commentaryStart,end:bh[r.commentaryStart]?.[0]}))})
  log('commentary.export',{view:current,count:filteredEntries.length})
 }

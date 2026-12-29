@@ -4,7 +4,7 @@ This standalone package implements the ABH_ROOT historical longitude profile of 
 
 ## Commentaries
 
-[All findings](index.html#commentaries) indexes 88 findings linked across 121 verses. Filter by chapter or evidence type and export matching records with source ranges. The [verse index](index.html#commentary-index) opens the original IAST or generated Devanagari beside each English study reading. Direct links use `#c2.5` for a commentary and `#v2.5` for the root verse. The [epoch evidence](index.html#commentary-epoch), [numerical checks](index.html#commentary-checks) and [open questions](index.html#commentary-issues) keep external evidence and software choices distinct from the Sanskrit. II.5 and IV.40 retain the electronic readings even where recomputation differs.
+[All findings](index.html#commentaries) indexes 100 findings linked across 121 verses. Filter by chapter or evidence type and export matching records with source ranges. The [verse index](index.html#commentary-index) opens the original IAST or generated Devanagari beside each English study reading. Direct links use `#c2.5` for a commentary and `#v2.5` for the root verse. The [epoch evidence](index.html#commentary-epoch), [numerical checks](index.html#commentary-checks) and [open questions](index.html#commentary-issues) keep external evidence and software choices distinct from the Sanskrit. II.5 and IV.40 retain the electronic readings even where recomputation differs.
 
 The [22 reviews](index.html#commentary-issues) contain 18 decisions on the cited readings or computations, two conditional chronological inferences and two open textual questions. V04 [decodes the five lunar records](docs/EPOCH.md#the-night-ending-at-sunrise) and tests both adjacent nights. V17 [separates the computed diameter from the transmitted figures](docs/GOLA.md#iv40-and-the-printed-example). Each entry has numbered IAST excerpts from the composite edition. Selected entries also link to the corresponding page of [Sūryadeva’s commentary](https://sa.wikisource.org/wiki/ARYABHATIYA_OF_ARYABHATA). These are comparisons of editions. They do not establish a manuscript genealogy.
 
@@ -13,6 +13,8 @@ The [22 reviews](index.html#commentary-issues) contain 18 decisions on the cited
 [Kali day zero and corrections](index.html#commentary-history) compares the 1955 tables with an [independent search of 1–1500 CE](docs/HISTORY.md), Haridatta’s annual corrections and Parameśvara’s starting positions. Run `python3 historical_audit.py` to reproduce the reviewed record.
 
 Every subsequent finding must appear in Commentaries, including negative results and unresolved discrepancies. See [AGENTS.md](AGENTS.md).
+
+[NASA eclipses in 2025–2026](index.html#commentary-recent) compares the unchanged engine from Kali day zero with all eight NASA eclipse entries. [Run details](docs/RECENT.md) include the four misses, two extra predictions and separate Earth-centre and site calculations.
 
 The [eclipse phase audit](index.html#commentary-phases) separates geocentric times, projected contacts and the historical reports. [Methods and source pages](docs/PHASES.md) include the three control centuries and the comparison with Parameśvara’s reference day.
 
