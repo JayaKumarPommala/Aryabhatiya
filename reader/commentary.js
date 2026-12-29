@@ -1,5 +1,5 @@
 // Register only reviewed findings. The original text is read from the same ranges as the verses.
-const commentPages=new Set(['commentaries','commentary-index','bhaskara','somesvara','commentary-issues','commentary-sky','commentary-history','commentary-recent','commentary-drift','commentary-phases','commentary-epoch','commentary-checks'])
+const commentPages=new Set(['commentaries','commentary-index','bhaskara','somesvara','commentary-issues','commentary-sky','commentary-history','commentary-recent','commentary-drift','commentary-pata','commentary-phases','commentary-epoch','commentary-checks'])
 const writers=['Bhāskara I','Someśvara']
 const writer=r=>writers[Number(r.commentaryStart>=6407)]
 const studySource='https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_AryabhaTa-AryabhaTIya-comm.htm'
@@ -159,6 +159,69 @@ function initDrift(){
  epochAt(accumulated.windows.length-1)
  caseAt(0)
  log('commentary.driftAudit',{samples:accumulated.sample_count,windows:accumulated.epoch_window_count,max_closure:accumulated.max_angular_closure,max_beta_closure:accumulated.max_beta_closure_min,profile:'ABH_ROOT'})
+}
+
+const pataAudit=audit.pata
+const pataLabels={root:'ABH_ROOT',linear:'Direct latitude',individual:'Direct + per-body parallax',spherical_control:'Spherical control',mean_control:'Mean Moon (rejected)',karna_control:'Distance divisor (rejected)'}
+const pataKind=k=>k==='none'?'None':k==='uncertain'?'Uncertain':k[0].toUpperCase()+k.slice(1)
+finding('Calculation','The lunar pāta count closes without a correction','Bhāskara’s I.4–5 derivation gives 232,226 retrograde turns and six signs at Kali zero. Independent rational arithmetic agrees with the engine at all 49 phases to below 5.7 × 10⁻¹⁴°. The period is 6,794.749511252 days.','1.4 1.5 4.2','pata','commentary-pata')
+finding('Commentary','Ascending and descending nodes are distinct','Bhāskara and Nīlakaṇṭha on IV.3 distinguish north after the first node and south after the second. Exchanging them reverses signed latitude but keeps absolute latitude, so it cannot restore global eclipse occurrence or lunar type.','1.8 4.2 4.3','pata','commentary-pata')
+finding('Calculation','Someśvara’s direct vikṣepa proportion','IV.34 multiplies the true Moon–node bhujajyā by four and a half and divides by the radius. IV.48 explicitly uses 270 arcminutes for the inverse. The direct proportion differs from the existing inverse-jyā rule by at most 0.167 arcminutes across the circle. All 49 event classifications are unchanged.','1.8 4.3 4.34 4.48','pata','commentary-pata')
+finding('Calculation','Per-body dṛggati and dṛkkṣepa','Someśvara on IV.33–34 uses each body’s own yojana distance and directional jyā. In the separately projected native calculation the maximum change in exterior and interior gaps is below 0.186′ across the 49 phases. Both solar misses and both extras persist, as do the four type differences.','1.7 4.33 4.34 4.38 4.41 4.42','pata','commentary-pata')
+finding('Discrepancy','Rejected shortcuts do not solve the problem','Exact projected-longitude geometry with the original inclination preserves all ten discrepancies. Using mean lunar longitude creates two partial events where total/annular are expected and contradicts the explicit true-Moon rule. Transferring the planetary karṇa divisor to the Moon also leaves the four misses, two extras and four wrong types.','1.8 3.25 4.3 4.34 4.41','pata','commentary-pata')
+finding('Historical evidence','Parameśvara confirms the lunar coefficient','The printed Bhaṭadīpikā on IV.3, Kern pp. 72–73, explicitly gives four and a half degrees for the Moon. The correction of planetary nodes described on the following page concerns Jupiter, Mars, Saturn, Mercury and Venus. It does not authorize a correction to the lunar node.','1.8 1.9 4.3','pata','commentary-pata')
+register.at(-1).source={label:'Kern’s printed Bhaṭadīpikā, p.72',url:'https://archive.org/details/aryabhatiyawithc00arya/page/n83/mode/1up'}
+finding('Historical evidence','Nīlakaṇṭha identifies accumulated inaccuracy','His IV.46 discussion treats true lunar motion as ecliptic motion; IV.48 says the original numbers approximately agreed with observation around Kali 3600 (499 CE) and became less exact subsequently. He discusses historical corrections. The freeze forbids using these to alter the native profile.','1.4 3.10 4.3 4.46 4.48','pata','commentary-pata')
+register.at(-1).source={label:'Nīlakaṇṭha Golapāda · Sanskrit transcription',url:'https://vishvasa.github.io/jyotiSham/observation/history/hindu/AryabhaTaH/AryabhaTIyam_golapAdaH_saTIkaH/'}
+finding('Calculation','Two eclipses recover the native pāta rate','Someśvara IV.48 inverts the contact chord using half-duration, relative true speed, radius sum and the 270′ coefficient, then selects a quadrant. Seventy-two synthetic round trips close below 4.1 × 10⁻¹³′. Two synthetic native-phase durations recover 232,226 revolutions to within 2 × 10⁻⁹ revolutions. This validates the inverse without new data.','1.4 1.5 4.41 4.48','pata','commentary-pata')
+finding('Discrepancy','One reference duration has no real native inverse','The 14 March 2025 umbral duration of 218.3 minutes, native speed and native disc radii imply a half-chord of 51.927′ but a radius sum of 51.434′. The inverse radicand is −50.905 square arcminutes. Under this constant-speed chord approximation even a zero latitude cannot give that duration. The three other reference durations leave quadrant ambiguity.','1.7 4.39 4.40 4.41 4.48','pata','commentary-pata')
+finding('Discrepancy','All ten outcomes accounted for, not corrected in the engine','Reference-only centre separation recovers eight of the ten expected outcomes, including all the paired type mismatches. The two missed central solar eclipses would be partial with native differential parallax. The further reference parallax substitution recovers all ten classifications with native disc radii. The native-only reconstructions still give four misses, two extras and four type disagreements.','1.4 1.7 1.8 4.3 4.33 4.34 4.38 4.41 4.42','pata','commentary-pata')
+for(const r of pataAudit.cases){
+ const v=r.models.individual,q=r.reference_controls
+ finding('Discrepancy',`${r.date} · ${r.id} · pāta and vikṣepa reconstruction`,
+ `Expected ${pataKind(r.expected)}; direct latitude with separate parallax gives ${pataKind(v.kind)}. Exterior gap ${signed(v.outer_gap,3)}′, interior gap ${signed(v.inner_gap,3)}′. Centre-only reference sensitivity gives ${pataKind(q.centre_only.kind)}; centre plus reference parallax gives ${pataKind(q.centre_and_parallax.kind)}. No reference quantities were returned to the native calculation.`,
+ r.body==='SE'?'1.4 1.5 1.7 1.8 4.3 4.33 4.34 4.41 4.42':'1.4 1.5 1.7 1.8 4.3 4.39 4.40 4.41 4.42 4.48',
+ 'pata','commentary-pata')
+}
+function pataPanel(){
+ const d=pataAudit
+ return `<div class="box"><b>Frozen ABH_ROOT · original rules checked</b><h3>Pāta and vikṣepa · 2025–2026</h3>
+ <p>49 independently regenerated phases · 10 discrepant cases · no constants changed. The direct rule and separate-body parallax are runnable commentary candidates. The earlier profile remains the baseline.</p>
+ <div class="grid"><div class="box"><small>Node revolutions</small><h3>${fmt(d.node_count)}</h3><p>${fx(d.node_period_days,6)} days; retrograde</p></div><div class="box"><small>Kali node</small><h3>${d.kali_node_deg}°</h3><p>Six signs from the three completed yuga quarters</p></div><div class="box"><small>Maximum latitude difference</small><h3>${fx(d.max_latitude_change_circle_arcmin,3)}′</h3><p>Direct versus inverse jyā</p></div><div class="box"><small>Reference sensitivity</small><h3>${d.reference_stage_matches.centre_and_parallax}/10</h3><p>Centre + parallax; diagnosis only</p></div></div>
+ <h3>Tested interpretations</h3>${table(['Interpretation','Misses','Extras','Wrong type','Matches'],Object.entries(d.summary).map(([k,v])=>[pataLabels[k],v.miss||0,v.extra||0,v.type||0,v.match||0]))}
+ <p>Someśvara IV.34: β = 4½° × J(λMoon true − Ω) / 3438. The radius, inclination and node count remain unchanged. The mean-Moon and lunar distance-divisor controls are excluded from prediction by the Sanskrit source decisions.</p>
+ <div class="tools"><label>Inspect interpretation <select id="pataMode">${Object.entries(pataLabels).map(([k,v])=>`<option value="${k}" ${k==='individual'?'selected':''}>${v}</option>`).join('')}</select></label></div><div id="pataCases"></div>
+ <div id="pataTrace" class="box" aria-live="polite"></div>
+ <details class="box"><summary>IV.48 · duration-based pāta derivation</summary>
+ <p>Calculate the half-chord from relative daily motion and half-duration. Subtract its square from the square of the radius sum. Then multiply the square root by 3438, divide by 270′ and invert the jyā, choosing the quadrant from observations. Recover the node from true lunar longitude minus this argument.</p>
+ ${table(['Synthetic phase UT','Latitude ′','Duration (minutes)','Reconstructed node °'],d.two_eclipse_control.pair.map(x=>[utcLabel(x.phase_ut),signed(x.latitude_arcmin,3),fx(x.duration_minutes,3),fx(x.inverse_node,6)]))}
+ <p>Recovered yuga revolutions ${fx(d.two_eclipse_control.recovered_yuga_revolutions,6)}; native ${fmt(d.node_count)}. The pair uses synthetic native chord durations, not observed or NASA durations.</p></details>
+ <details class="box"><summary>Sanskrit sources and reproducibility</summary><p>${refsFor(['1.4','1.5','1.8','4.3','4.33','4.34','4.41','4.42','4.46','4.48'])}</p>
+ <p lang="sa-Latn">madhyagrahaṇacandrāt pātam viśodhya … ardhapañcamena guṇitā trijyābhaktā vikṣepaḥ.</p><p>Someśvara’s IV.34 rule subtracts the node from the Moon at eclipse middle, multiplies the bhujajyā of the remainder by four and a half, and divides by the radius. The latitude formula and inverse rule are linked to the original full commentary above.</p>
+ <p>${a('https://archive.org/details/aryabhatiyawithc00arya/page/n83/mode/1up','Parameśvara, Kern p.72')} · ${a('https://archive.org/details/aryabhatiyawithc00arya/page/n84/mode/1up','p.73')} · ${a('https://vishvasa.github.io/jyotiSham/observation/history/hindu/AryabhaTaH/AryabhaTIyam_golapAdaH_saTIkaH/','Nīlakaṇṭha Golapāda')} · ${a(repo+'docs/PATA.md','Detailed methods and source register')} · ${a(repo+'pata_audit.py','Executable audit')} · ${a(repo+'validation/pata.json','Full results')} · ${a(recent.sources.LE,'NASA lunar catalogue')} · ${a(recent.sources.SE,'NASA solar catalogue')}</p>
+ <p>Historical saṃskāras mentioned by Nīlakaṇṭha have not been applied. The global projection screen does not predict a central path or topocentric contacts; catalogue durations are used only for the inverse diagnostic.</p></details></div>`
+}
+function initPata(){
+ let selected=0
+ const d=pataAudit
+ function trace(){
+  const r=d.cases[selected],mode=$('pataMode').value,t=r.models[mode],q=r.reference_controls,n=r.node_check,v=r.duration_inverse
+  $('pataTrace').innerHTML=`<h3>${r.date} · ${r.id}</h3><p>Native phase ${utcLabel(r.phase_ut)} UT. ${pataLabels[mode]} gives ${pataKind(t.kind)}; NASA ${pataKind(r.expected)}.</p>
+  ${table(['Native quantity','Value'],[['Kali day',fx(r.day,6)],['Ascending node',fx(n.node,6)+'°'],['True Moon minus pāta',fx(n.argument,6)+'°'],['Node arithmetic closure',n.node_closure_deg.toExponential(2)+'°'],['Root latitude',signed(n.latitude_root*60,3)+'′'],['Direct latitude',signed(n.latitude_linear*60,3)+'′'],['Exterior gap',signed(t.outer_gap,3)+'′'],['Interior gap',signed(t.inner_gap,3)+'′']])}
+  <h4>Reference-only diagnostic substitutions</h4>${table(['Stage','Classification','Exterior gap ′','Interior gap ′'],[['Centre only',q.centre_only],['Centre + parallax',q.centre_and_parallax],['All reference',q.all_reference]].map(([l,x])=>[l,pataKind(x.kind),signed(x.outer_gap,3),signed(x.inner_gap,3)]))}
+  <p>At the shared NASA phase clock the residual node relative to the Sun is ${signed(q.node_residual_deg,3)}°. The stepwise node sensitivity in latitude is ${signed(q.beta_steps.increments_min[1],3)}′.</p>
+  ${v?`<h4>Someśvara IV.48 · duration inverse at catalogue maximum</h4>${table(['Quantity','Value'],[['Reference umbral duration',fx(v.duration_minutes,1)+' min'],['Native sum of radii',fx(v.radius_sum,3)+'′'],['Implied half chord',fx(v.half_chord,3)+'′'],['Radicand',signed(v.radicand,3)+' square arcminutes'],['Unsigned latitude',v.abs_latitude_arcmin==null?'No real solution':fx(v.abs_latitude_arcmin,3)+'′']])}${v.quadrant_candidates?table(['Possible quadrant','Argument °','Inferred node °'],v.quadrant_candidates.map(x=>[x.quadrant,fx(x.argument,4),fx(x.node,4)])):''}<p>Catalogue duration provides no unique observational quadrant. None of these inferred values is used in predictions.</p>`:''}`
+  log('commentary.pataCase',{mode,record:r})
+ }
+ function render(){
+  const mode=$('pataMode').value
+  $('pataCases').innerHTML=table(['Date / ID','NASA','Native candidate','Exterior gap ′','Interior gap ′','Centre + parallax diagnostic'],d.cases.map((r,i)=>{const t=r.models[mode];return [`<button class="link pataCase" data-i="${i}">${r.date} · ${r.id}</button>`,pataKind(r.expected),pataKind(t.kind),signed(t.outer_gap,3),signed(t.inner_gap,3),pataKind(r.reference_controls.centre_and_parallax.kind)]}))
+  all('.pataCase').forEach(b=>b.onclick=()=>{selected=+b.dataset.i;trace();$('pataTrace').scrollIntoView({block:'start'})})
+  trace()
+  log('commentary.pataMode',{mode,counts:d.summary[mode]})
+ }
+ $('pataMode').onchange=render;render()
+ log('commentary.pataAudit',{profile:d.profile,phases:d.phases,summary:d.summary,reference_stage_matches:d.reference_stage_matches})
 }
 
 function historyNote(title,summary,refs,label,url){
@@ -401,14 +464,14 @@ const studyNotes=r=>register.filter(f=>f.refs.includes(r.id))
 const noteMarkup=f=>`<div class="studyCard"><b>${f.kind}${f.basis?' · '+f.basis:''}</b><h3>${f.title}</h3><p>${f.summary}</p>${f.source?a(f.source.url,f.source.label):''}${phaseMarkup(f)}${reviewMarkup(f.review)}<div class="citations">${refsFor(f.refs)}${f.related?`<a href="#${f.related}">${routeName(f.related)} →</a>`:''}</div></div>`
 const labels={
  'commentaries':'All findings','commentary-index':'Verse-by-verse index',bhaskara:writers[0],somesvara:writers[1],
- 'commentary-drift':'Accumulated errors · Kali to today','commentary-recent':'NASA eclipses · 2025–2026','commentary-history':'Kali day zero and corrections','commentary-sky':'Planetary backtracking','commentary-phases':'Eclipse phase audit','commentary-checks':'Mathematical checks','commentary-epoch':'Kali epoch evidence','commentary-issues':'Variants & open questions'
+ 'commentary-pata':'Pāta & vikṣepa · eclipse diagnosis','commentary-drift':'Accumulated errors · Kali to today','commentary-recent':'NASA eclipses · 2025–2026','commentary-history':'Kali day zero and corrections','commentary-sky':'Planetary backtracking','commentary-phases':'Eclipse phase audit','commentary-checks':'Mathematical checks','commentary-epoch':'Kali epoch evidence','commentary-issues':'Variants & open questions'
 }
 const introCopy={
- 'commentaries':`<div class="grid studyAuthors"><a href="#bhaskara" class="box"><b>I.1 – IV.5</b><h3>Bhāskara I</h3>76 verses · 75 passages →</a><a href="#somesvara" class="box"><b>IV.6 – IV.50</b><h3>Someśvara</h3>45 verses · 45 passages →</a></div><p>Choose a verse number to read its original Sanskrit commentary alongside the English explanation. The register separates commentary readings, calculations, historical evidence and open questions. <a href="#commentary-index">Browse all 121 verses →</a> · <a href="#commentary-issues">Review all 22 variants and questions →</a> · <a href="#commentary-phases">Three eclipse phases →</a> · <a href="#commentary-sky">Planetary backtracking →</a> · <a href="#commentary-drift">Accumulated errors →</a></p>`,
+ 'commentaries':`<div class="grid studyAuthors"><a href="#bhaskara" class="box"><b>I.1 – IV.5</b><h3>Bhāskara I</h3>76 verses · 75 passages →</a><a href="#somesvara" class="box"><b>IV.6 – IV.50</b><h3>Someśvara</h3>45 verses · 45 passages →</a></div><p>Choose a verse number to read its original Sanskrit commentary alongside the English explanation. The register separates commentary readings, calculations, historical evidence and open questions. <a href="#commentary-index">Browse all 121 verses →</a> · <a href="#commentary-issues">Review all 22 variants and questions →</a> · <a href="#commentary-phases">Three eclipse phases →</a> · <a href="#commentary-sky">Planetary backtracking →</a> · <a href="#commentary-drift">Accumulated errors →</a> · <a href="#commentary-pata">Pāta and vikṣepa →</a></p>`,
  'commentary-index':'<p>Use a verse number, subject or Sanskrit term to locate a passage. The 121 entries span 120 source ranges because II.32–33 share one explanation.</p>',
  bhaskara:`<p>From the opening invocation through the illumination of the spheres. Bhāskara I’s surviving exposition covers all of the first three chapters and the first five verses of Golapāda. <a href="#sources">Edition and attribution →</a></p>`,
  somesvara:`<p>Someśvara continues the composite edition from the description of the globe through the final verse. IV.50 preserves both closing texts. <a href="#sources">Edition and attribution →</a></p>`,
- 'commentary-drift':'','commentary-recent':'','commentary-history':'','commentary-sky':'',
+ 'commentary-pata':'','commentary-drift':'','commentary-recent':'','commentary-history':'','commentary-sky':'',
  'commentary-phases':'',
  'commentary-issues':reviewIntro(),
  'commentary-epoch':'<p>Read the weekday argument alongside the historical comparison. The transmitted intervals and the external calendar test answer different questions. <a href="#commentary-sky">Compare the planetary search →</a></p>',
@@ -661,7 +724,8 @@ function showCommentPage(id,passage){
  studyFilterPage=id
  $('commentHeading').innerHTML=`<b>Commentaries · Sanskrit sources</b><h2>${labels[id]}</h2>`
  $('commentKind').hidden=isIndex()
- $('commentIntro').innerHTML=introCopy[id]+(id==='commentary-drift'?driftPanel():id==='commentary-recent'?recentPanel():id==='commentary-history'?historyPanel():id==='commentary-sky'?skyPanel():id==='commentary-phases'?phaseIntro():id==='commentary-epoch'?epochPanel():id==='commentary-checks'?numberPanel():'')
+ $('commentIntro').innerHTML=introCopy[id]+(id==='commentary-pata'?pataPanel():id==='commentary-drift'?driftPanel():id==='commentary-recent'?recentPanel():id==='commentary-history'?historyPanel():id==='commentary-sky'?skyPanel():id==='commentary-phases'?phaseIntro():id==='commentary-epoch'?epochPanel():id==='commentary-checks'?numberPanel():'')
+ if(id==='commentary-pata')initPata()
  if(id==='commentary-drift')initDrift()
  if(id==='commentary-recent')initRecent()
  if(id==='commentary-history')initHistory()
@@ -684,7 +748,7 @@ for(const k of new Set(register.map(f=>f.kind)))$('commentKind').add(new Option(
 $('commentQuery').oninput=$('commentChapter').onchange=$('commentKind').onchange=renderIndex
 $('saveFindings').onclick=()=>{
  const refs=new Set(filteredEntries.flatMap(f=>f.refs||[f.verse]))
- save('commentaries',{edition:studySource,credit:'Danielle Feller after K. S. Shukla (1976), GRETIL',license:'https://creativecommons.org/licenses/by-nc-sa/4.0/',view:current,entries:filteredEntries,drift:current==='commentary-drift'?accumulated:undefined,recent:current==='commentary-recent'?recent:undefined,history:current==='commentary-history'?historical:undefined,sky:current==='commentary-sky'?skyProof:undefined,backtrack:current==='commentary-epoch'?dayResult:undefined,
+ save('commentaries',{edition:studySource,credit:'Danielle Feller after K. S. Shukla (1976), GRETIL',license:'https://creativecommons.org/licenses/by-nc-sa/4.0/',view:current,entries:filteredEntries,pata:current==='commentary-pata'?pataAudit:undefined,drift:current==='commentary-drift'?accumulated:undefined,recent:current==='commentary-recent'?recent:undefined,history:current==='commentary-history'?historical:undefined,sky:current==='commentary-sky'?skyProof:undefined,backtrack:current==='commentary-epoch'?dayResult:undefined,
  ranges:catalog.filter(r=>refs.has(r.id)).map(r=>({verse:r.id,author:writer(r),start:r.commentaryStart,end:bh[r.commentaryStart]?.[0]}))})
  log('commentary.export',{view:current,count:filteredEntries.length})
 }

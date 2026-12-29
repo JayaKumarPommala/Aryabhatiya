@@ -1,0 +1,46 @@
+{
+  "LE09706": {
+    "source": "https://eclipse.gsfc.nasa.gov/LEcat5/LE2001-2100.html",
+    "calendar_date": "2025 Mar 14",
+    "td": "06:59:56",
+    "delta_t_seconds": 75,
+    "kind": "T",
+    "gamma": 0.3484,
+    "penumbral_minutes": 362.6,
+    "umbral_minutes": 218.3,
+    "total_minutes": 65.4
+  },
+  "LE09707": {
+    "source": "https://eclipse.gsfc.nasa.gov/LEcat5/LE2001-2100.html",
+    "calendar_date": "2025 Sep 07",
+    "td": "18:12:58",
+    "delta_t_seconds": 75,
+    "kind": "T",
+    "gamma": -0.2752,
+    "penumbral_minutes": 326.7,
+    "umbral_minutes": 209.4,
+    "total_minutes": 82.1
+  },
+  "LE09708": {
+    "source": "https://eclipse.gsfc.nasa.gov/LEcat5/LE2001-2100.html",
+    "calendar_date": "2026 Mar 03",
+    "td": "11:34:52",
+    "delta_t_seconds": 75,
+    "kind": "T",
+    "gamma": -0.3765,
+    "penumbral_minutes": 338.6,
+    "umbral_minutes": 207.2,
+    "total_minutes": 58.3
+  },
+  "LE09709": {
+    "source": "https://eclipse.gsfc.nasa.gov/LEcat5/LE2001-2100.html",
+    "calendar_date": "2026 Aug 28",
+    "td": "04:14:04",
+    "delta_t_seconds": 75,
+    "kind": "P",
+    "gamma": 0.4964,
+    "penumbral_minutes": 337.8,
+    "umbral_minutes": 198.1,
+    "total_minutes": null
+  }
+}
