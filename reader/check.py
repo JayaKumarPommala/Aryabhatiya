@@ -1,4 +1,5 @@
 """Offline Playwright smoke tests and numerical comparisons against the Python profile."""
+import json
 import os
 import random
 import sys
@@ -65,6 +66,42 @@ def run(browser,width):
     for i,n in enumerate([13,33,25,50],1):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
+    go('commentaries')
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===70')
+    assert page.locator('#commentRows .studyCard').count()==70
+    page.fill('#commentQuery','2.5')
+    assert '9,728' in page.locator('#commentRows').inner_text()
+    page.select_option('#commentKind','Discrepancy')
+    assert page.locator('#commentRows .studyCard').count()==1
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    selected=json.loads(dl.value.path().read_text())
+    assert selected['ranges'][0]['start']==1342
+    for route,expected in [('bhaskara',76),('somesvara',45),('commentary-index',121)]:
+        go(route)
+        assert page.locator('#commentRows tbody tr').count()==expected
+    page.fill('#commentQuery','109243')
+    page.locator('#commentRows a.cite[href="#c4.40"]').click()
+    page.wait_for_function("selectedPassage?.id==='4.40'")
+    assert '109243' in page.locator('#original').text_content()
+    page.select_option('#sourceScript','sa')
+    assert 'तमसः' in page.locator('#original').text_content()
+    assert page.evaluate("catalog.every(r=>{showCommentPage('commentary-index',r);return $('original').textContent===bh[r.commentaryStart][2]})")
+    go('commentary-epoch')
+    assert page.locator('#commentIntro details tbody tr').count()==13
+    go('commentary-checks')
+    go('diagnostics')
+    with page.expect_download() as dl:
+        page.click('#export')
+    logged=json.loads(dl.value.path().read_text())['historyLog']
+    assert all(row['utc'] and row['session'] for row in logged)
+    checks=next(row['data']['report'] for row in logged if row['stage']=='commentary.calculations')
+    assert any(r['residual']==-8000 and r['verse']=='2.5' for r in checks)
+    assert all(abs(r['residual'])<1e-8 for r in checks if r['verse'] not in ('2.5','4.39','4.40'))
+    assert any(r['verse']=='4.40' and 109<r['residual']<110 for r in checks)
+    assert not any(r['level']=='error' for r in logged)
+    page.click('#clear')
+    assert page.evaluate("historyLog.length===0")
     go('corpus')
     for q,minimum in [('4.38',1),('चन्द्र',4),('grahana',2),('triangle',3)]:
         page.locator('#search').fill(q)

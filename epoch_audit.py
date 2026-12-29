@@ -77,4 +77,9 @@ def audit():
 
 
 if __name__=="__main__":
-    print(json.dumps(audit(),ensure_ascii=False,indent=2))
+    from diagnostics import investigation
+    with investigation("epoch", evidence="evidence/catalogue.csv", solar=SOLAR, lunar=LUNAR,
+                       verses=["1.3","1.4","1.5","3.5","3.10"], calendar="Julian", east=75) as event:
+        report = audit()
+        event("calendar_and_residuals", **report)
+        print(json.dumps(report,ensure_ascii=False,indent=2))

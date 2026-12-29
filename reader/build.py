@@ -104,14 +104,14 @@ def build(path,comment):
 {escape(b)} || {idx} ||</p>
 <b>English translation</b><p class="tr">{tr}</p><b>Explanation</b><p class="ex">{ex}</p>{math}
 <details class="comm" data-line="{start}"><summary>Sanskrit commentary · {author}</summary>
-<small><a href="#sources">GRETIL</a> · lines {start}–{data[start][0]} · Devanagari generated from IAST</small><div></div></details>{note}</article>''')
+<small><a href="#sources">GRETIL</a> · lines {start}–{data[start][0]} · Devanagari generated from IAST · <a href="#c{idx}">Open in Commentaries</a></small><div></div></details>{note}</article>''')
         chapters.append(f'<section id="ch{i}"><h2>{title} <em lang="sa">{name}</em></h2><p>{hint} · {n} verses</p>'+ '\n'.join(rows)+'</section>')
     canon={k:getattr(c,k) for k in 'DAYS REV MANDA SIGHRA JYA R STEP INCL NODES APOGEE EPOCH_UT LANKA_EAST BODIES OBLIQUITY EARTH_D SUN_D MOON_D'.split()}
     canon.update(STARS=STARS,SIGNS=SIGNS)
     audit={f.stem:json.loads(f.read_text()) for f in sorted((HERE.parent/'validation').glob('*.json'))}
     page=(HERE/'template.html').read_text()
     for key,value in dict(NAV=''.join(nav),VERSES='\n'.join(chapters),COMM=packed,
-                          STYLE=(HERE/'style.css').read_text(),JS=(HERE/'atlas.js').read_text(),
+                          STYLE=(HERE/'style.css').read_text(),JS=(HERE/'atlas.js').read_text().replace('/* COMMENTARY */',(HERE/'commentary.js').read_text()),
                           CANON=json.dumps(canon),AUDIT=json.dumps(audit)).items():
         page=page.replace('<!--'+key+'-->',value)
     (HERE.parent/'index.html').write_text(page,encoding='utf8')

@@ -1,0 +1,185 @@
+// Register only reviewed findings. The original text is read from the same ranges as the verses.
+const commentPages=new Set(['commentaries','commentary-index','bhaskara','somesvara','commentary-issues','commentary-epoch','commentary-checks'])
+const writers=['Bhāskara I','Someśvara']
+const writer=r=>writers[Number(r.commentaryStart>=6407)]
+const studySource='https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_AryabhaTa-AryabhaTIya-comm.htm'
+const verseById=new Map(catalog.map(r=>[r.id,r]))
+const passageLink=(id,label=id)=>`<a class="cite" href="#c${id}">${label}</a>`
+const refsFor=ids=>ids.map(id=>passageLink(id)).join(' ')
+const epoch=audit.epoch
+const register=[]
+function finding(kind,title,summary,verseIds,topics='',related=''){
+ const refs=verseIds.split(' ')
+ if(refs.some(v=>!verseById.has(v)))throw Error('Unknown commentary verse in '+title)
+ register.push({kind,title,summary,refs,topics:topics.split(' ').filter(Boolean),related})
+}
+finding('Commentary','Three starting weekdays','Bhāskara distinguishes Thursday at the start of the kalpa, Wednesday at the start of the yuga and Friday at the start of Kali. The clock chosen for a day count determines which weekday to use.','1.4 1.5 3.5','epoch checks','epoch')
+finding('Commentary','Two offsets survive at Kali zero','Bhāskara gives three signs for the lunar apogee and six for the node when counting from Kali. In degrees these are 90° and 180°. Applying zero to both would erase information from the preceding three quarters.','1.4 1.5','epoch checks','wheel')
+finding('Calculation','Mean conjunction and corrected separation',`On day zero the seven mean longitudes coincide. The corrected Sun is ${fx(audit.kali_zero.bodies.Sun.longitude_deg,9)}° and the Moon ${fx(audit.kali_zero.bodies.Moon.longitude_deg,9)}°. The difference is ${fx(audit.kali_zero.elongation_deg,9)}°. A model origin alone cannot establish an observed conjunction.`,'1.3 1.4 1.5 3.22 3.23 3.24','epoch checks','diagnostics')
+finding('Commentary','What the planetary fractions measure','Bhāskara uses the lunar diameter with distance divisors multiplied by 5, 10, 15, 20 and 25. The order is Venus, Jupiter, Mercury, Saturn and Mars. The calculation concerns apparent disks and is sensitive to distance.','1.7 1.8 4.4','checks')
+finding('Commentary','Slow motion of the planetary nodes','The supplementary muktaka cited under I.9 gives Mercury, Venus, Mars, Jupiter and Saturn respectively 1, 3, 2, 4 and 5 turns in 35,750,224,800 years from the kalpa. The browser keeps the fixed first nodes. The Python moving-node option implements the supplementary account.','1.5 1.9 4.3','checks','limits')
+finding('Calculation','The same total distance on different orbits','The Moon’s 57,753,336 revolutions of 216,000 yojanas give 12,474,720,576,000 yojanas. Dividing by 72,000 yields the stellar circumference of 173,260,008 yojanas quoted by Bhāskara. Equal distances in equal times allow unequal angular speeds.','1.6 3.12 3.13 3.14','checks','core')
+finding('Commentary','Different starting arguments for latitude','Use the Moon’s longitude against its moving node. For Mars, Jupiter and Saturn take corrected longitude relative to the node. Mercury and Venus instead use śīghrocca. Substituting the common solar centre would lose their distinct fast phases.','1.8 1.9 3.23 3.24 4.3','checks','wheel')
+finding('Interpretation','The latitude divisor','Bhāskara discusses the product of the slow and fast karṇas divided by the radius, and also reports a radius-only alternative. The engine uses the product K and computes planetary latitude as i × J(u) ÷ K. The Moon uses a separate inverse-jyā rule.','3.25 4.3','checks issues','limits')
+finding('Commentary','Visibility is measured in time-degrees','For a Moon with zero latitude, Bhāskara converts twelve time-degrees to 720 breaths or two ghaṭikās. Venus starts at nine degrees, followed by 11, 13, 15 and 17 in the disk order. Latitude can shift the visibility interval.','1.7 3.2 4.4','checks')
+finding('Interpretation','Apparent motion and Pravaha','The moving-boat analogy reverses motion for an observer. The next verse describes Pravaha carrying the stellar cage westward. Someśvara also describes a stationary Earth in his account of the globe. Keep the moving viewpoint and the physical explanation distinguishable.','4.6 4.9 4.10','issues')
+finding('Calculation','Ujjayinī on the model meridian','A quarter of a quarter of the circumference gives a latitude of 22.5°. Using diameter 1,050 and ratio 3.1416 gives 206.1675 yojanas, equal to the 206 + 67/400 carried in the commentary. The engine’s 75°43′ east reference is a separate clock convention.','1.7 2.10 4.13 4.14','checks epoch','gola')
+finding('Implementation','Horizon crossings','The horizon displacement is the product of the declination sine and the latitude sine divided by the colatitude sine. The engine uses the changing solar position to find centre crossings. Its local mean times omit terrain, atmospheric refraction and time zones.','4.23 4.24 4.25 4.26 4.27 4.28 4.32','checks','gola')
+finding('Commentary','A node is necessary for eclipses','New or full moon gives the initial alignment. Latitude determines whether the disks overlap. The commentary describes a time shift for the solar event. The engine projects the observer’s position for solar parallax and tests lunar umbral contacts geocentrically.','4.2 4.33 4.34 4.37 4.38','checks','gola')
+finding('Discrepancy','Recomputing the shadow width','Someśvara’s e-text prints 689 yojanas. Its carried length 143,620 and lunar distance 34,377 give 798.671146. Retaining the fractional shadow length 143,620.3125 gives 798.671693. The discrepancy survives both choices. The same passage later prints a solar distance of 457,585 against 459,585 in IV.39.','2.15 4.39 4.40','checks issues','gola')
+finding('Commentary','Eclipse magnitude and visibility','The chord rules use sum and difference of radii for external and internal contact. The linear amount obscured differs from the area. The one-eighth rule describes a historical reporting threshold. The engine separately checks whether the centre is above the local horizon.','4.41 4.42 4.43 4.44 4.46 4.47','checks','gola')
+finding('Historical evidence','Eight transmitted day counts',`The search of ${epoch.catalogue_counts.SE} solar eclipses in ${epoch.catalogue_scope} gives ${epoch.all_solar_candidates.length} calendar origins matching all eight records. Of ${epoch.weekday_candidates.length} Friday candidates only JDN ${epoch.single_daylight_candidate} passes all eight daytime screens at 75° E. This conditionally selects 18 February 3102 BCE in the Julian calendar.`,'1.5 3.5 3.10 4.38','epoch checks','epoch')
+finding('Historical evidence','A separate solar record and an era check','Nīlakaṇṭha’s withheld count 1,668,478 matches the eclipse of 6 March 1467 Julian. The Aihole year calculation gives 78 + 556 − 3,735 = −3101 only if its Bhārata era is the same elapsed era. The age of 23 in 499 CE follows from the selected origin and supplies no independent date.','1.5 3.10','epoch','epoch')
+finding('Discrepancy','Five lunar records remain one day apart','The nearest catalogue event precedes each transmitted lunar count by one UT date. A local time conversion does not resolve all five. Night naming, counting conventions and the readings still need investigation. No day or motion constant has been shifted.','1.5 3.5 4.38','epoch issues','epoch')
+finding('Interpretation','What the calendar test cannot date','The day-zero match depends on the search window and counting convention. Counting the first label as day one shifts the inferred origin by one day. JD 588465.539675926 UT uses an assumed 06:00 mean clock. The catalogue comparison cannot determine the sunrise instant or a war date.','1.4 1.5 3.10 3.11 4.13','epoch issues','epoch')
+finding('Implementation','Agreement with the archived engine',`The archived regression covers ${fmt(audit.archive.epochs)} monthly samples and ${fmt(audit.archive.comparisons_per_backend)} longitude comparisons per backend. The largest angular residual against the historical profile is below 4.63 × 10⁻⁹°. External observational accuracy remains untested.`,'1.3 1.4 3.22 3.23 3.24','checks','files')
+finding('Implementation','Sampling and retrograde stations','Over 1–2026 CE the 1-day and 0.125-day grids give identical grouped counts for all five planets. Raw crossings can differ. The grouping step is a software convention, and agreement in counts leaves station timing open.','3.20 3.21 3.22 3.23 3.24','checks issues','files')
+finding('Interpretation','The ten songs sit within thirteen verses','The invocation announces three subjects, I.2 supplies the numeral key and I.3–12 give the ten numerical songs. I.13 closes the sequence. II.1 then opens the mathematical teaching at Kusumapura.','1.1 1.2 1.13 2.1')
+finding('Calculation','Two decimal places per vowel','II.2 multiplies adjacent places by ten. The grouped notation of I.2 moves a vowel grade by 10². Thus the u grade in khyughṛ contributes (2 + 30) × 10,000 and ṛ contributes 4 × 1,000,000, recovering the solar count.','1.2 1.3 2.2','checks')
+finding('Calculation','Checking root extraction by multiplication','In base ten the next square-root digit b contributes 20ab + b² to (10a)². For a cube it contributes 300a²b + 30ab² + b³. Multiplying the final root back out checks the digit choices independently.','2.3 2.4 2.5','checks')
+finding('Discrepancy','A cube-root example fails its reverse check','The electronic text at lines 1366–1367 pairs 9,728 with the root 12. But 12³ = 1,728, a difference of 8,000. The next large example at line 1371 checks exactly, since 2,024³ = 8,291,469,824. The first reading needs comparison with a printed witness.','2.5','checks issues')
+finding('Calculation','The trapezium has two independent checks','Bhāskara’s first example uses height 12. Products 48 and 168 imply bases 4 and 14. The crossing divides the height into 48/18 and 168/18, summing to 12. The area is 12 × 18/2 = 108, the stated result.','2.8','checks')
+finding('Calculation','Two shadows recover one lamp height','Bhāskara takes shadows 10 and 16 with tips 30 apart. The inferred distances are 50 and 80. A 12-unit rod gives 12 × 50/10 = 60 and 12 × 80/16 = 60. The agreement tests the similar triangles.','2.13 2.14 2.15 2.16','checks')
+finding('Calculation','The common chord partitions the overlap','The worked example uses reduced diameters 72 and 24 and overlap 8. Dividing the two products 576 and 192 by 96 gives the two depths 6 and 2. Their sum recovers the overlap.','2.17 2.18','checks')
+finding('Calculation','A progression can be read in both directions','For first term 2 and increment 3, four terms sum to 26. The inverse rule recovers four from that sum. For five successive triangular totals, the commentary’s second method gives (6³ − 6)/6 = 35, agreeing with 1 + 3 + 6 + 10 + 15.','2.19 2.20 2.21','checks')
+finding('Calculation','Recovering factors from their product','The difference of squares in II.23 isolates twice the product. Reversing the operation in II.24 recovers the sum from the product and difference. Product 21 and difference 4 give sum 10 and factors 7 and 3.','2.23 2.24 2.28','checks')
+finding('Calculation','Interest on an earlier return','In the third example the principal is 100 and the combined return after the further five months is 15. The first return is 10. Substituting it gives 10 + 5 × 10²/100 = 15. This is the particular arrangement described in the commentary.','2.25','checks')
+finding('Calculation','Proportions preserve the unit','The ratio in II.26 compares like units. II.27 preserves a fraction by multiplying its numerator and denominator together by the same factor. Applied to I.6, 216,000 yojanas over 21,600 lunar arcminutes gives ten yojanas per minute.','2.26 2.27 1.6','checks')
+finding('Calculation','Omitted amounts and unknown prices','For four partial sums 30, 36, 49 and 50, each item appears three times. The total is 165/3 = 55. In the next verse, seven horses plus 100 coins equal nine horses plus 80. Each horse is worth 10 and each holding totals 170.','2.29 2.30','checks')
+finding('Calculation','Reconstructing Jupiter’s revolution count','Someśvara gives 57,389,112 Moon–Jupiter conjunctions. Subtracting that count from 57,753,336 lunar turns yields 364,224 turns of Jupiter. Multiplying by twelve signs gives 4,370,688 Jovian years. This reverses the relative-motion rule.','2.31 3.3 3.4 4.48','checks')
+finding('Calculation','Three scales of year and equal halves','The ancestral year comprises 30 human years, the divine year 12 ancestral years. Thus 12,000 divine years yield 4,320,000 human years. Each half in III.9 lasts 2,160,000 years. The descriptions of well-being are a separate interpretive layer.','3.7 3.8 3.9','checks')
+finding('Interpretation','Two geometries for displacement','The eccentric circle has the same radius as the orbit but a displaced centre. In the epicycle representation the centre offset is the small-circle radius. Slow and fast reference points reverse the sense used to form the argument.','3.17 3.18 3.19 3.21')
+finding('Interpretation','The observer’s vertical is local','The kadamba comparison places living beings on every side of Earth. The Meru and submarine-mouth stations illustrate opposite verticals. Their views reverse the apparent sense of rotation even though they share an axis.','4.7 4.11 4.12 4.16 4.20')
+finding('Interpretation','Two uses of day and night','The cosmic day’s surface gain of one yojana is cancelled by loss over the corresponding night in IV.8. IV.17 instead compares illumination at the polar, lunar and human stations. The units change with the observer and the cycle.','4.8 4.17 3.8')
+finding('Interpretation','The surface horizon and the central plane','An observer’s level horizon is displaced from the parallel plane through Earth’s centre by 525 yojanas. The six-hour circle passes through the poles. A planet’s sight circle uses the local vertical. These are three different geometric constructions.','4.15 4.18 4.19 4.20 4.21')
+finding('Calculation','A cross-check at the prime vertical','With latitude sine A, complement L, declination sine D and radius R, the amplitude is RD/L. Multiplication by L/A recovers the prime-vertical height RD/A when the crossing exists. At the equator A vanishes and this form cannot be used directly.','4.1 4.23 4.29 4.30 4.31','checks')
+finding('Interpretation','Two sign choices at the horizon','A northern Moon calls for subtraction at rising and addition at setting in IV.35 for the northern-observer case. IV.36 introduces a separate reversal for the seasonal direction and uses a versed sine. The two instructions govern different corrections.','4.35 4.36 4.45')
+for(const [group,title,level,summary,refs] of findings){
+ const topics=['textual','diagnostics'].includes(group)?'issues':'checks'
+ finding('Pattern',title,summary,refs.join(' '),topics,group)
+ register.at(-1).basis=level
+}
+for(const n of all('.note')){
+ const id=n.closest('article').id.slice(1)
+ finding('Textual note',verseById.get(id).subject,n.lastChild.data,id,id==='3.10'?'issues epoch':'issues','readings')
+}
+finding('Textual note','One exposition for two verses','II.32 and II.33 share lines 3188–4269. Both links lead to the same full discussion. Each root verse retains its own translation and example.','2.32 2.33','issues','readings')
+finding('Textual note','A repeated verse number','The commentary prints 5 a second time at the opening of the globe passage. Its opening words and concluding verse number support alignment with IV.6, where the surviving text changes commentators.','4.5 4.6','issues','sources')
+finding('Textual note','Two separate closing passages','The final entry preserves Someśvara’s concluding verses at lines 7284–7289 and Bhāskara’s at lines 7290–7296. These closing texts are distinct from the commentary on IV.50.','4.50','issues','sources')
+const studyNotes=r=>register.filter(f=>f.refs.includes(r.id))
+const noteMarkup=f=>`<div class="studyCard"><b>${f.kind}${f.basis?' · '+f.basis:''}</b><h3>${f.title}</h3><p>${f.summary}</p><div class="citations">${refsFor(f.refs)}${f.related?`<a href="#${f.related}">${routeName(f.related)} →</a>`:''}</div></div>`
+const labels={
+ 'commentaries':'All findings','commentary-index':'Verse-by-verse index',bhaskara:writers[0],somesvara:writers[1],
+ 'commentary-checks':'Mathematical checks','commentary-epoch':'Kali epoch evidence','commentary-issues':'Variants & open questions'
+}
+const introCopy={
+ 'commentaries':`<div class="grid studyAuthors"><a href="#bhaskara" class="box"><b>I.1 – IV.5</b><h3>Bhāskara I</h3>76 verses · 75 passages →</a><a href="#somesvara" class="box"><b>IV.6 – IV.50</b><h3>Someśvara</h3>45 verses · 45 passages →</a></div><p>Choose a verse number to read its original Sanskrit commentary alongside the English explanation. The register separates commentary readings, calculations, historical evidence and open questions. <a href="#commentary-index">Browse all 121 verses →</a></p>`,
+ 'commentary-index':'<p>Use a verse number, subject or Sanskrit term to locate a passage. The 121 entries span 120 source ranges because II.32–33 share one explanation.</p>',
+ bhaskara:`<p>From the opening invocation through the illumination of the spheres. Bhāskara I’s surviving exposition covers all of the first three chapters and the first five verses of Golapāda. <a href="#sources">Edition and attribution →</a></p>`,
+ somesvara:`<p>Someśvara continues the composite edition from the description of the globe through the final verse. IV.50 preserves both closing texts. <a href="#sources">Edition and attribution →</a></p>`,
+ 'commentary-issues':'<p>These are editorial decisions, rival interpretations and unresolved differences. The Sanskrit panels preserve the electronic witness. A disagreement remains visible even when the engine has selected one reading.</p>',
+ 'commentary-epoch':'<p>Read the weekday argument alongside the historical comparison. The transmitted intervals and the external calendar test answer different questions.</p>',
+ 'commentary-checks':'<p>Recompute selected identities with the unchanged constants. The station and archive results come from the embedded validation records.</p>'
+}
+function epochPanel(){
+ const r=epoch.comparisons, solar=r.filter(x=>x.id.startsWith('SE')), lunar=r.filter(x=>x.id.startsWith('LE'))
+ const candidates=epoch.weekday_candidates
+ log('commentary.epoch',{evidence:'validation/epoch.json',verses:['1.5','3.10','4.38'],daylightCandidates:candidates,comparisons:r},lunar.some(x=>x.catalogue_minus_record_days)?'warning':'info')
+ return box('Friday · 18 February 3102 BCE',`<b>Conditional calendar result</b><p>${solar.length} solar records agree at the selected day number. All ${lunar.length} lunar records have a residual of −1 UT day. The clock fraction remains a convention.</p>`+
+ table(['Friday JDN','06–18 hits','04–20 hits'],candidates.map(x=>[x.jdn,x.daylight_hits+'/8',x.broad_daylight_hits+'/8']))+
+ `<details><summary>All thirteen catalogue comparisons</summary>${table(['Kali day','Event','Julian date · TD','UT residual (days)'],r.map(x=>[x.kali,x.id,x.date_td,x.catalogue_minus_record_days]))}</details><a href="#epoch">Full epoch audit →</a>`)
+}
+function numberPanel(){
+ const length=459585*EARTH_D/(SUN_D-EARTH_D),width=x=>EARTH_D*(x-34377)/x
+ const values=[
+ ['1.5','Weekday shift (days)',DAYS*3/4%7,2],
+ ['1.5','Apogee at zero (°)',track(7,0),90],['1.5','Ascending node (°)',track(8,0),180],
+ ['1.12','Sum of 24 increments',JYA.slice(1).reduce((s,y,i)=>s+y-JYA[i],0),3438],
+ ['2.5','Cube of the stated root 12',12**3,9728],
+ ['2.5','Cube of the stated root 2,024',2024**3,8291469824],
+ ['2.8','Trapezium area',12*(4+14)/2,108],
+ ['2.16','Lamp height from first shadow',12*30/(16-10),60],
+ ['2.21','Five triangular totals',(6**3-6)/6,35],
+ ['3.8','Yugas per cosmic day',14*72,1008],
+ ['4.14','Meridian arc (yojanas)',EARTH_D*3.1416/16,206+67/400],
+ ['4.39','Shadow length (yojanas)',length,143620],
+ ['4.40','Width with carried length',width(143620),689],
+ ['4.40','Width with full length',width(length),689],
+ ['4.48','Jupiter turns',REV[1]-57389112,REV[5]]]
+ const report=values.map(([verse,quantity,actual,reference])=>({verse,quantity,actual,reference,residual:actual-reference}))
+ log('commentary.calculations',{solarDistance:459585,lunarDistance:34377,earthDiameter:EARTH_D,solarDiameter:SUN_D,report},'warning')
+ return box('Arithmetic and residuals',`Residual = calculated − reference. II.5 pairs the root 12 with 9,728, leaving a residual of −8,000. The fractional 0.3125 yojana in IV.39 is lost when the length is carried as a whole number. It cannot explain the much larger IV.40 discrepancy.`+
+ table(['Verse','Quantity','Calculated','Reference','Residual'],report.map(x=>[passageLink(x.verse),x.quantity,fmt(x.actual),fmt(x.reference),fmt(x.residual)]))+
+ `<details><summary>Station counts · 1–2026 CE</summary>${table(['Planet','Raw · 1 d','Raw · ⅛ d','Grouped · 1 d','Grouped · ⅛ d'],Object.entries(audit.stations).map(([name,x])=>{const u=x['1.0'],v=x['0.125'];return [name,u.raw,v.raw,u.D2R+u.R2D,v.D2R+v.R2D]}))}</details><a href="#diagnostics">Inspect or export the calculation log →</a>`)
+}
+let selectedPassage=null,filteredEntries=[],studyFilterPage='',scriptMode='sa-Latn'
+const isIndex=()=>['commentary-index','bhaskara','somesvara'].includes(current)
+function renderIndex(){
+ const q=norm($('commentQuery').value),chapter=$('commentChapter').value,kind=$('commentKind').value
+ const exact=/^\d\.\d+$/.test(q)
+ const verseMatch=r=>(!chapter||r.id[0]===chapter)&&(!q||(exact?r.id===q:
+  norm(r.id+r.subject+writer(r)+r.iast+r.devanagari+r.translation+r.explanation+r.rule+r.example).includes(q)||commentIndex[r.commentaryStart]?.includes(q)))
+ const rows=$('commentRows')
+ if(isIndex()){
+ const subset=catalog.filter(r=>(current==='commentary-index'||writer(r)===labels[current])&&verseMatch(r))
+ filteredEntries=subset.map(r=>({verse:r.id,subject:r.subject,author:writer(r),lines:[r.commentaryStart,bh[r.commentaryStart]?.[0]],findings:studyNotes(r)}))
+ $('commentCount').textContent=`${subset.length} verses · ${new Set(subset.map(r=>r.commentaryStart)).size} distinct passages`
+ rows.innerHTML=table(['Verse','Subject','Commentary','Source lines'],subset.map(r=>[passageLink(r.id),`<a href="#c${r.id}">${r.subject}</a>`,writer(r),`${r.commentaryStart}–${bh[r.commentaryStart]?.[0]||'…'}`]))
+ }else{
+ const topic=current.split('-')[1]
+ filteredEntries=register.filter(f=>(!topic||f.topics.includes(topic))&&(!kind||f.kind===kind)&&f.refs.some(id=>{
+ const r=verseById.get(id)
+ return verseMatch(r)||(!exact&&(!chapter||id[0]===chapter)&&norm(f.kind+f.title+f.summary).includes(q))
+ }))
+ $('commentCount').textContent=`${filteredEntries.length} findings · ${new Set(filteredEntries.flatMap(f=>f.refs)).size} linked verses`
+ rows.innerHTML=filteredEntries.map(noteMarkup).join('')
+ }
+ if(!filteredEntries.length)rows.innerHTML='<p>No matches. Try another chapter or search term.</p>'
+}
+function originalText(){
+ const r=selectedPassage,entry=bh[r.commentaryStart],el=$('original')
+ el.lang=scriptMode
+ el.textContent=entry?entry[scriptMode==='sa'?2:1]:'Preparing Sanskrit text…'
+ if(entry)log('commentary.passage',{verse:r.id,writer:writer(r),start:r.commentaryStart,end:entry[0],script:scriptMode,findings:studyNotes(r).map(f=>f.title)})
+}
+function showPassage(r){
+ const entry=bh[r.commentaryStart],pos=catalog.indexOf(r),notes=studyNotes(r)
+ const adjacent=(i,text)=>catalog[i]?`<a href="#c${catalog[i].id}">${text} ${catalog[i].id}</a>`:''
+ $('commentHeading').innerHTML=`<b>${writer(r)} · Verse ${r.id}</b><h2>${r.subject}</h2><div class="studyNav">${adjacent(pos-1,'←')}<a href="#commentary-index">All verses</a><a href="#v${r.id}">Root verse &amp; translation</a>${adjacent(pos+1,'Next →')}</div>`
+ $('commentDetail').innerHTML=`<div class="box"><b>English reading of the root verse</b><p class="tr">${r.translation}</p><b>Explanation</b><p>${r.explanation}</p>${r.rule?`<div class="math"><strong>${r.rule}</strong>${r.example}</div>`:''}</div>
+ <div class="box"><h3>Sanskrit commentary</h3><div class="tools"><select id="sourceScript" aria-label="Commentary script"><option value="sa-Latn">Source IAST</option><option value="sa">Generated Devanagari</option></select><a href="#sources">GRETIL · lines ${r.commentaryStart}–<span id="lineEnd">${entry?.[0]||'…'}</span></a></div>
+ ${r.commentaryStart===3188?'<p>II.32 and II.33 share this passage.</p>':r.id==='4.50'?'<p>The two closing texts begin at lines 7284 and 7290 respectively.</p>':''}
+ <div id="original" tabindex="0"></div><small>Line breaks and irregular characters follow the electronic source. ${a(studySource,'Open the edition')}</small></div>
+ ${notes.length?`<h3>Linked findings · ${notes.length}</h3>${notes.map(noteMarkup).join('')}`:''}`
+ $('sourceScript').value=scriptMode
+ $('sourceScript').onchange=()=>{scriptMode=$('sourceScript').value;originalText()}
+ originalText()
+}
+function refreshCommentary(){
+ if(selectedPassage){
+  if(bh[selectedPassage.commentaryStart]){$('lineEnd').textContent=bh[selectedPassage.commentaryStart][0];originalText()}
+  else $('original').textContent='The embedded commentary could not be decoded. Open the linked edition below.'
+ }else renderIndex()
+}
+function showCommentPage(id,passage){
+ selectedPassage=passage
+ $('commentBrowse').hidden=!!passage
+ $('commentDetail').hidden=!passage
+ if(passage){showPassage(passage);return}
+ if(studyFilterPage!==id){$('commentQuery').value='';$('commentChapter').value='';$('commentKind').value=''}
+ studyFilterPage=id
+ $('commentHeading').innerHTML=`<b>Commentaries · Sanskrit sources</b><h2>${labels[id]}</h2>`
+ $('commentKind').hidden=isIndex()
+ $('commentIntro').innerHTML=introCopy[id]+(id==='commentary-epoch'?epochPanel():id==='commentary-checks'?numberPanel():'')
+ $('saveFindings').textContent=isIndex()?'Export index':'Export findings'
+ renderIndex()
+ log('commentary.register',{view:id,matches:filteredEntries.length})
+}
+for(const k of new Set(register.map(f=>f.kind)))$('commentKind').add(new Option(k,k))
+$('commentQuery').oninput=$('commentChapter').onchange=$('commentKind').onchange=renderIndex
+$('saveFindings').onclick=()=>{
+ const refs=new Set(filteredEntries.flatMap(f=>f.refs||[f.verse]))
+ save('commentaries',{edition:studySource,credit:'Danielle Feller after K. S. Shukla (1976), GRETIL',license:'https://creativecommons.org/licenses/by-nc-sa/4.0/',view:current,entries:filteredEntries,
+ ranges:catalog.filter(r=>refs.has(r.id)).map(r=>({verse:r.id,author:writer(r),start:r.commentaryStart,end:bh[r.commentaryStart]?.[0]}))})
+ log('commentary.export',{view:current,count:filteredEntries.length})
+}

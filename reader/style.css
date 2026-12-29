@@ -34,3 +34,16 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 13px
 @media(max-width:900px){body{display:block}aside{height:auto;z-index:2;border-bottom:1px solid var(--line);padding:12px 15px;max-height:90dvh}.brand{margin:0;display:flex;align-items:center;justify-content:space-between}#menu{display:block}nav,#compact{display:none}body.open nav{display:block;margin-top:12px}html{scroll-padding-top:75px}.bar{margin-bottom:15px}#crumb{max-width:53%}}
 @media(max-width:650px){.stats{grid-template-columns:1fr 1fr;gap:9px}.grid,header{grid-template-columns:1fr}#hero{max-width:215px;margin:4px auto -12px}h2{font-size:28px}.bar button{padding:4px}.bar{font-size:12px}.bar a{margin-left:auto}main{padding-inline:14px}.tools{gap:6px}article{padding:15px}.tools input[type=search]{flex-basis:100%}.stats a{padding:10px 13px}#pager a{max-width:48%}}
 @media print{body{display:block;background:white;color:black}aside,.tools,.bar,#pager,button{display:none}main{padding:0}.comm>div,.scroll,pre{max-height:none;overflow:visible}article{border:0;padding:0}h3,.math{break-after:avoid}header{background:white;color:black}header p{color:black}#hero{display:none}}
+.studyAuthors h3{margin:6px 0}.studyAuthors a{border-left:4px solid #527d67}.studyAuthors a+a{border-left-color:#ba9057}
+.studyCard{margin:16px 0;background:white;border-radius:10px;padding:20px;border:1px solid var(--line)}
+.studyCard h3{margin:5px 0 10px}.studyCard p{max-width:84ch}
+.citations,.studyNav{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:14px}
+.citations a:last-child:not(.cite){margin-left:auto}
+.cite{background:#eaf2eb;font:600 14px system-ui;text-decoration:none;display:inline-block;padding:5px 9px;border-radius:5px;white-space:nowrap}
+.cite:hover{background:#dfebdf}.studyNav{justify-content:space-between;padding-bottom:8px}
+#original{font:calc(var(--size)*1.1rem)/1.82 Georgia,serif;white-space:pre-wrap;max-height:64vh;overflow:auto;padding:12px;background:#faf9f4;border-radius:6px;margin:10px 0;overflow-wrap:anywhere}
+#original[lang=sa]{font-size:calc(var(--size)*1.17rem)}
+#commentaries td:first-child{width:70px}#commentaries td:last-child{white-space:nowrap}
+#commentaries .tools{align-items:center}
+@media(max-width:650px){#commentRows td,#commentRows th{font-size:13px;padding:8px}#commentRows td:last-child,#commentRows th:last-child{display:none}.studyCard{padding:14px}.studyAuthors{grid-template-columns:1fr 1fr}.studyAuthors a{padding:10px}.studyAuthors h3{font-size:19px}}
+@media print{#original{max-height:none;overflow:visible}.studyNav{display:none}}

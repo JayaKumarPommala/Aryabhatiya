@@ -2,6 +2,18 @@
 
 This standalone package implements the ABH_ROOT historical longitude profile of the ICRE V5.8.5 archive. It runs offline with Python 3.10 or newer. A C11 implementation is included for native use. The Python path needs only the standard library.
 
+## Commentaries
+
+[All findings](index.html#commentaries) indexes 70 findings linked across 121 verses. Filter by chapter or evidence type and export matching records with source ranges. The [verse index](index.html#commentary-index) opens the original IAST or generated Devanagari beside each English study reading. Direct links use `#c2.5` for a commentary and `#v2.5` for the root verse. The [epoch evidence](index.html#commentary-epoch), [numerical checks](index.html#commentary-checks) and [open questions](index.html#commentary-issues) keep external evidence and software choices distinct from the Sanskrit. II.5 and IV.40 retain the electronic readings even where recomputation differs.
+
+## Diagnostic logging
+
+Logging is required for subsequent investigations. See [AGENTS.md](AGENTS.md). The engine CLI, independent epoch audit, archive comparison and station audit automatically append timestamped JSON Lines in `.aryabhatiya/logs/YYYY-MM-DD.jsonl` under the working directory. Set `ARYABHATIYA_LOG_DIR` to change the destination. If a file cannot be written, the command reports it and writes the diagnostic records to standard error. Standard output remains the requested JSON. The optional `--trace` flag still controls the extra fields in snapshot output. Direct library and native function calls have no logging side effects.
+
+Each run has a unique ID. Logs include arguments (including coordinates), profile or evidence, intermediate checks, results and errors. Keep them local and review them before sharing. Use `with diagnostics.investigation("question", verses=[...]) as event:` in new Python investigations and emit checkpoints with `event("comparison", expected=..., actual=..., residual=...)`. The independent epoch test does not read the engine date.
+
+The browser [diagnostics panel](index.html#diagnostics) displays the last 100 records and exports the entire current page session, including the fixed profile, coordinates, numerical checks and discrepancies. Export before clearing or reloading. No browser log is uploaded or embedded in the published site.
+
 ## Sanskrit Verses
 
 Open the [research atlas](https://jayakumarpommala.github.io/Aryabhatiya/) or save [index.html](index.html) for offline use in a modern browser. The **Sanskrit Verses** menu has four chapters, 121 original verses, new English study translations, explanations and 110 illustrative calculations or procedures. Browse [patterns](index.html#patterns), [rules](index.html#rules), the [calendar explorer](index.html#wheel), [local sunrise and eclipse search](index.html#gola) and [epoch audit](index.html#epoch). The [comparison worksheets](index.html#parallel) use the Lagadha atlas conventions separately. Other traditions and external PDFs link to their source sites.

@@ -6,3 +6,4 @@ __pycache__/
 *.o
 bench_arya
 .venv/
+.aryabhatiya/logs/

@@ -18,7 +18,18 @@ const catalog=articles.map(el=>({id:el.id.slice(1),subject:el.querySelector('h3'
   commentaryStart:+el.querySelector('.comm').dataset.line}))
 const corpus=catalog.map(r=>norm(Object.values(r).slice(1,-1).join(' ')))
 let bh={},commentIndex={},readingSize=1,current='overview',activeDay=0,snapshot=[],historyLog=[]
-const log=s=>{historyLog.push(s);$('log').textContent=historyLog.slice(-100).join('\n')||'No recorded actions.'}
+const sessionId=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9)
+let serial=0
+function log(stage,data={},level='info'){
+ const entry={schema:1,session:sessionId,sequence:++serial,utc:new Date().toISOString(),page:current,stage,level,data}
+ historyLog.push(entry)
+ if(current==='diagnostics')renderLog()
+}
+function renderLog(){
+ $('log').textContent=historyLog.length?historyLog.slice(-100).reverse().map(row=>row.utc+'  '+row.level+'  '+row.stage+'  '+JSON.stringify(row.data).slice(0,240)).join('\n'):'No recorded actions.'
+}
+window.addEventListener('error',e=>log('browser.error',{message:e.message,line:e.lineno,column:e.colno},'error'))
+window.addEventListener('unhandledrejection',e=>log('browser.rejection',{reason:String(e.reason)},'error'))
 function renderComm(el){
  const data=bh[el.dataset.line],target=el.querySelector('div')
  if(!data||target.childElementCount)return
@@ -33,14 +44,14 @@ async function loadText(){
  bh=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
  for(const [k,v] of Object.entries(bh))commentIndex[k]=norm(v[1]+v[2])
  all('.comm[open]').forEach(renderComm)
- log('Loaded 120 commentary ranges for 121 verses')
- }catch(e){log('Commentary unavailable. Use a browser with gzip DecompressionStream support.')
+ log('commentary.loaded',{ranges:Object.keys(bh).length,verses:catalog.length})
+ }catch(e){log('commentary.unavailable',{message:String(e)},'error')
  all('.comm>div').forEach(el=>el.innerHTML=`Open the ${a('https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_AryabhaTa-AryabhaTIya-comm.htm','source edition')} or use a current browser to read offline.`)}
  if(!$('reading').hidden)search()
 }
-all('.comm').forEach(el=>el.ontoggle=()=>{if(el.open)renderComm(el)})
+all('.comm').forEach(el=>el.ontoggle=()=>{if(el.open){renderComm(el);log('verse.commentary',{verse:el.closest('article').id.slice(1),line:+el.dataset.line})}})
 $('cards').innerHTML=chapters.map((s,i)=>`<a class="box" href="#${s.id}"><b>Chapter 0${i+1} &nbsp; →</b><h3>${s.querySelector('h2').innerHTML}</h3>${s.querySelector('p').textContent}</a>`).join('')
-$('variants').innerHTML=table(['Verse','Reading or caution'],all('.note').map(n=>[link(n.closest('article').id.slice(1)),n.lastChild.data]).concat([[link('4.6'),'The second 5 in the commentary corresponds to the round Earth verse.'],[link('2.32'),'One kuṭṭaka discussion covers this verse and II.33.']]))
+$('variants').innerHTML=table(['Verse','Reading or caution'],all('.note').map(n=>[link(n.closest('article').id.slice(1)),n.lastChild.data]).concat([[link('2.5'),'Lines 1366–1367 pair 9,728 with a root of 12. The reverse check gives 1,728. <a href="#commentary-checks">See the residuals</a>.'],[link('4.6'),'The second 5 in the commentary corresponds to the round Earth verse.'],[link('2.32'),'One kuṭṭaka discussion covers this verse and II.33.']]))
 function search(){
  const raw=$('search').value.trim(),q=norm(raw),field=$('field').value
  let count=0
@@ -251,9 +262,9 @@ function parseDate(s,greg=true){
  return d+Math.floor((153*v+2)/5)+365*u+Math.floor(u/4)+(greg?Math.floor(u/400)-Math.floor(u/100)-32045:-32083)-.5+(h*3600+min*60+sec)/86400-EPOCH_UT
 }
 function setDay(d){
- if(!Number.isFinite(d)||Math.abs(d)>2e9){$('issue').textContent='Use a valid date or a day between −2 and +2 billion.';return}
+ if(!Number.isFinite(d)||Math.abs(d)>2e9){log('day.invalid',{day:String(d)},'error');$('issue').textContent='Use a valid date or a day between −2 and +2 billion.';return}
  $('issue').textContent='';activeDay=d;$('day').value=d;$('slider').value=mod(Math.floor(d),365)
- snapshot=chart(d);log(`Day ${d} · JD ${fx(d+EPOCH_UT,8)} · Sun ${fx(snapshot[0].lon,8)}° · Moon ${fx(snapshot[1].lon,8)}°`)
+ snapshot=chart(d);log('positions',{day:d,jdUT:d+EPOCH_UT,profile:'ABH_ROOT',nodes:'fixed',phase:phaseNow(),bodies:snapshot})
  const phase=phaseNow(),t=1+Math.floor(phase/12)
  $('sky').innerHTML=$('innerWheel').innerHTML=wheel()
  $('state').innerHTML=`<b>Julian day · UT</b><h3>${fx(d+EPOCH_UT,6)}</h3><p>${t<=15?'Śukla':'Kṛṣṇa'} · Tithi ${(t-1)%15+1} of 15<br>${snapshot[1].star} · Pāda ${snapshot[1].pada}</p><p style="color:#985610">● Sun ${fx(snapshot[0].lon)}°</p><p>● Moon ${fx(snapshot[1].lon)}°</p><p style="color:#87518b">● Ascending node ${fx(snapshot[7].lon)}°</p><small>Clockwise from Aries · 27 sectors</small>`
@@ -278,8 +289,9 @@ all('[data-date]').forEach(b=>b.onclick=()=>{$('date').value=b.dataset.date;$('c
 function showDaylight(){
  $('eclipses').textContent=''
  const lat=val('latitude'),east=val('east')
- if(!(Math.abs(lat)<=90&&Math.abs(east)<=180)){$('sunlight').textContent='Use latitude within ±90° and longitude within ±180°.';return false}
+ if(!(Math.abs(lat)<=90&&Math.abs(east)<=180)){log('horizon.invalid',{lat,east},'error');$('sunlight').textContent='Use latitude within ±90° and longitude within ±180°.';return false}
  const {hits,duration}=daylight(activeDay,lat,east)
+ log('horizon',{day:activeDay,lat,east,localMeanHours:hits,daylightHours:duration})
  $('sunlight').innerHTML=box('Local mean solar time',hits.map(h=>`${h.type} ${new Date(Math.round(h.hour*3600)*1000).toISOString().slice(11,19)}`).join(' · ')+(hits.length?'':duration?'Polar day':'Polar night')+`<p>Daylight ${fx(duration)} h · ${fx(duration*2.5)} nāḍīs</p><small>Geometric centre without refraction, terrain or civil time zones. See ${link('4.26')}.</small>`)
  return true
 }
@@ -289,11 +301,11 @@ $('scan').onclick=()=>{
  if(!showDaylight())return
  const es=eclipses(activeDay,Number($('span').value),val('latitude'),val('east'))
  $('eclipses').innerHTML=es.length?table(['Eclipse','Magnitude','First · optional inner · maximum · optional inner · last (JD)'],es.map(e=>[e.body+' · '+e.kind,fx(e.magnitude),e.contacts.map(c=>fx(c.jd,6)+(c.above?'':'*')).join(' · ')])):'No eclipses found for these conditions.'
- log(`${es.length} eclipses in ${$('span').value} days at ${val('latitude')}°, ${val('east')}° starting ${activeDay}`)
+ log('eclipses',{day:activeDay,days:Number($('span').value),lat:val('latitude'),east:val('east'),events:es})
 }
 $('compare').onclick=()=>{
  const tol=val('tol'),n=Number($('precision').value),out=[]
- if(!(tol>=0&&tol<=180))return $('match').textContent='Tolerance must be 0–180°.'
+ if(!(tol>=0&&tol<=180)){log('observations.invalid',{tol},'error');return $('match').textContent='Tolerance must be 0–180°.'}
  for(const [i,key] of ['Sun','Moon'].entries()){
  const x=val('obs'+key);if(!Number.isFinite(x))continue
  const diff=delta(snapshot[i].lon-x)
@@ -302,7 +314,7 @@ $('compare').onclick=()=>{
  const t=val('obsT')
  if(Number.isFinite(t))out.push(Number.isInteger(t)&&t>=1&&t<=30?'Tithi '+(1+Math.floor(phaseNow()/12)===t?'matches':'differs'):'Use a tithi from 1 to 30.')
  $('match').textContent=out.join(' / ')||'Enter at least one constraint.'
- if(out.length)log(`Day ${activeDay} · ${out.join(' / ')}`)
+ log('observations',{day:activeDay,tol,sun:val('obsSun'),moon:val('obsMoon'),tithi:t,results:out},out.length?'info':'warning')
 }
 $('sines').innerHTML=table(['Step','Arc °','Increment','Jyā','Jyā − R sin θ'],JYA.map((y,i)=>[i,i*STEP,i?y-JYA[i-1]:'—',y,fx(y-R*Math.sin(i*Math.PI/48))]))
 function inspect(){const x=val('angle');$('jResult').textContent=Number.isFinite(x)?`J(${x}°) = ${fx(J(x),6)} · J/R = ${fx(sin(x),9)}`:'Enter an angle.'}
@@ -322,14 +334,16 @@ function save(name,value){
  b.download='aryabhatiya-'+name+'.json';b.click();setTimeout(()=>URL.revokeObjectURL(b.href),1000)
 }
 $('dataset').onchange=showData;$('download').onclick=()=>save($('dataset').value,datasets[$('dataset').value])
-$('export').onclick=()=>save('trace',{historyLog,activeDay,snapshot});$('clear').onclick=()=>{historyLog=[];$('log').textContent='Log cleared.'}
+$('export').onclick=()=>save('trace',{profile:'ABH_ROOT',nodes:'fixed',canon,historyLog,activeDay,snapshot});$('clear').onclick=()=>{historyLog=[];$('log').textContent='Log cleared.'}
 function check(){
  const errors=chart(0).map(p=>Math.max(Math.abs(delta(p.lon-audit.kali_zero.bodies[p.name].longitude_deg)),Math.abs(p.lat-audit.kali_zero.bodies[p.name].latitude_deg)))
  const results=[['Commentary line coverage',Object.values(bh).reduce((s,x)=>s+x[1].split('\n').length,0),7296],
  ['Root verses',articles.length,121],['Verses with worked examples',catalog.filter(x=>x.example).length,'inventory'],['J(30°)',J(30),R/2],['Quarter weekday offset',DAYS*.75%7,2],['Lunar node at origin',track(8,0),180],['Apsis at origin',track(7,0),90],['Epoch coordinates · maximum error vs Python',Math.max(...errors).toExponential(2)+'°','< 10⁻⁸°']]
+ log('computational.audit',{results,maxAngleError:Math.max(...errors)})
  $('check').innerHTML='<h2>Computational audit</h2>'+table(['Check','Computed','Reference'],results)+`<p>Coordinates use all nine rows of the archived day-zero snapshot. The numerical cross-check tests implementation agreement. The <a href="#epoch">historical epoch audit</a> uses separate evidence.</p>`
 }
 page('check','')
+/* COMMENTARY */
 function mobile(open){
  document.body.classList.toggle('open',open)
  $('menu').setAttribute('aria-expanded',String(open))
@@ -350,7 +364,8 @@ function filter(){
 $('filter').oninput=filter
 function route(){
  const hash=location.hash.slice(1),target=/^v\d\.\d+$/.test(hash)?$(hash):null
- const id=target?'ch'+hash[1]:menu.some(n=>n.hash==='#'+hash)?hash:'overview'
+ const passage=/^c[1-4]\.\d+$/.test(hash)?catalog.find(r=>r.id===hash.slice(1)):null
+ const id=passage?'commentary-index':target?'ch'+hash[1]:menu.some(n=>n.hash==='#'+hash)?hash:'overview'
  current=id;mobile(false)
  if($('filter').value){$('filter').value='';filter()}
  const index=menu.findIndex(n=>n.hash==='#'+id)
@@ -359,7 +374,7 @@ function route(){
  $('crumb').textContent=node.parentElement.querySelector('summary').textContent+' / '+(target?hash.slice(1):routeName(id))
  document.title='Āryabhaṭīya · '+(target?hash.slice(1):routeName(id))
  const textPage=id==='corpus'||/^ch\d$/.test(id),rules=id.startsWith('rules'),pat=findings.some(f=>f[0]===id)||id==='patterns'
- all('#pages>section').forEach(el=>el.hidden=el.id!==(rules?'rules':pat?'patterns':id))
+ all('#pages>section').forEach(el=>el.hidden=el.id!==(commentPages.has(id)?'commentaries':rules?'rules':pat?'patterns':id))
  $('reading').hidden=!textPage
  if(textPage){
  $("search").value="";$("field").value="verse";$("author").value=""
@@ -368,6 +383,8 @@ function route(){
  if(rules){$('ruleSearch').value='';$('only').checked=false;inventory()}
  if(pat)patterns(id)
  if(id==='check')check()
+ if(id==='diagnostics')renderLog()
+ if(commentPages.has(id))showCommentPage(id,passage)
  $('pager').innerHTML=(index?`<a href="${menu[index-1].hash}">← ${menu[index-1].textContent}</a>`:'<span></span>')+(index<menu.length-1?`<a href="${menu[index+1].hash}">${menu[index+1].textContent} →</a>`:'')
  if(target)target.scrollIntoView();else window.scrollTo(0,0)
  if(innerWidth>900&&node.getBoundingClientRect().bottom>innerHeight)node.scrollIntoView({block:'nearest'})
@@ -418,10 +435,10 @@ function timeInput(id){
 }
 $('assess').onclick=()=>{
  const s=timeInput('riseS'),m=timeInput('riseM'),t=val('riseT'),err=val('riseErr'),w=val('riseTol')
- if(Number.isNaN(s)||Number.isNaN(m)||!(err>=0)||($('riseT').value&&!(Number.isInteger(t)&&t>=1&&t<=30))||($('riseTol').value&&!(w>0)))return $('delay').textContent='Check the dates, clock offsets, tithi and uncertainty.'
+ if(Number.isNaN(s)||Number.isNaN(m)||!(err>=0)||($('riseT').value&&!(Number.isInteger(t)&&t>=1&&t<=30))||($('riseTol').value&&!(w>0))){log('rise.invalid',{tithi:t,uncertainty:err,tolerance:w},'error');return $('delay').textContent='Check the dates, clock offsets, tithi and uncertainty.'}
  const d=m-s,low=d-err,high=d+err,ok=s!==null&&m!==null
  const label=t&&t!==29?'Different tithi':!ok?'Missing observation':high<0?'Moon rises earlier':!t||low<=0?'Insufficient evidence':!w?'Later moonrise, tolerance unspecified':high<=w?'Candidate within tolerance':low>w?'Outside tolerance':'Uncertain at this tolerance'
  $('delay').textContent=(ok?`Delay ${fx(d,2)} minutes, interval ${fx(low,2)} to ${fx(high,2)}. `:'')+label+'. This cannot confirm a historical date.'
- log('Rise worksheet · '+label)
+ log('rise.comparison',{delayMinutes:ok?d:null,uncertainty:err,tolerance:w,tithi:t,outcome:label})
 }
-setDay(0);route();loadText().then(()=>{if(current==='check')check()})
+setDay(0);route();loadText().then(()=>{if(current==='check')check();if(commentPages.has(current))refreshCommentary()})

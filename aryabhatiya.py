@@ -290,7 +290,18 @@ def group_stations(events):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    from diagnostics import investigation
+    with investigation("engine", argv=sys.argv[1:]) as event:
+        _run_cli(event)
+
+
+def _run_cli(event):
+    class Parser(argparse.ArgumentParser):
+        def error(self, message):
+            event("invalid_input", reason=message)
+            super().error(message)
+
+    parser = Parser(description=__doc__)
     when = parser.add_mutually_exclusive_group(required=True)
     when.add_argument("--days", type=float, help="Kali ahargaṇa")
     when.add_argument("--jd", type=float, help="Julian Day UT")
@@ -325,6 +336,11 @@ def main():
             parser.error("Supply --lat and --east together")
         if args.lat is not None and not (args.solar_day or args.eclipses):
             parser.error("Observer applies to --solar-day or --eclipses")
+        event("profile", backend="native" if args.native else "python",
+              planetary_nodes="moving" if args.moving_nodes else "fixed",
+              calendar=args.calendar or ("gregorian" if args.date else None),
+              time_scale="UT", epoch_jd=EPOCH_UT, requested_day=days if math.isfinite(days) else str(days),
+              period_days=DAYS, jya_radius=R, revolutions=REV)
         if args.solar_day:
             if args.lat is None or args.span is not None or args.step is not None or args.trace:
                 parser.error("--solar-day needs coordinates and takes no span, step or trace")
@@ -344,8 +360,20 @@ def main():
         else:
             if args.span is not None or args.step is not None:
                 parser.error("Choose --phase or --stations for event searches")
-            result = engine.snapshot(days, args.trace)
-        print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
+            detailed = engine.snapshot(days, True)
+            event("corrections", day=days, snapshot=detailed)
+            result = detailed
+            if not args.trace:
+                for row in result["bodies"].values():
+                    row.pop("trace_deg", None)
+                    row.pop("geometry", None)
+        output = json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False)
+        if args.stations or args.phase is not None:
+            event("crossings", start_day=days, end_day=days+args.span, count=len(result),
+                  first=result[:1], last=result[-1:])
+        elif args.solar_day or args.eclipses:
+            event("horizon" if args.solar_day else "eclipses", start_day=days, result=result)
+        print(output)
     except (ValueError, OSError, ArithmeticError) as exc:
         parser.error(str(exc))
 

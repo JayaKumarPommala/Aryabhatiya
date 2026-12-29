@@ -15,8 +15,14 @@ def scan(engine, body, start, end, step):
 
 
 if __name__ == "__main__":
-    native = Engine(native=True)
-    start = calendar_jd("1-01-01","julian")-EPOCH_UT
-    end = calendar_jd("2027-01-01","julian")-EPOCH_UT
-    print(json.dumps({body:{step:scan(native,body,start,end,step) for step in (1.0,0.125)}
-                      for body in PLANETS},indent=2))
+    from diagnostics import investigation
+    with investigation("stations", backend="native", calendar="Julian",
+                       years=[1,2026], steps_days=[1,.125]) as event:
+        native = Engine(native=True)
+        start = calendar_jd("1-01-01","julian")-EPOCH_UT
+        end = calendar_jd("2027-01-01","julian")-EPOCH_UT
+        report = {}
+        for body in PLANETS:
+            report[body] = {step:scan(native,body,start,end,step) for step in (1.0,0.125)}
+            event("crossings", planet=body, start_day=start, end_day=end, results=report[body])
+        print(json.dumps(report,indent=2))

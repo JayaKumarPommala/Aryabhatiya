@@ -52,4 +52,8 @@ def compare(path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("core_pkg",type=Path)
-    print(json.dumps(compare(parser.parse_args().core_pkg),indent=2))
+    from diagnostics import investigation
+    with investigation("archive", profile="ABH_ROOT", backends=["python","native"]) as event:
+        report = compare(parser.parse_args().core_pkg)
+        event("comparison", **report)
+        print(json.dumps(report,indent=2))
