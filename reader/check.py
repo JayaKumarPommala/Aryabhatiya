@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===80')
-    assert page.locator('#commentRows .studyCard').count()==80
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===83')
+    assert page.locator('#commentRows .studyCard').count()==83
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -132,7 +132,8 @@ def run(browser,width):
     case=json.loads(dl.value.path().read_text())['entries'][0]['phaseCase']
     assert case['id']=='LE08277' and not case['locations'][0]['contacts']
     go('commentary-sky')
-    assert page.locator('#commentRows .studyCard').count()==4
+    assert page.locator('#commentRows .studyCard').count()==7
+    assert page.locator('#commentRows .studyCard a[href^="https://"]').count()==3
     assert page.locator('#skyAngles tbody tr').count()==6
     assert '10.341°' in page.locator('#skyAngles').inner_text()
     for i,value in enumerate(['3.089°','5.054°','5.388°'],1):
@@ -142,7 +143,11 @@ def run(browser,width):
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     with page.expect_download() as dl:
         page.click('#saveFindings')
-    sky=json.loads(dl.value.path().read_text())['sky']
+    exported=json.loads(dl.value.path().read_text())
+    history=[entry for entry in exported['entries'] if entry['kind']=='Historical evidence']
+    assert len(history)==3 and all(entry['source']['url'].startswith('https://') for entry in history)
+    assert all(any(name in entry['title'] for entry in history) for name in ('Haridatta','Parameśvara','Saha and Lahiri'))
+    sky=exported['sky']
     assert sky['scan']['days']==56354196 and sky['control_day']==sky['control']['elapsed']
     go('commentary-epoch')
     assert page.locator('#commentIntro details tbody tr').count()==13
