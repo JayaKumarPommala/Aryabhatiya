@@ -1,0 +1,10 @@
+{
+  "source": "https://eclipse.gsfc.nasa.gov/LEcat5/LE2001-2100.html",
+  "notes": "Catalogue durations are umbral U1–U4 and total U2–U3 in minutes. Greatest is listed in TD, not UT; no individual contact times inferred.",
+  "events": {
+    "LE09698": {"umbral_minutes": 187.4, "total_minutes": 14.5},
+    "LE09699": {"umbral_minutes": 208.4, "total_minutes": null},
+    "LE09700": {"umbral_minutes": 207.2, "total_minutes": 84.9},
+    "LE09701": {"umbral_minutes": 219.8, "total_minutes": 85.0}
+  }
+}

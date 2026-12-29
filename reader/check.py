@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===238')
-    assert page.locator('#commentRows .studyCard').count()==238
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===247')
+    assert page.locator('#commentRows .studyCard').count()==247
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -284,6 +284,15 @@ def run(browser,width):
     assert len(report['entries'])==20
     assert report['somesvara']['profiles']['weekly_28']['summary']['resolved']==10
     assert report['somesvara']['profiles']['weekly_28']['summary']['matches']==48
+    go('commentary-contactclock')
+    assert page.locator('#commentRows .studyCard').count()==9
+    assert page.locator('.contactClockCase').count()==8
+    assert 'No umbral contact' in page.locator('#contactClockTrace').inner_text()
+    page.locator('.contactClockCase').nth(1).click()
+    assert 'LE09699' in page.locator('#contactClockTrace').inner_text()
+    page.select_option('#contactClockPeriod','recent')
+    assert page.locator('#contactClockRows tbody tr').count()==49
+    assert page.evaluate("historyLog.some(r=>r.stage==='commentary.contactClockCase')")
     go('commentary-kalistate')
     assert page.locator('#commentRows .studyCard').count()==9
     assert page.locator('.kaliStateCase').count()==9
