@@ -80,3 +80,11 @@ In eclipse_review.py compare each catalogue maximum JD = 588466 − 0.5 + k + re
 Separately compute conjunction or opposition with the unchanged engine. SE08157 and SE08159 precede sunrise, and LE08277 precedes the previous sunset by about 2.55 h. Ten of thirteen phases lie in those intervals. A phase time differs from the time of greatest eclipse. No record is shifted. The explicit rule connecting an observation at night to the count at dawn remains unverified.
 
 The [phase audit](PHASES.md) compares SE08157, SE08159 and LE08277 with catalogue phases in UT and checks local contacts separately. The original greatest-eclipse comparison remains available in V04.
+
+## Backtracking a Gregorian date
+
+[Commentaries → Kali epoch evidence](../index.html#commentary-epoch) opens on today’s Chicago date. Use the date field to choose another day, or run `python3 kali_day.py 2026-12-28`. Omitting the date uses America/Chicago. The returned number labels the day from sunrise. An instant before local sunrise belongs to the previous count. The browser shows the engine’s geometric sunrise at the Laṅkā reference, independently of the choice of date label.
+
+Start with the [recorded pairing attributed to Nīlakaṇṭha](https://www2.nao.ac.jp/~mitsurusoma/WS2014/subbarayappa.pdf#page=4) and [SE08238](https://eclipse.gsfc.nasa.gov/SEcat5/SE1401-1500.html). On 6 March 1467 Julian (15 March Gregorian), JDN 2,256,944, the reported Kali count is 1,668,478. The day number for 28 December 2026 Gregorian is 2,461,403. The intervening 204,459 days give 1,872,937 elapsed days. This is 267,562 weeks and three days, taking Friday to Monday. The ordinal label is 1,872,938.
+
+Subtracting the elapsed count gives JDN 588466, Friday 18 February 3102 BCE Julian. This arithmetic is conditional on the recorded pairing. It neither assumes the engine epoch as input nor proves a physical conjunction. The eight solar controls agree. Using the five lunar UT dates without night relabelling gives 1,872,938 as an elapsed count, one too many. That numerical coincidence with the ordinal is a separate issue.

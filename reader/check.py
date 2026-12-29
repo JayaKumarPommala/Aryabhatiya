@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===75')
-    assert page.locator('#commentRows .studyCard').count()==75
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===76')
+    assert page.locator('#commentRows .studyCard').count()==76
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -133,6 +133,19 @@ def run(browser,width):
     assert case['id']=='LE08277' and not case['locations'][0]['contacts']
     go('commentary-epoch')
     assert page.locator('#commentIntro details tbody tr').count()==13
+    assert page.evaluate("$('kaliDate').value===chicagoDate()")
+    page.click('#kaliExample')
+    assert page.locator('#kaliElapsed').inner_text()=='1,872,937'
+    assert page.evaluate('dayResult.zero===588466 && dayResult.weekday==="Monday"')
+    page.fill('#kaliDate','2026-12-29')
+    assert page.locator('#kaliElapsed').inner_text()=='1,872,938'
+    page.fill('#kaliDate','1467-03-15')
+    assert page.locator('#kaliElapsed').inner_text()=='1,668,478'
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    assert json.loads(dl.value.path().read_text())['backtrack']['interval']==0
+    page.click('#kaliToday')
+    assert page.evaluate("$('kaliDate').value===chicagoDate()")
     go('commentary-checks')
     go('diagnostics')
     with page.expect_download() as dl:

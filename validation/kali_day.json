@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-28",
+  "jdn": 2461403,
+  "anchor_jdn": 2256944,
+  "interval_days": 204459,
+  "elapsed": 1872937,
+  "ordinal_day": 1872938,
+  "zero_jdn": 588466,
+  "zero_julian": [
+    -3101,
+    2,
+    18
+  ],
+  "weekday_monday_zero": 0,
+  "controls": [
+    {
+      "id": "SE08087",
+      "source_day": 1643524,
+      "source_jdn": 2231990,
+      "interval_days": 229413,
+      "value": 1872937,
+      "residual_days": 0
+    },
+    {
+      "id": "SE08109",
+      "source_day": 1647156,
+      "source_jdn": 2235622,
+      "interval_days": 225781,
+      "value": 1872937,
+      "residual_days": 0
+    },
+    {
+      "id": "SE08118",
+      "source_day": 1648722,
+      "source_jdn": 2237188,
+      "interval_days": 224215,
+      "value": 1872937,
+      "residual_days": 0
+    },
+    {
+      "id": "SE08138",
+      "source_day": 1652000,
+      "source_jdn": 2240466,
+      "interval_days": 220937,
+      "value": 1872937,
+      "residual_days": 0
+    },
+    {
+      "id": "SE08147",
+      "source_day": 1653387,
+      "source_jdn": 2241853,
+      "interval_days": 219550,
+      "value": 1872937,
+      "residual_days": 0
+    },
+    {
+      "id": "SE08157",
+      "source_day": 1655130,
+      "source_jdn": 2243596,
+      "interval_days": 217807,
+      "value": 1872937,
+      "residual_days": 0
+    },
+    {
+      "id": "SE08159",
+      "source_day": 1655484,
+      "source_jdn": 2243950,
+      "interval_days": 217453,
+      "value": 1872937,
+      "residual_days": 0
+    },
+    {
+      "id": "SE08160",
+      "source_day": 1655662,
+      "source_jdn": 2244128,
+      "interval_days": 217275,
+      "value": 1872937,
+      "residual_days": 0
+    },
+    {
+      "id": "LE08260",
+      "source_day": 1652694,
+      "source_jdn": 2241159,
+      "interval_days": 220244,
+      "value": 1872938,
+      "residual_days": 1
+    },
+    {
+      "id": "LE08264",
+      "source_day": 1653403,
+      "source_jdn": 2241868,
+      "interval_days": 219535,
+      "value": 1872938,
+      "residual_days": 1
+    },
+    {
+      "id": "LE08272",
+      "source_day": 1654614,
+      "source_jdn": 2243079,
+      "interval_days": 218324,
+      "value": 1872938,
+      "residual_days": 1
+    },
+    {
+      "id": "LE08277",
+      "source_day": 1655293,
+      "source_jdn": 2243758,
+      "interval_days": 217645,
+      "value": 1872938,
+      "residual_days": 1
+    },
+    {
+      "id": "LE08279",
+      "source_day": 1655647,
+      "source_jdn": 2244112,
+      "interval_days": 217291,
+      "value": 1872938,
+      "residual_days": 1
+    }
+  ]
+}

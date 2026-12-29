@@ -13,6 +13,7 @@ function finding(kind,title,summary,verseIds,topics='',related=''){
  if(refs.some(v=>!verseById.has(v)))throw Error('Unknown commentary verse in '+title)
  register.push({kind,title,summary,refs,topics:topics.split(' ').filter(Boolean),related})
 }
+finding('Calculation','Backtracking the Kali day from 28 December 2026','Nīlakaṇṭha’s day 1,668,478 plus 204,459 days gives 1,872,937 elapsed days on Monday, 28 December 2026. Counting day zero as the first day gives 1,872,938. Friday plus three weekdays is Monday. The eight solar records agree with the elapsed count.','1.5 3.5 3.10 4.38','epoch','commentary-epoch')
 finding('Commentary','Three starting weekdays','Bhāskara distinguishes Thursday at the start of the kalpa, Wednesday at the start of the yuga and Friday at the start of Kali. The clock chosen for a day count determines which weekday to use.','1.4 1.5 3.5','epoch checks','epoch')
 finding('Commentary','Two offsets survive at Kali zero','Bhāskara gives three signs for the lunar apogee and six for the node when counting from Kali. In degrees these are 90° and 180°. Applying zero to both would erase information from the preceding three quarters.','1.4 1.5','epoch checks','wheel')
 finding('Calculation','Mean conjunction and corrected separation',`On day zero the seven mean longitudes coincide. The corrected Sun is ${fx(audit.kali_zero.bodies.Sun.longitude_deg,9)}° and the Moon ${fx(audit.kali_zero.bodies.Moon.longitude_deg,9)}°. The difference is ${fx(audit.kali_zero.elongation_deg,9)}°. A model origin alone cannot establish an observed conjunction.`,'1.3 1.4 1.5 3.22 3.23 3.24','epoch checks','diagnostics')
@@ -250,11 +251,58 @@ const introCopy={
  'commentary-epoch':'<p>Read the weekday argument alongside the historical comparison. The transmitted intervals and the external calendar test answer different questions.</p>',
  'commentary-checks':'<p>Recompute selected identities with the unchanged constants. The station and archive results come from the embedded validation records.</p>'
 }
+const dayProof=audit.kali_day
+let dateChoice='',dayResult=null
+const chicagoDate=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
+function backtrackPanel(){
+ return box('Backtrack a Kali day',`<div class="tools"><label>Gregorian date <input type="date" id="kaliDate" min="0001-01-01" max="9999-12-31"></label>
+ <button id="kaliToday">Today in Chicago</button><button id="kaliExample">28 Dec 2026</button></div>
+ <div id="kaliResult" aria-live="polite"></div>
+ <small>${a('https://www2.nao.ac.jp/~mitsurusoma/WS2014/subbarayappa.pdf#page=4','Nīlakaṇṭha · recorded count')} · ${a('https://eclipse.gsfc.nasa.gov/SEcat5/SE1401-1500.html','NASA · SE08238')} · ${a(repo+'kali_day.py','Recompute')}</small>`)
+}
+function updateBacktrack(){
+ const input=$('kaliDate'),field=$('kaliResult')
+ dayResult=null
+ if(!input.value||!input.validity.valid){
+  field.textContent='Choose a valid date between years 1 and 9999.'
+  log('commentary.kali.invalid',{input:input.value},'warning')
+  return
+ }
+ dateChoice=input.value
+ // Date-only UTC midnight is used as an integer day index, independent of the engine clock.
+ const jdn=input.valueAsNumber/86400000+2440588
+ const interval=jdn-dayProof.anchor_jdn,elapsed=1668478+interval,zero=jdn-elapsed
+ const weekday=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][mod(jdn,7)]
+ const controls=dayProof.controls.map(r=>{
+  const span=jdn-r.source_jdn,value=r.source_day+span
+  return {id:r.id,span,value,residual:value-elapsed}
+ })
+ const hits=controls.filter(r=>r.id.startsWith('SE')&&r.residual===0).length
+ const lunar=controls.filter(r=>r.id.startsWith('LE')&&r.residual===1).length
+ const rise=daylight(elapsed,0,LANKA_EAST).hits.find(v=>v.type==='Sunrise').hour
+ const ut=mod(rise-LANKA_EAST/15,24)
+ const riseUT=new Date(Math.round(ut*3600)*1000).toISOString().slice(11,19)
+ dayResult={date:dateChoice,weekday,jdn,interval,elapsed,ordinal:elapsed+1,zero,controls,riseUT}
+ log('commentary.kali.backtrack',{anchor:'1467-03-06 Julian',recorded:1668478,calendar:'Gregorian',profile:'ABH_ROOT',coordinates:[0,LANKA_EAST],...dayResult},hits===8&&lunar===5&&zero===epoch.single_daylight_candidate?'info':'warning')
+ field.innerHTML=`<h3>${weekday} · <strong id="kaliElapsed">${fmt(elapsed)}</strong> elapsed days</h3>
+ <p>Counting the first day as one gives day ${fmt(elapsed+1)}. This date label applies from sunrise. Before sunrise locally, use the preceding count. The engine places sunrise at ${riseUT} UT at its Laṅkā reference (0°, 75°43′ E).</p>
+ <p>Nīlakaṇṭha’s eclipse on 6 March 1467 Julian carries count 1,668,478. From that date to ${dateChoice} Gregorian the interval is ${fmt(jdn)} − ${fmt(dayProof.anchor_jdn)} = ${fmt(interval)} days.</p>
+ <p><b>Back to day zero</b> · JDN ${fmt(jdn)} − ${fmt(elapsed)} = ${fmt(zero)} · Friday, 18 February 3102 BCE (Julian).</p>
+ <p>${hits}/8 solar records agree. Using the UT date of greatest eclipse directly gives one extra day for ${lunar}/5 lunar records. This check assumes the pairing of the dated eclipse with the recorded count. A modern date alone cannot establish the epoch.</p>`
+}
+function initBacktrack(){
+ const select=date=>{$('kaliDate').value=date;updateBacktrack()}
+ $('kaliToday').onclick=()=>select(chicagoDate())
+ $('kaliExample').onclick=()=>select(dayProof.date)
+ $('kaliDate').oninput=updateBacktrack
+ select(dateChoice||chicagoDate())
+}
+
 function epochPanel(){
  const r=epoch.comparisons, solar=r.filter(x=>x.id.startsWith('SE')), lunar=r.filter(x=>x.id.startsWith('LE'))
  const candidates=epoch.weekday_candidates
  log('commentary.epoch',{evidence:'validation/epoch.json',verses:['1.5','3.10','4.38'],daylightCandidates:candidates,comparisons:r},lunar.some(x=>x.catalogue_minus_record_days)?'warning':'info')
- return box('Friday · 18 February 3102 BCE',`<b>Conditional calendar result</b><p>${solar.length} solar records agree at the selected day number. All ${lunar.length} lunar records have a residual of −1 UT day. The clock fraction remains a convention. <a href="#commentary-issues">Compare both nights in V04 →</a></p>`+
+ return backtrackPanel()+box('Friday · 18 February 3102 BCE',`<b>Conditional calendar result</b><p>${solar.length} solar records agree at the selected day number. All ${lunar.length} lunar records have a residual of −1 UT day. The clock fraction remains a convention. <a href="#commentary-issues">Compare both nights in V04 →</a></p>`+
  table(['Friday JDN','06–18 hits','04–20 hits'],candidates.map(x=>[x.jdn,x.daylight_hits+'/8',x.broad_daylight_hits+'/8']))+
  `<details><summary>All thirteen catalogue comparisons</summary>${table(['Kali day','Event','Julian date · TD','UT residual (days)'],r.map(x=>[x.kali,x.id,x.date_td,x.catalogue_minus_record_days]))}</details><a href="#epoch">Full epoch audit →</a>`)
 }
@@ -345,6 +393,7 @@ function showCommentPage(id,passage){
  $('commentHeading').innerHTML=`<b>Commentaries · Sanskrit sources</b><h2>${labels[id]}</h2>`
  $('commentKind').hidden=isIndex()
  $('commentIntro').innerHTML=introCopy[id]+(id==='commentary-phases'?phaseIntro():id==='commentary-epoch'?epochPanel():id==='commentary-checks'?numberPanel():'')
+ if(id==='commentary-epoch')initBacktrack()
  if(id==='commentary-issues'){
   const buttons=all('.reviewFilters button')
   for(const b of buttons)b.onclick=()=>{
@@ -362,7 +411,7 @@ for(const k of new Set(register.map(f=>f.kind)))$('commentKind').add(new Option(
 $('commentQuery').oninput=$('commentChapter').onchange=$('commentKind').onchange=renderIndex
 $('saveFindings').onclick=()=>{
  const refs=new Set(filteredEntries.flatMap(f=>f.refs||[f.verse]))
- save('commentaries',{edition:studySource,credit:'Danielle Feller after K. S. Shukla (1976), GRETIL',license:'https://creativecommons.org/licenses/by-nc-sa/4.0/',view:current,entries:filteredEntries,
+ save('commentaries',{edition:studySource,credit:'Danielle Feller after K. S. Shukla (1976), GRETIL',license:'https://creativecommons.org/licenses/by-nc-sa/4.0/',view:current,entries:filteredEntries,backtrack:current==='commentary-epoch'?dayResult:undefined,
  ranges:catalog.filter(r=>refs.has(r.id)).map(r=>({verse:r.id,author:writer(r),start:r.commentaryStart,end:bh[r.commentaryStart]?.[0]}))})
  log('commentary.export',{view:current,count:filteredEntries.length})
 }
