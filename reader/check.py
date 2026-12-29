@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===229')
-    assert page.locator('#commentRows .studyCard').count()==229
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===238')
+    assert page.locator('#commentRows .studyCard').count()==238
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -284,6 +284,18 @@ def run(browser,width):
     assert len(report['entries'])==20
     assert report['somesvara']['profiles']['weekly_28']['summary']['resolved']==10
     assert report['somesvara']['profiles']['weekly_28']['summary']['matches']==48
+    go('commentary-kalistate')
+    assert page.locator('#commentRows .studyCard').count()==9
+    assert page.locator('.kaliStateCase').count()==9
+    assert 'Unresolved discrepancy' in page.locator('#kaliStateTrace').inner_text()
+    assert '62.32780586' in page.locator('#kaliStateTrace').inner_text()
+    page.select_option('#kaliStateFilter','all')
+    assert page.locator('.kaliStateCase').count()==49
+    page.select_option('#kaliStatePeriod','recent')
+    page.select_option('#kaliStateFilter','disagree')
+    assert page.locator('.kaliStateCase').count()==10
+    page.locator('.kaliStateCase').first.click()
+    assert page.evaluate("historyLog.some(r=>r.stage==='commentary.kaliStateCase')")
     go('commentary-refinement')
     assert page.locator('#commentRows .studyCard').count()==10
     assert page.locator('.refinementCase').count()==5
