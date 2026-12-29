@@ -4,7 +4,7 @@ This standalone package implements the ABH_ROOT historical longitude profile of 
 
 ## Sanskrit Verses
 
-Download [index.html](index.html) and open it in a browser. All 121 Sanskrit verses are embedded with Devanagari, IAST, search, verse links and printing. The **Sanskrit Verses** menu opens the four chapters.
+Open the [research atlas](https://jayakumarpommala.github.io/Aryabhatiya/) or save [index.html](index.html) for offline use in a modern browser. The **Sanskrit Verses** menu has four chapters, 121 original verses, new English study translations, explanations and 110 illustrative calculations or procedures. Browse [patterns](index.html#patterns), [rules](index.html#rules), the [calendar explorer](index.html#wheel), [local sunrise and eclipse search](index.html#gola) and [epoch audit](index.html#epoch). The [comparison worksheets](index.html#parallel) use the Lagadha atlas conventions separately. Other traditions and external PDFs link to their source sites.
 
 | Chapter | Verses |
 |---|---:|
@@ -13,7 +13,19 @@ Download [index.html](index.html) and open it in a browser. All 121 Sanskrit ver
 | [Kālakriyāpāda](index.html#ch3) | 25 |
 | [Golapāda](index.html#ch4) | 50 |
 
-The segmented text adapts T. Hayashi’s [GRETIL e-text](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_AryabhaTa-AryabhaTIya.htm) of K. S. Shukla’s 1976 edition under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Verse-level notes document changes. The chapter text does not include the entire commentaries. To regenerate, save the linked e-text as HTML, install lxml and indic-transliteration, and run `python3 reader/build.py PATH_TO_HTML`. Browser checks use `python3 reader/check.py` with Playwright and Chromium.
+The segmented text adapts T. Hayashi’s [GRETIL e-text](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_AryabhaTa-AryabhaTIya.htm) of K. S. Shukla’s 1976 edition under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Verse-level notes document changes. The [composite commentary](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_AryabhaTa-AryabhaTIya-comm.htm) was entered by Danielle Feller after Shukla’s edition. The same CC BY-NC-SA 4.0 terms apply to both electronic texts and their adaptations, including the English readings. The original IAST is retained and Devanagari generated. These are study translations awaiting independent philological review.
+
+Bhāskara I survives through IV.5. Someśvara supplies IV.6–50 in this edition. See [Yano on IV.45](https://www.jstage.jst.go.jp/article/ibk1952/26/2/26_2_1046/_pdf/-char/en). II.32–33 share one continuous exposition. The 120 ranges include all 7,296 nonempty text lines from Āryabhaṭakṛtam onward, including the closing passages for both commentators. These are text transcriptions without the printed illustrations. The builder verifies the normalized text digest and line coverage. Edit `reader/english.txt` in verse order using pipe-separated number, translation, explanation, rule and illustration fields.
+
+To regenerate, save the two linked GRETIL HTML files as `root.htm` and `comm.htm`, respectively. Install lxml and indic-transliteration. Run the following commands from the project root.
+
+```sh
+python3 reader/build.py root.htm comm.htm
+make test
+python3 reader/check.py
+```
+
+The last check requires Playwright and Chromium (set CHROME to the executable if needed). It checks the local HTML at desktop and mobile widths, all menu routes, the 121 commentary panels and browser calculations against Python. The embedded commentary uses gzip and the browser DecompressionStream API. The browser model uses the fixed-node profile and no remote runtime dependencies. The historical estimates are intended for research.
 
 ## Run from the repository root
 

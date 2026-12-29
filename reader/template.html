@@ -1,110 +1,52 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Āryabhaṭīya · Sanskrit Verses</title>
-<style>
-:root{--paper:#fcf9f0;--ink:#132f36;--gold:#a65325;--muted:#4a6263;--line:#d8d9cb;--size:1}
-*{box-sizing:border-box}
-html{scroll-padding-top:30px}
-body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,sans-serif}
-a{color:inherit;text-underline-offset:4px}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #c98245;outline-offset:3px}
-main{max-width:1350px;margin:auto;display:grid;grid-template-columns:285px 1fr;gap:clamp(32px,5vw,78px);padding:0 5%}
-aside{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;border-right:1px solid var(--line);padding:42px 28px 25px 0}
-.brand{display:flex;gap:12px;align-items:center;text-decoration:none;font:bold 25px Georgia,serif}
-.brand svg{width:44px;height:44px;color:var(--gold)}
-.kicker,.lead span{letter-spacing:.17em;font:bold 11px system-ui;color:var(--gold)}
-.kicker{margin:30px 0 10px}
-summary,button,select{cursor:pointer}
-nav summary{font-weight:650;margin:32px auto 14px}
-nav a{display:flex;gap:14px;align-items:center;font-weight:550;text-decoration:none;padding:13px 10px;margin:4px 0;border-radius:6px;font-size:15px}
-nav small{margin-left:auto;font-variant-numeric:tabular-nums}
-nav b{font-size:12px;color:var(--gold);font-variant-numeric:tabular-nums}
-nav a.active,nav a:hover{background:#e5eadf}
-aside footer{border-top:1px solid var(--line);margin-top:32px;padding-top:20px;display:grid;gap:14px;font-size:14px;color:var(--muted)}
-.content{min-width:0;padding:38px 0 90px}
-header{position:relative;overflow:hidden;border-radius:10px;background:#103840;color:#fffaf0;padding:34px 32px}
-header svg{position:absolute;right:-61px;top:-41px;width:305px;color:#e8c082;opacity:.85}
-header div{position:relative}
-header span{font:600 11px system-ui;color:#f1c083;letter-spacing:.17em}
-h1{font:400 clamp(36px,4.4vw,63px)/1.16 Georgia,serif;margin:10px 0 12px}
-header p{margin:0;color:#d1e5e0;font-size:14px}
-.tools{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:22px}
-input,select,button{font:inherit;color:inherit;background:transparent;border:1px solid #bac5bb;padding:10px 13px;border-radius:6px;font-size:15px}
-input{min-width:132px;flex:1}
-input::placeholder{color:#54686b}
-button:hover{background:#ede7d7}
-#status{display:block;color:var(--muted);font-size:13px;min-height:22px;margin:9px 0}
-.lead{margin:22px 0 0;padding:12px 0 24px;border-bottom:2px solid var(--ink)}
-h2{font:normal 38px Georgia,serif;margin:7px 0}
-em{font:22px 'Noto Serif Devanagari',serif;display:inline-block;color:var(--muted);margin-left:8px}
-.lead p{margin:0;color:var(--muted);font-size:15px}
-article{padding:25px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-article:target{background:#faf1da;box-shadow:-10px 0 #faf1da,10px 0 #faf1da}
-h3{font:600 15px system-ui;display:flex;align-items:center;gap:12px;margin:0 0 15px;color:var(--muted)}
-h3 a{font-size:14px;flex:none;color:var(--gold);font-variant-numeric:tabular-nums}
-article p{white-space:pre-line;margin:10px 0 0}
-.dev{font:calc(var(--size)*23px)/1.85 'Noto Serif Devanagari','Kokila',serif}
-.iast{font:calc(var(--size)*18px)/1.65 Georgia,serif;color:var(--muted)}
-article details{margin-top:15px;font-size:15px;max-width:65ch}
-article summary{color:var(--gold)}
-#sources{margin-top:60px;font-size:15px}
-#sources a{color:var(--gold)}
-body[data-view=dev] .iast,body[data-view=iast] .dev{display:none}
-[hidden]{display:none!important}
-@media(max-width:1000px){main{grid-template-columns:230px 1fr;gap:30px;padding:0 4%}aside{padding-right:15px}header svg{right:-135px;opacity:.45}}
-@media(max-width:780px){main{display:block;padding:0 5%}aside{height:auto;position:static;border:0;padding:18px 0 0}aside footer{display:flex;flex-wrap:wrap;padding:7px 0;margin-top:5px;border:0;font-size:13px}
-nav summary{margin:15px 0 5px}nav div{display:grid;grid-template-columns:1fr 1fr;gap:4px}nav a{padding:6px 3px;font-size:14px;gap:6px}nav small{display:none}.content{padding-top:10px}header{padding:18px}header svg{width:215px;right:-92px}header p{font-size:13px}
-h2{font-size:32px}em{font-size:18px}.dev{font-size:calc(var(--size)*20px)}.iast{font-size:calc(var(--size)*17px)}input{flex-basis:100%}.tools{margin-top:14px}.lead{margin:4px 0 0}article{padding:20px 0}}
-@media print{aside,header svg,.tools,#status{display:none}main{display:block}header,header p,header span{background:white;color:black}article{break-inside:avoid}section{break-before:page}}
-</style></head>
-<body id="top"><main>
-<aside>
-<a class="brand" href="#top"><svg viewBox="0 0 50 50" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="25" cy="25" r="18"/><path d="M25 1v48M1 25h48M8 8l34 34M8 42L42 8"/><circle cx="25" cy="25" r="8" fill="var(--paper)"/><circle cx="25" cy="25" r="3" fill="currentColor"/></svg>Āryabhaṭīya</a>
-<nav aria-label="Chapters"><details open><summary>Sanskrit Verses</summary><div><!--NAV--></div></details></nav>
-<footer><a href="#sources">Sources &amp; readings</a><a href="#top">Search all verses ↑</a></footer>
-</aside>
-<div class="content">
-<header><svg viewBox="0 0 300 300" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
-<circle cx="150" cy="150" r="136"/><circle cx="150" cy="150" r="130" stroke-width="7" stroke-dasharray="1 5.807"/><circle cx="150" cy="150" r="119"/><circle cx="150" cy="150" r="83"/><circle cx="150" cy="150" r="47"/><path d="M14 150h272M150 14v272M54 54l192 192M54 246L246 54"/><g transform="rotate(-23 150 150)"><ellipse cx="150" cy="150" rx="136" ry="32"/><path d="M14 150h272"/><circle cx="84" cy="122" r="7" fill="#103840"/></g><circle cx="150" cy="150" r="16" fill="currentColor"/></svg>
-<div><span lang="sa">आर्यभटीयम्</span><h1>Sanskrit Verses</h1><p>4 chapters &nbsp;·&nbsp; 121 verses &nbsp;·&nbsp; Devanagari and IAST</p></div></header>
-<div class="tools">
-<input type="search" id="search" placeholder="Search text, subject or verse number" aria-label="Search all 121 verses">
-<select id="view" aria-label="Script"><option value="both">Both scripts</option><option value="dev">Devanagari</option><option value="iast">IAST</option></select>
-<button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button><button id="print">Print</button>
-</div>
-<output id="status" aria-live="polite"></output>
-<!--VERSES-->
-<footer id="sources"><h2>Sources &amp; readings</h2>
-<p>The Sanskrit uses a segmented transcription. Hyphens mark compound boundaries. The Devanagari is transliterated from IAST. English headings are reading aids. Open the textual notes under individual verses to see editorial changes.</p>
-<p>Base text adapted from <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_AryabhaTa-AryabhaTIya.htm">GRETIL, Āryabhaṭīya</a>, data entry by T. Hayashi after K. S. Shukla’s INSA edition (1976). Electronic text and its adaptations are distributed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Encoding marks were removed and the indicated readings were checked against the <a href="https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/8_jyot/aryabhcu.htm">Sanskrit commentary of Bhāskara I and Someśvara</a>.</p>
-<a href="#top">Return to contents ↑</a></footer></div></main>
-<script>
-const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
-const query=$('#search'), statusText=$('#status'), chapters=all('section'), links=all('nav a');
-const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-\s]+/g,'');
-const rows=all('article').map(el=>[el,normalize(el.textContent)]);
-function filter(){
- const s=query.value.trim(), key=normalize(s);let count=0;
- for(const [el,str] of rows){
-  el.hidden=/^\d+\.\d+$/.test(s)?el.id!=='v'+s:!str.includes(key);
-  if(!el.hidden)count++;
- }
- for(const ch of chapters)ch.hidden=!ch.querySelector('article:not([hidden])');
- statusText.textContent=s?count+' of 121 verses found'+(count?'':' · Clear the search or choose a chapter.'):'Try “grahaṇa”, “चन्द्र” or “4.38”.';
-}
-function highlight(){
- let i=0;chapters.forEach((ch,j)=>{if(!ch.hidden&&ch.getBoundingClientRect().top<160)i=j});
- links.forEach((a,j)=>{a.classList.toggle('active',i===j);if(i===j)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
-}
-function reveal(){query.value='';filter();highlight()}
-links.forEach(a=>a.addEventListener('click',reveal));
-query.addEventListener('input',filter);
-$('#view').onchange=e=>document.body.dataset.view=e.target.value;
-let scale=10;
-function resize(n){scale=Math.max(8,Math.min(16,scale+n));document.documentElement.style.setProperty('--size',scale/10)}
-$('#larger').onclick=()=>resize(1);$('#smaller').onclick=()=>resize(-1);$('#print').onclick=()=>window.print();
-window.addEventListener('scroll',highlight,{passive:true});
-window.addEventListener('hashchange',()=>{const target=document.getElementById(location.hash.slice(1));if(target&&target.hidden){reveal();target.scrollIntoView()}highlight()});
-filter();highlight();
-</script></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Āryabhaṭīya · Research atlas</title><style><!--STYLE--></style></head>
+<body><aside><div class="brand"><a href="#overview"><span lang="sa">आ</span>Āryabhaṭīya<small>Research atlas</small></a><button id="menu" aria-expanded="false">☰ Menu</button></div>
+<nav aria-label="Research topics"><input type="search" id="filter" placeholder="Find a topic…" aria-label="Find a topic">
+<details open><summary>Start here</summary><a href="#overview">Overview</a><a href="#core">Yuga architecture</a><a href="#wheel">Calendar explorer</a><a href="#kalacakra">Internal kālacakra</a></details>
+<details open><summary>Sanskrit Verses</summary><a href="#corpus">All verses &amp; search</a><!--NAV--></details>
+<details><summary>Rules Inventory</summary><a href="#rules">Rule index</a><a href="#rules1">I · Constants</a><a href="#rules2">II · Mathematics</a><a href="#rules3">III · Time &amp; motion</a><a href="#rules4">IV · Sphere</a><a href="#derived">Derived rules</a></details>
+<details><summary>Patterns</summary><a href="#patterns">All patterns</a><a href="#arithmetic">Arithmetic</a><a href="#modular">Modular</a><a href="#binary">Binary</a><a href="#metrology">Metrology</a><a href="#temporal">Temporal</a><a href="#symmetry">Symmetry</a><a href="#textual">Textual</a><a href="#anomalies">Diagnostics</a><a href="#models">By Siddhānta / model</a></details>
+<details><summary>Extended summaries</summary><a href="#deficit">Half-tithi &amp; intercalation</a><a href="#parallel">Lagadha comparisons</a><a href="#drift">Mean-period drift</a><a href="#jyatable">Jyā table</a><a href="#gola">Sunrise &amp; eclipses</a></details>
+<details><summary>Use cases</summary><a href="#war">Mahābhārata</a><a href="#events">Worldwide events</a><a href="#season">Seasonal residuals</a><a href="#observations">Observational evidence</a><a href="#limits">Planetary limitations</a></details>
+<details><summary>Research &amp; validation</summary><a href="#files">Research data</a><a href="#epoch">Epoch audit</a><a href="#readings">Textual audit</a><a href="#check">Computational audit</a><a href="#diagnostics">Engine diagnostics</a><a href="#open">Open research</a></details>
+<details><summary>Reference library</summary><a href="#sources">Editions &amp; authors</a><a href="#library">PDFs &amp; documents</a></details>
+<p id="empty" hidden>No matching topics.</p><footer>Research edition<br>ABH_ROOT · Fixed nodes</footer></nav></aside>
+<main><div class="bar"><button id="compact" aria-label="Toggle sidebar">☰</button><span id="crumb"></span><a href="#corpus">⌕ Search</a><button onclick="print()">Print</button></div>
+<div id="pages">
+<section id="overview">
+<header><div><b>Indian mathematical astronomy</b><h1>Āryabhaṭīya</h1><p>Read the Sanskrit, follow the commentary and test the calculations from a single verse to a planetary cycle.</p><a class="btn" href="#ch1">Read the verses →</a> <a href="#wheel">Open explorer</a></div><div id="hero"></div></header>
+<div class="stats"><a href="#corpus"><strong>121</strong>Verses</a><a href="#rules"><strong>4</strong>Chapters</a><a href="#sources"><strong>2</strong>Commentators</a><a href="#patterns"><strong>8</strong>Pattern groups</a></div>
+<h2>Explore the chapters</h2><div class="grid" id="cards"></div>
+<h2>Follow a calculation</h2><div class="box">How long is Earth’s shadow? Start with a <a href="#v2.15">lamp and a rod</a>, use the <a href="#v1.7">three diameters</a>, then follow the same triangles into <a href="#v4.39">the eclipse rules</a>. Check the <a href="#anomalies">disputed arithmetic</a> yourself.</div></section>
+<section id="core"><h2>Yuga architecture</h2><p>The count begins with rotations. Subtracting the Sun’s turns changes the reference from stars to solar days. Subtracting them from the Moon’s turns counts meetings with the Sun.</p><div id="cycles"></div><p><a href="#v1.3">I.3–5</a> · <a href="#v3.5">III.5–8</a> · <a href="#epoch">How the Julian date was tested</a></p></section>
+<section id="corpus"><h2>Sanskrit Verses</h2><p>Search across all four chapters. Enter a verse number such as 4.38, or search for a word such as ग्रहण, grahaṇa or eclipse.</p></section>
+<div id="reading" hidden><div class="tools"><input type="search" id="search" placeholder="Search all 121 verses…" aria-label="Search all verses"><select id="field" aria-label="Search in"><option value="verse">Verse &amp; English</option><option value="comm">Commentary</option><option value="all">Everything</option></select>
+<select id="author" aria-label="Filter by commentator"><option value="">All commentators</option><option>Bhāskara I</option><option>Someśvara</option></select><select id="view" aria-label="Sanskrit script"><option value="both">Both scripts</option><option value="dev">Devanagari</option><option value="iast">IAST</option></select>
+<button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button><button id="expand">Open commentaries</button></div>
+<p id="status" role="status"></p><!--VERSES--></div>
+<section id="rules"><h2>Rule index</h2><p>Choose a chapter or filter the full index. Each number opens the Sanskrit, English reading and supporting calculation.</p><div class="tools"><input id="ruleSearch" type="search" placeholder="Filter by term, formula or number" aria-label="Filter rules"><label><input type="checkbox" id="only"> Calculations only</label></div><div id="inventory"></div></section>
+<section id="patterns"><h2>Patterns</h2><p>Each finding links back to its verses. Derived relationships are calculations on the readings. Interpretive observations carry no claim of hidden authorial intent.</p><div id="findings" class="grid"></div></section>
+<section id="wheel"><h2>Calendar explorer</h2><div id="panel"><div class="tools"><label>Kali ahargaṇa <input id="day" type="number" step="any" value="0" min="-2000000000" max="2000000000"></label><button id="prevDay">−1</button><button id="nextDay">+1</button><button id="zero">Epoch</button><button id="today">Now</button></div>
+<input id="slider" type="range" aria-label="Day within the current 365-day block" min="0" max="364" step="1" value="0">
+<div class="tools"><select aria-label="Calendar" id="calendar"><option>Gregorian</option><option>Julian</option></select><input id="date" aria-label="Signed calendar date in UT" placeholder="−3101-02-18T06:00" value="0499-03-21T00:00"><button id="apply">Use date (UT)</button></div>
+<small>Use astronomical years, with 0 for 1 BCE. The slider spans the current block of 365 whole days.</small><p id="issue" role="alert"></p>
+<div class="grid"><div id="sky"></div><div id="state" class="box"></div></div></div>
+<div id="positions"></div><p><a href="#gola">Check sunrise and eclipses →</a> · <a href="#diagnostics">Show calculation trace</a></p></section>
+<section id="gola"><h2>Sunrise &amp; eclipses</h2><p class="clock"></p><div class="tools"><label>Latitude °N <input type="number" id="latitude" value="22.5" step="any" min="-90" max="90"></label><label>Longitude °E <input id="east" type="number" step="any" value="75.7166666667" min="-180" max="180"></label><button id="site">Calculate</button></div>
+<div id="sunlight"></div><h3>Eclipse search</h3><p>Search from the selected instant. Solar contacts use local parallax. Lunar contacts use Earth’s umbra. Times are Julian days in UT. An asterisk marks a centre below the horizon.</p><div class="tools"><select id="span" aria-label="Eclipse search interval"><option>365</option><option>730</option><option>30</option></select> days <button id="scan">Find eclipses</button></div><div id="eclipses" aria-live="polite"></div></section>
+<section id="jyatable"><h2>Jyā table</h2><p>Compare the cumulative integers of <a href="#v1.12">I.12</a> with a modern sine at the same radius. A residual here is a diagnostic only.</p><label>Arc in degrees <input type="number" id="angle" step="any" value="30"></label><p class="box" id="jResult"></p><div id="sines"></div></section>
+<section id="drift"><h2>Mean-period drift</h2><p>Compare the mean year from III.5 against a chosen number of days. The default is the 1,830-day five-year count of the <a href="https://jayakumarpommala.github.io/lagada-engine/docs/#core">Lagadha atlas</a>. This is a rate comparison without an epoch offset.</p><div class="tools"><label>Years <input type="number" min="1" max="100000" id="years" value="1000"></label><label>Reference days / year <input type="number" step="any" min="1" id="reference" value="366"></label></div><div id="graph"></div></section>
+<section id="observations"><h2>Observational evidence</h2><p class="clock"></p><p>Enter one or more constraints in the same longitude frame. Angular errors use the shortest signed difference, model minus input. Tithi is the running count from 1 to 30.</p><div class="tools"><label>Sun ° <input type="number" id="obsSun" step="any"></label><label>Moon ° <input type="number" id="obsMoon" step="any"></label><label>Tithi <input type="number" min="1" max="30" id="obsT"></label><label>Tolerance ° <input id="tol" type="number" value="1" step="any"></label><label>Decimals <select id="precision"><option>3</option><option>6</option><option>9</option></select></label><button id="compare">Check values</button></div><p id="match" role="status"></p></section>
+<section id="files"><h2>Research data</h2><p>Inspect the embedded repository results, the browser’s current calculation or the verse index.</p><div class="tools"><select id="dataset" aria-label="Research data"></select><button id="download">Download JSON</button></div><pre id="json"></pre></section>
+<section id="diagnostics"><h2>Engine diagnostics</h2><p class="clock"></p><div class="tools"><button id="export">Export log</button><button id="clear">Clear log</button></div><pre id="log"></pre><h3>Current calculation</h3><pre id="trace"></pre></section>
+<section id="readings"><h2>Textual audit</h2><p>These are local editorial decisions and numerical cautions. The commentary panel preserves the source transcription, including irregular spellings and numbering. The base verse numbers govern navigation.</p><div id="variants"></div></section>
+<section id="sources"><h2>Editions &amp; authors</h2>
+<div class="box"><h3>Āryabhaṭa · Sanskrit text</h3><p><a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_AryabhaTa-AryabhaTIya.htm">GRETIL · T. Hayashi</a>, after K. S. Shukla, Indian National Science Academy, New Delhi, 1976. Segmentation marks have been cleaned and <a href="#readings">selected readings</a> emended.</p></div>
+<div class="box"><h3>Bhāskara I &amp; Someśvara · Sanskrit commentaries</h3><p><a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_AryabhaTa-AryabhaTIya-comm.htm">GRETIL · Danielle Feller</a>, after K. S. Shukla’s 1976 composite edition, electronic version of 31 July 2020. Bhāskara I through IV.5, Someśvara’s continuation from IV.6. IV.50 includes the closing passages of both. The transmitted commentary labels the globe verse 5 again. We align it with IV.6 by its opening words.</p><p>Line numbers count nonempty lines starting with Āryabhaṭakṛtam after trimming spaces. II.32 and II.33 share one discussion. The 120 ranges preserve 7,296 lines. Use IAST to check the original electronic reading. Devanagari is machine-transliterated and may retain unusual source symbols. The file contains text, including references to figures, without facsimile plates.</p></div>
+<p>Both e-texts and their adaptations, including the English study readings, are distributed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Credit to GRETIL, SUB Göttingen, and the named contributors. The English translations are new interpretive renderings of the root verses. Explanations, modern notation and illustrative numbers are editorial additions. They have not undergone an independent philological review.</p></section>
+<section id="library"><h2>PDFs &amp; documents</h2><div id="refs"></div></section>
+</div><div id="pager"></div></main>
+<script id="bh" type="application/octet-stream"><!--COMM--></script>
+<script>const canon=<!--CANON-->,audit=<!--AUDIT-->;</script>
+<script><!--JS--></script></body></html>
