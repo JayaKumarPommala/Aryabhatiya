@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===297')
-    assert page.locator('#commentRows .studyCard').count()==297
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===305')
+    assert page.locator('#commentRows .studyCard').count()==305
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -284,6 +284,22 @@ def run(browser,width):
     assert len(report['entries'])==20
     assert report['somesvara']['profiles']['weekly_28']['summary']['resolved']==10
     assert report['somesvara']['profiles']['weekly_28']['summary']['matches']==48
+    go('commentary-nilakantha')
+    assert page.locator('#commentRows .studyCard').count()==8
+    assert page.locator('.nilCase').count()==10
+    assert page.locator('#nilMethod option').count()==3
+    page.locator('.nilCase').filter(has_text='LE09708').click()
+    assert '4.018549' in page.locator('#nilTrace').inner_text()
+    page.select_option('#nilMethod','table_slope')
+    assert 'Iterated root error' in page.locator('#nilTrace').inner_text()
+    page.select_option('#nilPeriod','transfer')
+    assert page.locator('.nilCase').count()==9
+    assert page.evaluate("historyLog.some(r=>r.stage==='commentary.nilCase')")
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    report=json.loads(dl.value.path().read_text())
+    assert len(report['entries'])==8
+    assert report['nilakantha']['summaries']['recent']['cone']['matches']==39
     go('commentary-samskara')
     assert page.locator('#commentRows .studyCard').count()==10
     assert page.locator('.samskaraCase').count()==10
