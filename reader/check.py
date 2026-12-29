@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===265')
-    assert page.locator('#commentRows .studyCard').count()==265
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===275')
+    assert page.locator('#commentRows .studyCard').count()==275
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -284,6 +284,19 @@ def run(browser,width):
     assert len(report['entries'])==20
     assert report['somesvara']['profiles']['weekly_28']['summary']['resolved']==10
     assert report['somesvara']['profiles']['weekly_28']['summary']['matches']==48
+    go('commentary-pratyabda')
+    assert page.locator('#commentRows .studyCard').count()==10
+    assert page.locator('.pratyabdaCase').count()==10
+    assert 'LE09706' in page.locator('#pratyabdaTrace').inner_text()
+    page.locator('.pratyabdaCase').nth(5).click()
+    assert 'LE09708' in page.locator('#pratyabdaTrace').inner_text()
+    page.select_option('#pratyabdaPeriod','transfer')
+    assert page.locator('.pratyabdaCase').count()==10
+    assert page.evaluate("historyLog.some(r=>r.stage==='commentary.pratyabdaCase')")
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    report=json.loads(dl.value.path().read_text())
+    assert report['pratyabda']['annual']['track_closure_checks']==41040
     go('commentary-epoch499')
     assert page.locator('#commentRows .studyCard').count()==8
     assert page.locator('.epoch499Case').count()==29
