@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===199')
-    assert page.locator('#commentRows .studyCard').count()==199
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===219')
+    assert page.locator('#commentRows .studyCard').count()==219
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -268,6 +268,22 @@ def run(browser,width):
     assert len(report['entries'])==20
     assert report['solarPattern']['profiles']['inverse']['held_count']=={'forced':22,'possible':3}
     assert report['solarPattern']['impossible_entire_rounding_interval']==14
+    go('commentary-somesvara')
+    assert page.locator('#commentRows .studyCard').count()==20
+    assert page.locator('.observedCase').count()==10
+    assert page.locator('#observedAll tbody tr').count()==49
+    assert '48 / 49' in page.locator('#commentIntro').inner_text()
+    page.locator('.observedCase').nth(0).click()
+    assert 'Expected Total; native None; initialized Total.' in page.locator('#observedTrace').inner_text()
+    page.select_option('#observedProfile','single_28')
+    page.evaluate("all('#commentIntro details').forEach(n=>n.open=true)")
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    report=json.loads(dl.value.path().read_text())
+    assert len(report['entries'])==20
+    assert report['somesvara']['profiles']['weekly_28']['summary']['resolved']==10
+    assert report['somesvara']['profiles']['weekly_28']['summary']['matches']==48
     go('commentary-history')
     assert page.locator('#commentRows .studyCard').count()==8
     assert '45 of 45' in page.locator('#commentIntro').inner_text()
@@ -303,7 +319,7 @@ def run(browser,width):
         page.click('#export')
     logged=json.loads(dl.value.path().read_text())['historyLog']
     assert all(row['utc'] and row['session'] for row in logged)
-    for stage in ('commentary.combinedAudit','commentary.combinedCase','commentary.combinedMode','commentary.intersectionAudit','commentary.intersectionCase','commentary.intersectionMode','commentary.solarPatternAudit','commentary.solarPatternCase','commentary.solarPatternMode'):
+    for stage in ('commentary.combinedAudit','commentary.combinedCase','commentary.combinedMode','commentary.intersectionAudit','commentary.intersectionCase','commentary.intersectionMode','commentary.solarPatternAudit','commentary.solarPatternCase','commentary.solarPatternMode','commentary.somesvaraAudit','commentary.somesvaraCase','commentary.somesvaraProfile'):
         assert any(row['stage']==stage for row in logged)
     for stage in ('commentary.pataAudit','commentary.pataCase','commentary.pataMode'):
         assert any(row['stage']==stage for row in logged)

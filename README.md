@@ -4,7 +4,7 @@ This standalone package implements the ABH_ROOT historical longitude profile of 
 
 ## Commentaries
 
-[All findings](index.html#commentaries) indexes 199 findings linked across 121 verses. Filter by chapter or evidence type and export matching records with source ranges. The [verse index](index.html#commentary-index) opens the original IAST or generated Devanagari beside each English study reading. Direct links use `#c2.5` for a commentary and `#v2.5` for the root verse. The [epoch evidence](index.html#commentary-epoch), [numerical checks](index.html#commentary-checks) and [open questions](index.html#commentary-issues) keep external evidence and software choices distinct from the Sanskrit. II.5 and IV.40 retain the electronic readings even where recomputation differs.
+[All findings](index.html#commentaries) indexes 219 findings linked across 121 verses. Filter by chapter or evidence type and export matching records with source ranges. The [verse index](index.html#commentary-index) opens the original IAST or generated Devanagari beside each English study reading. Direct links use `#c2.5` for a commentary and `#v2.5` for the root verse. The [epoch evidence](index.html#commentary-epoch), [numerical checks](index.html#commentary-checks) and [open questions](index.html#commentary-issues) keep external evidence and software choices distinct from the Sanskrit. II.5 and IV.40 retain the electronic readings even where recomputation differs.
 
 The [22 reviews](index.html#commentary-issues) contain 18 decisions on the cited readings or computations, two conditional chronological inferences and two open textual questions. V04 [decodes the five lunar records](docs/EPOCH.md#the-night-ending-at-sunrise) and tests both adjacent nights. V17 [separates the computed diameter from the transmitted figures](docs/GOLA.md#iv40-and-the-printed-example). Each entry has numbered IAST excerpts from the composite edition. Selected entries also link to the corresponding page of [Sūryadeva’s commentary](https://sa.wikisource.org/wiki/ARYABHATIYA_OF_ARYABHATA). These are comparisons of editions. They do not establish a manuscript genealogy.
 
@@ -160,3 +160,12 @@ These comparisons measure numerical agreement with the archived profile. The ecl
 [Observer-free Sun–Moon–pāta intersection audit](index.html#commentary-intersection) separately solves 49 phase roots and both moving node crossings, then reverses cone tangency bounds for all ten cases. All ten forward discrepancies remain; inverse intervals and reference-clock manda constraints are diagnostic only. See [source decisions and calculations](docs/INTERSECTIONS.md).
 
 [Total / annular pattern and joint inverse](index.html#commentary-solarpattern) independently reconstructs the 49 phases and native pāta/mandocca counts, derives the diameter threshold and six-lunation recurrence, then transfers the 2025 classification-conditioned set to 2026. 22 of 25 held-out categories are forced; 3 possible. A shared apsis shift is impossible even for the six feasible reference clocks; four discrepancy clocks exceed the lunar manda bound. See [method](docs/SOLAR_PATTERN.md). No shifts or constants are applied.
+
+[Someśvara IV.48 · observational states](index.html#commentary-somesvara)
+independently initializes pāta and mandocca from earlier regular Earth-center
+DE441 position surrogates, with the original jyā and all numerical constants
+unchanged. The primary weekly profile resolves ten original disagreements
+and matches 48/49 classifications; one new false positive remains. Literal
+pre-2025 eclipse-contact inversion is separately evaluated with all branches
+and resolves at most eight of ten. A single initialization resolves only
+four. See [source, method and limitations](docs/SOMESVARA_OBSERVATIONS.md).
