@@ -1,0 +1,92 @@
+{
+  "Mercury": {
+    "1.0": {
+      "raw": 12772,
+      "D2R": 6386,
+      "R2D": 6386,
+      "alternating": true,
+      "shortest_gap_days": 20.335287651978433,
+      "largest_cluster": 1
+    },
+    "0.125": {
+      "raw": 12772,
+      "D2R": 6386,
+      "R2D": 6386,
+      "alternating": true,
+      "shortest_gap_days": 20.335287651978433,
+      "largest_cluster": 1
+    }
+  },
+  "Venus": {
+    "1.0": {
+      "raw": 2536,
+      "D2R": 1268,
+      "R2D": 1268,
+      "alternating": true,
+      "shortest_gap_days": 38.558424725197256,
+      "largest_cluster": 1
+    },
+    "0.125": {
+      "raw": 3404,
+      "D2R": 1268,
+      "R2D": 1268,
+      "alternating": true,
+      "shortest_gap_days": 38.558424725197256,
+      "largest_cluster": 3
+    }
+  },
+  "Mars": {
+    "1.0": {
+      "raw": 2133,
+      "D2R": 949,
+      "R2D": 948,
+      "alternating": true,
+      "shortest_gap_days": 55.34869596641511,
+      "largest_cluster": 3
+    },
+    "0.125": {
+      "raw": 2535,
+      "D2R": 949,
+      "R2D": 948,
+      "alternating": true,
+      "shortest_gap_days": 55.34869596641511,
+      "largest_cluster": 5
+    }
+  },
+  "Jupiter": {
+    "1.0": {
+      "raw": 3711,
+      "D2R": 1856,
+      "R2D": 1855,
+      "alternating": true,
+      "shortest_gap_days": 116.08167811576277,
+      "largest_cluster": 1
+    },
+    "0.125": {
+      "raw": 3711,
+      "D2R": 1856,
+      "R2D": 1855,
+      "alternating": true,
+      "shortest_gap_days": 116.08167811576277,
+      "largest_cluster": 1
+    }
+  },
+  "Saturn": {
+    "1.0": {
+      "raw": 3915,
+      "D2R": 1957,
+      "R2D": 1958,
+      "alternating": true,
+      "shortest_gap_days": 125.93725233525038,
+      "largest_cluster": 1
+    },
+    "0.125": {
+      "raw": 3917,
+      "D2R": 1957,
+      "R2D": 1958,
+      "alternating": true,
+      "shortest_gap_days": 125.93725233525038,
+      "largest_cluster": 3
+    }
+  }
+}

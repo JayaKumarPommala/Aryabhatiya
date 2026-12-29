@@ -1,0 +1,244 @@
+{
+  "profile": "ABH_ROOT",
+  "planetary_nodes": "fixed",
+  "backend": "python",
+  "jd_ut": 588465.539675926,
+  "ahargana": 0.0,
+  "elongation_deg": 2.9182667410714287,
+  "tithi": 1,
+  "paksha": "Śukla",
+  "paksha_tithi": 1,
+  "lunar_apsis_deg": 90.0,
+  "bodies": {
+    "Sun": {
+      "longitude_deg": 2.101125,
+      "latitude_deg": 0.0,
+      "speed_deg_day": 0.9772252351598354,
+      "q": 0,
+      "rashi": "Meṣa",
+      "nakshatra": "Aśvinī",
+      "pada": 1,
+      "navamsha_in_rashi": 1,
+      "navamsha_sign": "Meṣa",
+      "trace_deg": {
+        "mean": 0.0,
+        "apsis_used": 78,
+        "manda_input": 0.0,
+        "manda": 2.101125,
+        "after_manda": 2.101125
+      },
+      "geometry": {
+        "manda_karna": 3466.3185403081975,
+        "sighra_karna": 3438,
+        "karna": 3466.3185403081975,
+        "latitude_deg": 0.0
+      }
+    },
+    "Moon": {
+      "longitude_deg": 5.019391741071429,
+      "latitude_deg": -0.39345833333333247,
+      "speed_deg_day": 13.176354885473529,
+      "q": 1,
+      "rashi": "Meṣa",
+      "nakshatra": "Aśvinī",
+      "pada": 2,
+      "navamsha_in_rashi": 2,
+      "navamsha_sign": "Vṛṣabha",
+      "trace_deg": {
+        "mean": 0.0,
+        "apsis_used": 90.0,
+        "manda_input": 0.0,
+        "manda": 5.019391741071429,
+        "after_manda": 5.019391741071429
+      },
+      "geometry": {
+        "manda_karna": 3451.237152645093,
+        "sighra_karna": 3438,
+        "karna": 3451.237152645093,
+        "latitude_deg": -0.39345833333333247,
+        "ascending_node_deg": 180.0,
+        "latitude_argument_deg": 185.01939174107142
+      }
+    },
+    "Mercury": {
+      "longitude_deg": 358.4504664019922,
+      "latitude_deg": -0.5247088859962111,
+      "speed_deg_day": 1.9061102117109385,
+      "q": 107,
+      "rashi": "Mīna",
+      "nakshatra": "Revatī",
+      "pada": 4,
+      "navamsha_in_rashi": 9,
+      "navamsha_sign": "Mīna",
+      "retrograde": false,
+      "trace_deg": {
+        "half_sighra": 0.0,
+        "shifted_apsis": 210.0,
+        "mean": 0.0,
+        "apsis_used": 210.0,
+        "manda_input": 0.0,
+        "manda": -2.1487499999999997,
+        "after_manda": 357.85125,
+        "sighrocca": 0.0,
+        "sighra": 0.5992164019921689
+      },
+      "geometry": {
+        "manda_karna": 3230.9298203402254,
+        "sighra_karna": 4765.7119688515795,
+        "karna": 4478.673913704159,
+        "latitude_deg": -0.5247088859962111,
+        "ascending_node_deg": 20,
+        "latitude_argument_deg": 340.0
+      }
+    },
+    "Venus": {
+      "longitude_deg": 0.8245907156117698,
+      "latitude_deg": -0.99738625857702,
+      "speed_deg_day": 1.2471755248645877,
+      "q": 0,
+      "rashi": "Meṣa",
+      "nakshatra": "Aśvinī",
+      "pada": 1,
+      "navamsha_in_rashi": 1,
+      "navamsha_sign": "Meṣa",
+      "retrograde": false,
+      "trace_deg": {
+        "half_sighra": 0.0,
+        "shifted_apsis": 90.0,
+        "mean": 0.0,
+        "apsis_used": 90.0,
+        "manda_input": 0.0,
+        "manda": 1.4325,
+        "after_manda": 1.4325,
+        "sighrocca": 0.0,
+        "sighra": -0.6079092843882303
+      },
+      "geometry": {
+        "manda_karna": 3439.0748788757232,
+        "sighra_karna": 5969.7418205696895,
+        "karna": 5971.608239818222,
+        "latitude_deg": -0.99738625857702,
+        "ascending_node_deg": 60,
+        "latitude_argument_deg": 300.0
+      }
+    },
+    "Mars": {
+      "longitude_deg": 7.048766626816304,
+      "latitude_deg": -0.5280775042150267,
+      "speed_deg_day": 0.749434358609733,
+      "q": 2,
+      "rashi": "Meṣa",
+      "nakshatra": "Aśvinī",
+      "pada": 3,
+      "navamsha_in_rashi": 3,
+      "navamsha_sign": "Mithuna",
+      "retrograde": false,
+      "trace_deg": {
+        "half_manda": 5.574021192876995,
+        "after_half_manda": 5.574021192876995,
+        "half_sighra": -1.1079897088828605,
+        "mean": 0.0,
+        "apsis_used": 118,
+        "manda_input": 4.466031483994135,
+        "manda": 11.676682737028544,
+        "after_manda": 11.676682737028544,
+        "sighrocca": 0.0,
+        "sighra": -4.62791611021224
+      },
+      "geometry": {
+        "manda_karna": 3219.8283857979504,
+        "sighra_karna": 5669.561860694269,
+        "karna": 5309.777840052604,
+        "latitude_deg": -0.5280775042150267,
+        "ascending_node_deg": 40,
+        "latitude_argument_deg": 327.0487666268163
+      }
+    },
+    "Jupiter": {
+      "longitude_deg": 0.0,
+      "latitude_deg": -0.8921035728136356,
+      "speed_deg_day": 0.24529567430533916,
+      "q": 0,
+      "rashi": "Meṣa",
+      "nakshatra": "Aśvinī",
+      "pada": 1,
+      "navamsha_in_rashi": 1,
+      "navamsha_sign": "Meṣa",
+      "retrograde": false,
+      "trace_deg": {
+        "half_manda": -0.0,
+        "after_half_manda": 0.0,
+        "half_sighra": 0.0,
+        "mean": 0.0,
+        "apsis_used": 180,
+        "manda_input": 0.0,
+        "manda": -0.0,
+        "after_manda": 0.0,
+        "sighrocca": 0.0,
+        "sighra": 0.0
+      },
+      "geometry": {
+        "manda_karna": 3161.3793103448834,
+        "sighra_karna": 4125.6,
+        "karna": 3793.6551724138603,
+        "latitude_deg": -0.8921035728136356,
+        "ascending_node_deg": 80,
+        "latitude_argument_deg": 280.0
+      }
+    },
+    "Saturn": {
+      "longitude_deg": 353.068673838798,
+      "latitude_deg": -1.8438209220309132,
+      "speed_deg_day": 0.1341159802615266,
+      "q": 105,
+      "rashi": "Mīna",
+      "nakshatra": "Revatī",
+      "pada": 2,
+      "navamsha_in_rashi": 7,
+      "navamsha_sign": "Makara",
+      "retrograde": false,
+      "trace_deg": {
+        "half_manda": -3.664665562173641,
+        "after_half_manda": 356.33533443782636,
+        "half_sighra": 0.18414066879427768,
+        "mean": 0.0,
+        "apsis_used": 236,
+        "manda_input": 356.51947510662063,
+        "manda": -7.698038711150349,
+        "after_manda": 352.30196128884967,
+        "sighrocca": 0.0,
+        "sighra": 0.7667125499483487
+      },
+      "geometry": {
+        "manda_karna": 3212.816707675211,
+        "sighra_karna": 3815.9271015658746,
+        "karna": 3565.990211512939,
+        "latitude_deg": -1.8438209220309132,
+        "ascending_node_deg": 100,
+        "latitude_argument_deg": 253.06867383879802
+      }
+    },
+    "Rahu": {
+      "longitude_deg": 180.0,
+      "latitude_deg": 0.0,
+      "speed_deg_day": -0.0529820855649632,
+      "q": 54,
+      "rashi": "Tulā",
+      "nakshatra": "Citrā",
+      "pada": 3,
+      "navamsha_in_rashi": 1,
+      "navamsha_sign": "Tulā"
+    },
+    "Ketu": {
+      "longitude_deg": 0.0,
+      "latitude_deg": 0.0,
+      "speed_deg_day": -0.0529820855649632,
+      "q": 0,
+      "rashi": "Meṣa",
+      "nakshatra": "Aśvinī",
+      "pada": 1,
+      "navamsha_in_rashi": 1,
+      "navamsha_sign": "Meṣa"
+    }
+  }
+}

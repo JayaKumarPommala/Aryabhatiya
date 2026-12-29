@@ -1,0 +1,178 @@
+{
+  "nilakantha_day_1668478": {
+    "id": "SE08238",
+    "date_td": "1467-03-06",
+    "ut_seconds": 22011,
+    "type": "T"
+  },
+  "catalogue_scope": "1301–1500 CE",
+  "catalogue_counts": {
+    "SE": 451,
+    "LE": 459
+  },
+  "elapsed_before_kali": 1183438125,
+  "weekday_index_monday_zero": 4,
+  "all_solar_candidates": [
+    555539,
+    556750,
+    568710,
+    575295,
+    576506,
+    587255,
+    588466,
+    595051,
+    596262,
+    607011,
+    608222,
+    613596
+  ],
+  "weekday_candidates": [
+    {
+      "jdn": 587255,
+      "julian": [
+        -3105,
+        10,
+        26
+      ],
+      "daylight_hits": 1,
+      "broad_daylight_hits": 3
+    },
+    {
+      "jdn": 588466,
+      "julian": [
+        -3101,
+        2,
+        18
+      ],
+      "daylight_hits": 8,
+      "broad_daylight_hits": 8
+    },
+    {
+      "jdn": 613596,
+      "julian": [
+        -3033,
+        12,
+        8
+      ],
+      "daylight_hits": 3,
+      "broad_daylight_hits": 5
+    }
+  ],
+  "single_daylight_candidate": 588466,
+  "proleptic_julian": [
+    -3101,
+    2,
+    18
+  ],
+  "year_bce": 3102,
+  "ahargana_zero_jd_local_midnight": 588465.5,
+  "aihole_conditional_astronomical_year": -3101,
+  "age_23_year_from_selected_epoch": 499,
+  "shifted_origin_if_days_one_based": 588467,
+  "comparisons": [
+    {
+      "kali": 1643524,
+      "id": "SE08087",
+      "date_td": "1398-11-09",
+      "ut_seconds": 21315,
+      "type": "A",
+      "catalogue_minus_record_days": 0
+    },
+    {
+      "kali": 1647156,
+      "id": "SE08109",
+      "date_td": "1408-10-19",
+      "ut_seconds": 36714,
+      "type": "H",
+      "catalogue_minus_record_days": 0
+    },
+    {
+      "kali": 1648722,
+      "id": "SE08118",
+      "date_td": "1413-02-01",
+      "ut_seconds": 16925,
+      "type": "T",
+      "catalogue_minus_record_days": 0
+    },
+    {
+      "kali": 1652000,
+      "id": "SE08138",
+      "date_td": "1422-01-23",
+      "ut_seconds": 14454,
+      "type": "T",
+      "catalogue_minus_record_days": 0
+    },
+    {
+      "kali": 1653387,
+      "id": "SE08147",
+      "date_td": "1425-11-10",
+      "ut_seconds": 35386,
+      "type": "P",
+      "catalogue_minus_record_days": 0
+    },
+    {
+      "kali": 1655130,
+      "id": "SE08157",
+      "date_td": "1430-08-19",
+      "ut_seconds": 14956,
+      "type": "A",
+      "catalogue_minus_record_days": 0
+    },
+    {
+      "kali": 1655484,
+      "id": "SE08159",
+      "date_td": "1431-08-08",
+      "ut_seconds": 16105,
+      "type": "A",
+      "catalogue_minus_record_days": 0
+    },
+    {
+      "kali": 1655662,
+      "id": "SE08160",
+      "date_td": "1432-02-02",
+      "ut_seconds": 16148,
+      "type": "P",
+      "catalogue_minus_record_days": 0
+    },
+    {
+      "kali": 1652694,
+      "id": "LE08260",
+      "date_td": "1423-12-17",
+      "ut_seconds": 54916,
+      "type": "P",
+      "catalogue_minus_record_days": -1
+    },
+    {
+      "kali": 1653403,
+      "id": "LE08264",
+      "date_td": "1425-11-25",
+      "ut_seconds": 77230,
+      "type": "T",
+      "catalogue_minus_record_days": -1
+    },
+    {
+      "kali": 1654614,
+      "id": "LE08272",
+      "date_td": "1429-03-20",
+      "ut_seconds": 82653,
+      "type": "T",
+      "catalogue_minus_record_days": -1
+    },
+    {
+      "kali": 1655293,
+      "id": "LE08277",
+      "date_td": "1431-01-28",
+      "ut_seconds": 52127,
+      "type": "N",
+      "catalogue_minus_record_days": -1
+    },
+    {
+      "kali": 1655647,
+      "id": "LE08279",
+      "date_td": "1432-01-17",
+      "ut_seconds": 59286,
+      "type": "T",
+      "catalogue_minus_record_days": -1
+    }
+  ]
+}

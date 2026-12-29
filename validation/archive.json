@@ -1,0 +1,50 @@
+{
+  "reference": "ICRE V5.8.5 production_core (historical)",
+  "epoch_jd_ut": 588465.539675926,
+  "schedule": "15th 00 UT every proleptic Julian month, 5000 BCE to 2026 CE inclusive",
+  "tolerance_deg": 1e-07,
+  "epochs": 84312,
+  "comparisons_per_backend": 674496,
+  "maxima_deg": {
+    "Sun": {
+      "c_vs_archive": 1.8968648873851635e-10,
+      "python_vs_archive": 1.8968648873851635e-10,
+      "c_vs_python": 0
+    },
+    "Moon": {
+      "c_vs_archive": 4.626798499884899e-09,
+      "python_vs_archive": 4.626798499884899e-09,
+      "c_vs_python": 0
+    },
+    "Mercury": {
+      "c_vs_archive": 7.000267032708507e-10,
+      "python_vs_archive": 7.000267032708507e-10,
+      "c_vs_python": 1.1368683772161603e-13
+    },
+    "Venus": {
+      "c_vs_archive": 1.9977619558630977e-09,
+      "python_vs_archive": 1.9977619558630977e-09,
+      "c_vs_python": 1.1368683772161603e-13
+    },
+    "Mars": {
+      "c_vs_archive": 6.371010385919362e-10,
+      "python_vs_archive": 6.371010385919362e-10,
+      "c_vs_python": 8.526512829121202e-14
+    },
+    "Jupiter": {
+      "c_vs_archive": 7.30722149455687e-11,
+      "python_vs_archive": 7.30722149455687e-11,
+      "c_vs_python": 5.684341886080802e-14
+    },
+    "Saturn": {
+      "c_vs_archive": 2.972910806420259e-11,
+      "python_vs_archive": 2.972910806420259e-11,
+      "c_vs_python": 5.684341886080802e-14
+    },
+    "Rahu": {
+      "c_vs_archive": 1.6143530956469476e-11,
+      "python_vs_archive": 1.6143530956469476e-11,
+      "c_vs_python": 0
+    }
+  }
+}

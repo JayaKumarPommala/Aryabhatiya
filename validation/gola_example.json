@@ -1,0 +1,225 @@
+{
+  "latitude": 22.5,
+  "east": 75.7166666667,
+  "events": [
+    {
+      "body": "Sun",
+      "kind": "partial",
+      "any_contact_or_maximum_above_horizon": true,
+      "frame": "local",
+      "phase_jd_ut": 588642.9287789029,
+      "maximum_jd_ut": 588642.9703768787,
+      "magnitude": 0.38255788676282537,
+      "diameter_fraction_covered": 0.38255788676282537,
+      "below_eighth_rule": false,
+      "separation_arcmin": 19.07851068493137,
+      "relative_longitude_arcmin": 0.04859812676829378,
+      "relative_latitude_arcmin": -19.0784487885445,
+      "target_radius_arcmin": 16.56035373134015,
+      "cover_radius_arcmin": 15.188744808603937,
+      "chord_half_days": 0.0358971860446854,
+      "inner_chord_half_days": null,
+      "duration_nadi": 5.057615770198254,
+      "contacts": [
+        {
+          "contact": "first",
+          "jd_ut": 588642.9262738497,
+          "ahargana": 177.3865979236624,
+          "center_above_horizon": true
+        },
+        {
+          "contact": "maximum",
+          "jd_ut": 588642.9703768787,
+          "ahargana": 177.4307009527899,
+          "center_above_horizon": true
+        },
+        {
+          "contact": "last",
+          "jd_ut": 588643.0105674458,
+          "ahargana": 177.47089151983238,
+          "center_above_horizon": true
+        }
+      ]
+    },
+    {
+      "body": "Moon",
+      "kind": "partial",
+      "any_contact_or_maximum_above_horizon": true,
+      "frame": "geocentric",
+      "phase_jd_ut": 588805.5307467135,
+      "maximum_jd_ut": 588805.5336236798,
+      "magnitude": 0.960432052436871,
+      "diameter_fraction_covered": 0.960432052436871,
+      "below_eighth_rule": null,
+      "separation_arcmin": 22.482907328249837,
+      "relative_longitude_arcmin": 1.9353819087086777,
+      "relative_latitude_arcmin": -22.399451305737678,
+      "target_radius_arcmin": 14.571542881572226,
+      "cover_radius_arcmin": 35.90131812051819,
+      "chord_half_days": 0.06723523621443976,
+      "inner_chord_half_days": null,
+      "duration_nadi": 8.030246532030105,
+      "contacts": [
+        {
+          "contact": "first",
+          "jd_ut": 588805.4667452696,
+          "ahargana": 339.92706934363093,
+          "center_above_horizon": true
+        },
+        {
+          "contact": "maximum",
+          "jd_ut": 588805.5336236798,
+          "ahargana": 339.9939477537853,
+          "center_above_horizon": true
+        },
+        {
+          "contact": "last",
+          "jd_ut": 588805.6005827119,
+          "ahargana": 340.06090678583143,
+          "center_above_horizon": false
+        }
+      ]
+    },
+    {
+      "body": "Moon",
+      "kind": "total",
+      "any_contact_or_maximum_above_horizon": true,
+      "frame": "geocentric",
+      "phase_jd_ut": 588982.160611599,
+      "maximum_jd_ut": 588982.1632824577,
+      "magnitude": 1.05531464450007,
+      "diameter_fraction_covered": 1,
+      "below_eighth_rule": null,
+      "separation_arcmin": 25.673119039107807,
+      "relative_longitude_arcmin": 2.1388634080068414,
+      "relative_latitude_arcmin": 25.58386805231158,
+      "target_radius_arcmin": 17.132179591906837,
+      "cover_radius_arcmin": 44.70061947829001,
+      "chord_half_days": 0.0702930869934018,
+      "inner_chord_half_days": 0.012825147461681854,
+      "duration_nadi": 8.40164057414313,
+      "contacts": [
+        {
+          "contact": "first",
+          "jd_ut": 588982.0932778391,
+          "ahargana": 516.5536019131634,
+          "center_above_horizon": true
+        },
+        {
+          "contact": "second",
+          "jd_ut": 588982.1507903084,
+          "ahargana": 516.6111143824039,
+          "center_above_horizon": true
+        },
+        {
+          "contact": "maximum",
+          "jd_ut": 588982.1632824577,
+          "ahargana": 516.623606531734,
+          "center_above_horizon": true
+        },
+        {
+          "contact": "third",
+          "jd_ut": 588982.1757887122,
+          "ahargana": 516.6361127863056,
+          "center_above_horizon": true
+        },
+        {
+          "contact": "last",
+          "jd_ut": 588982.2333051821,
+          "ahargana": 516.6936292560658,
+          "center_above_horizon": true
+        }
+      ]
+    },
+    {
+      "body": "Sun",
+      "kind": "partial",
+      "any_contact_or_maximum_above_horizon": true,
+      "frame": "local",
+      "phase_jd_ut": 588997.0114994787,
+      "maximum_jd_ut": 588997.0560457492,
+      "magnitude": 0.42448637210949913,
+      "diameter_fraction_covered": 0.42448637210949913,
+      "below_eighth_rule": false,
+      "separation_arcmin": 16.898846332437756,
+      "relative_longitude_arcmin": -0.9321949156585028,
+      "relative_latitude_arcmin": 16.873115302354968,
+      "target_radius_arcmin": 16.440120940762796,
+      "cover_radius_arcmin": 14.41593998204657,
+      "chord_half_days": 0.0388539335318341,
+      "inner_chord_half_days": null,
+      "duration_nadi": 4.362950979298148,
+      "contacts": [
+        {
+          "contact": "first",
+          "jd_ut": 588997.0183455796,
+          "ahargana": 531.4786696536635,
+          "center_above_horizon": true
+        },
+        {
+          "contact": "maximum",
+          "jd_ut": 588997.0560457492,
+          "ahargana": 531.5163698232942,
+          "center_above_horizon": false
+        },
+        {
+          "contact": "last",
+          "jd_ut": 588997.0910614292,
+          "ahargana": 531.5513855033184,
+          "center_above_horizon": false
+        }
+      ]
+    },
+    {
+      "body": "Moon",
+      "kind": "total",
+      "any_contact_or_maximum_above_horizon": true,
+      "frame": "geocentric",
+      "phase_jd_ut": 589159.5064481574,
+      "maximum_jd_ut": 589159.5048008896,
+      "magnitude": 1.2879192836543847,
+      "diameter_fraction_covered": 1,
+      "below_eighth_rule": null,
+      "separation_arcmin": 12.691964433486929,
+      "relative_longitude_arcmin": -1.1004317822232679,
+      "relative_latitude_arcmin": 12.64416905429416,
+      "target_radius_arcmin": 14.480411184762158,
+      "cover_radius_arcmin": 35.51075484892441,
+      "chord_half_days": 0.0724000241298582,
+      "inner_chord_half_days": 0.025155547584188198,
+      "duration_nadi": 8.653719294434268,
+      "contacts": [
+        {
+          "contact": "first",
+          "jd_ut": 589159.4326349422,
+          "ahargana": 693.8929590162313,
+          "center_above_horizon": true
+        },
+        {
+          "contact": "second",
+          "jd_ut": 589159.4797948576,
+          "ahargana": 693.9401189315653,
+          "center_above_horizon": true
+        },
+        {
+          "contact": "maximum",
+          "jd_ut": 589159.5048008896,
+          "ahargana": 693.9651249636966,
+          "center_above_horizon": true
+        },
+        {
+          "contact": "third",
+          "jd_ut": 589159.5298118822,
+          "ahargana": 693.9901359561821,
+          "center_above_horizon": true
+        },
+        {
+          "contact": "last",
+          "jd_ut": 589159.5768635971,
+          "ahargana": 694.0371876711386,
+          "center_above_horizon": false
+        }
+      ]
+    }
+  ]
+}

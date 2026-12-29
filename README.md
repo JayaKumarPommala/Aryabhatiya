@@ -1,0 +1,112 @@
+# Āryabhaṭīya astronomical engine
+
+This standalone package implements the ABH_ROOT historical longitude profile of the ICRE V5.8.5 archive. It runs offline with Python 3.10 or newer. A C11 implementation is included for native use. The Python path needs only the standard library.
+
+## Sanskrit Verses
+
+Download [index.html](index.html) and open it in a browser. All 121 Sanskrit verses are embedded with Devanagari, IAST, search, verse links and printing. The **Sanskrit Verses** menu opens the four chapters.
+
+| Chapter | Verses |
+|---|---:|
+| [Gītikāpāda](index.html#ch1) | 13 |
+| [Gaṇitapāda](index.html#ch2) | 33 |
+| [Kālakriyāpāda](index.html#ch3) | 25 |
+| [Golapāda](index.html#ch4) | 50 |
+
+The segmented text adapts T. Hayashi’s [GRETIL e-text](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_AryabhaTa-AryabhaTIya.htm) of K. S. Shukla’s 1976 edition under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Verse-level notes document changes. The chapter text does not include the entire commentaries. To regenerate, save the linked e-text as HTML, install lxml and indic-transliteration, and run `python3 reader/build.py PATH_TO_HTML`. Browser checks use `python3 reader/check.py` with Playwright and Chromium.
+
+## Run from the repository root
+
+```sh
+python3 aryabhatiya.py --days 0 --trace
+python3 aryabhatiya.py --date=-3101-02-18T00:57:08Z --calendar julian
+python3 aryabhatiya.py --jd 2451545 --phase 0 --span 60
+python3 aryabhatiya.py --days 0 --stations Mars --span 810
+python3 aryabhatiya.py --days 0 --moving-nodes --trace
+python3 aryabhatiya.py --date 2026-06-21 --solar-day --lat 22.5 --east 75.7166666667
+python3 aryabhatiya.py --days 0 --eclipses --span 730 --lat 22.5 --east 75.7166666667
+python3 epoch_audit.py
+```
+
+[Golapāda methods and assumptions](docs/GOLA.md) explain the latitude and contact calculations. Latitude uses fixed planetary nodes by default. The moving option selects the alternative recorded in the commentary. Solar-day date-only input names a local mean calendar date. A timestamp, JD or day count selects the local day containing that instant. Eclipse searches use a half-open interval of maxima. Without coordinates solar geometry is Earth-centred and can miss local events. Check the horizon flags for local circumstances.
+
+[Independent epoch audit](docs/EPOCH.md) recovers 18 February 3102 BCE conditionally using medieval eclipse counts and a separate catalogue. Five lunar comparisons retain a one-day offset. The mean clock and physical conjunction are separate questions.
+
+The first command prints JSON. At day zero look for Sun 2.101125°, Moon 5.019391741°, elongation 2.918266741° and Śukla Pratipadā. The mean longitudes of the Sun and Moon are both zero there. Inspect `trace_deg` for their corrections. A full example is in `validation/kali_zero.json`.
+
+On Linux or macOS with Make and a C compiler, run the following commands.
+
+```sh
+make test
+python3 aryabhatiya.py --native --days 0 --trace
+make bench
+```
+
+On Windows with MinGW-w64, build from the repository root using `gcc -std=c11 -O3 -shared native/arya.c -o arya.dll -lm`. Run `py -m unittest discover -s tests -v`. Only the Linux build was exercised here. Build the library locally from source. A missing native library causes native mode to report an error. Python mode works independently.
+
+## Interfaces
+
+```python
+from aryabhatiya import Engine, calendar_jd, EPOCH_UT, track
+
+engine = Engine()                  # Engine(native=True) after compiling
+d = calendar_jd("0499-03-21", "julian") - EPOCH_UT
+print(engine.snapshot(d, trace=True)["bodies"]["Mars"])
+print(track("MoonApsis", d))
+print(engine.latitude("Mercury", d))
+print(engine.solar_day(d, 22.5, 75+43/60))
+print(engine.eclipses(d, d+730, 22.5, 75+43/60))
+print(list(engine.events(d, d + 35, target=180)))
+print(list(engine.events(d, d + 800, planet="Jupiter")))
+```
+
+C users can compile `native/arya.c` with the application and link libm. The public header is `native/arya.h`. No heap allocations or mutable global state are required. The two output buffers may be omitted independently.
+
+```c
+#include "native/arya.h"
+
+double x[AR_COUNT];
+uint8_t q[AR_COUNT];
+double d = 2451545.0 - arya_epoch_jd_ut();
+int tithi = arya_snapshot(d, x, q);
+```
+
+The native snapshot returns nine longitudes, nine optional pāda bytes and a tithi. Speeds and latitudes are available separately via `arya_speed` and `arya_latitude`. Sunrise, sunset and eclipse searches run in Python with either backend. In native mode Python handles dates, annotations, event bracketing and the audit trace. Each traced longitude is checked against the native calculation. The code distinguishes two enumerations. Output indices 7 and 8 represent Rāhu and Ketu. Mean track indices 7 and 8 represent the lunar apogee and ascending node.
+
+## Time and output conventions
+
+- Inputs are fractional Kali ahargaṇa, Julian Day UT, or a proleptic calendar date in UT. Dates default to Gregorian midnight. Specify Julian explicitly. Year 0 is 1 BCE, year −3101 is 3102 BCE. Use an equals sign before a negative date. No historical calendar cutover, ΔT or observer sunrise is applied.
+- The inherited Laṅkā/Ujjain convention uses 75°43′ E and 06:00 local mean time. Thus JD UT at day zero is 588465.75 − (75 + 43/60)/360 = 588465.539675926. This epoch is an input convention. See the separate day-count audit for the date and its limitations.
+- Angles follow the historical zodiac, increasing from Meṣa, normalized to [0°,360°). No modern ayanāṃśa, star identification, fitted rates or bīja corrections are applied. Rāhu is the mean ascending node, Ketu its antipode.
+- Tithi is 1 + floor(elongation/12°). For phase searches, 0° is conjunction and 180° is opposition. Tithi 30 is the interval leading up to conjunction. Exact conjunction starts tithi 1. Searches use [start, end) and return UT Julian Day and Kali days.
+- The equal-sector annotations are derived conveniences. The zero-based byte q = floor(3λ/10) ranges from 0 through 107, starting with Aśvinī. Rāśi index is q // 9, nakṣatra index is q // 4 and pāda is 1 + q % 4. The ordinal within a rāśi is 1 + q % 9. The navāṃśa zodiac sign uses q % 12. These annotations make no claim about physical star positions.
+
+## Source choices and reproducibility
+
+| Evidence | Implementation |
+|---|---|
+| Gītikāpāda I.2–5 | `canon.py` decodes segmented Sanskrit numerals. Earth rotations 1,582,237,500 less 4,320,000 solar revolutions give 1,577,917,500 civil days. Three quarters of the cycle place the lunar apogee at 90° and node at 180° at Kali zero. Integer day products are reduced modulo the period before conversion to degrees. |
+| I.9–11 | The adopted odd and even quadrant beginning convention varies each circumference with absolute jyā divided by 3,438. Mars manda remains 63° and 81°. The Sun uses 13.5° and the Moon 31.5°. |
+| I.12 | The saved working CSV has *bhaki* at the second difference. That decodes to 124. The commentary witness reads *bhakhi*, giving 224. The latter gives a cumulative radius of 3,438 and matches the archived table. The engine interpolates all 24 tabulated intervals, each 225 arcminutes. |
+| Kālakriyāpāda III.17–25 | The ICRE adopted procedure uses opposite anomaly orientations for manda and śīghra. Mars, Jupiter and Saturn use half manda, half śīghra, full manda applied to the original mean, then full śīghra. Mercury and Venus use the Sun’s mean and shift their apsis by subtracting half śīghra. Their individual fast tracks are śīghroccas. |
+| Numerical event search | Centered speed uses ±0.05 day. The default grid is 0.125 day. Bisection refines bracketed crossings. The opposition discontinuity is rejected during a conjunction search. |
+
+The planetary procedure is a commentary-based reconstruction. For a position P and apsis U, manda is −arcjyā(c × jyā(P−U)), with c the local circumference divided by 360. For śīghra use k = śīghrocca − P, b = c × jyā(k), K = hypot(b, 3438 + c × jyā(90°−k)), and correction arcjyā(3438 × b/K). The inverse uses the same piecewise linear table. No floating-point trigonometric library supplies planetary angles.
+
+The table interpolant has changes of slope. Near a turn, the estimated speed can cross zero multiple times. The default station report groups successive crossings up to three days apart, drops groups with no net reversal and selects the strongest longitude extremum in the net direction. It includes six days of context on either side. D2R means direct to retrograde and R2D means retrograde to direct. Use `--raw` with `--stations` to see every sampled crossing. Change `--step` to examine grid sensitivity. This grouping is a numerical reporting choice. Individual station times can depend on step and interpolation.
+
+### Sources
+
+- [GRETIL, Āryabhaṭīya with Bhāskara I and Someśvara](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/8_jyot/aryabhcu.htm), especially I.12 and III.22–24.
+- [Walter Eugene Clark, 1930 translation](https://en.wikisource.org/wiki/The_Aryabhatiya_of_Aryabhata). The numbered ten gīti verses omit the two introductory verses in that numbering.
+- The project’s ICRE V5.8.5 archive, specifically its historical `production_core()` and V5.8.3 epoch policy. The optional modern diagnostic profiles are excluded.
+
+### Verification
+
+`python3 -m unittest discover -s tests -v` runs portable tests and skips native tests until the library is built. `make test` exercises all 28 tests. Run `python3 canon.py` to regenerate the checked-in C constants after editing the source data.
+
+- `validation/archive.json` records 84,312 monthly epochs from 5000 BCE through 2026 CE, using the 15th at 00 UT in the proleptic Julian calendar. Each backend passed 674,496 angular comparisons covering the seven luminaries and planets plus the ascending node. Maximum difference was below 4.63 × 10⁻⁹ degrees. The comparison also checks tithi and the node byte relation. To reproduce, compile the library and run `python3 compare_archive.py /path/to/trusted/core_pkg` using the unpacked historical archive. The optional script imports Python code from the supplied directory.
+- `validation/stations.json` is reproducible with `python3 station_audit.py` after compiling. The 1–2026 CE sweep gave the same grouped counts on 1-day and 0.125-day grids. Mercury 12,772, Venus 2,536, Mars 1,897, Jupiter 3,711 and Saturn 3,915. Direction alternated for all five. The audit compares counts and direction patterns, leaving timestamp accuracy open.
+- `make bench` checks one million nine-body C snapshots, verifies ranges and the node relationship, and prints a checksum. It excludes Python, trace generation, speed and event searches.
+
+These comparisons measure numerical agreement with the archived profile. The eclipse and horizon tests check geometry, contact residuals, and consistency between backends. Modern observational accuracy remains unverified.
