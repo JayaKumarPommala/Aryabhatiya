@@ -238,7 +238,7 @@ def run(browser,width):
     assert page.locator('.intersectionCase').count()==10
     assert 'No Earth observer' in page.locator('#commentIntro').inner_text()
     page.locator('.intersectionCase').nth(2).click()
-    assert 'No real manda solution' in page.locator('#intersectionTrace').inner_text()
+    assert 'NO REAL MANDA SOLUTION' in page.locator('#intersectionTrace').inner_text().upper()
     page.select_option('#intersectionMode','linear')
     page.locator('.intersectionCase').nth(5).click()
     assert 'Expected Total; native Partial' in page.locator('#intersectionTrace').inner_text()
@@ -285,7 +285,7 @@ def run(browser,width):
         page.click('#export')
     logged=json.loads(dl.value.path().read_text())['historyLog']
     assert all(row['utc'] and row['session'] for row in logged)
-    for stage in ('commentary.combinedAudit','commentary.combinedCase','commentary.combinedMode'):
+    for stage in ('commentary.combinedAudit','commentary.combinedCase','commentary.combinedMode','commentary.intersectionAudit','commentary.intersectionCase','commentary.intersectionMode'):
         assert any(row['stage']==stage for row in logged)
     for stage in ('commentary.pataAudit','commentary.pataCase','commentary.pataMode'):
         assert any(row['stage']==stage for row in logged)
