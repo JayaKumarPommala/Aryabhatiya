@@ -35,3 +35,26 @@ class VariantAudit(unittest.TestCase):
         self.assertEqual(sum(v[0] for v in pairs.values()),24831)
         self.assertEqual(sum(v[1] for v in pairs.values()),143)
         self.assertTrue(all(v[3]==0 for v in pairs.values()))
+
+    def test_eclipse_witnesses(self):
+        from diagnostics import investigation
+        from eclipse_review import windows, diameters
+        from epoch_audit import audit, LUNAR
+        with investigation('eclipse_regression', time='Julian UT', backend='ABH_ROOT') as event:
+            horizon = windows(audit(),event)
+            projection = diameters(event)
+            self.assertEqual(horizon,self.checks['V04']['horizon'])
+            self.assertEqual(projection,self.checks['V17']['projection'])
+            self.assertEqual(sorted(w['k'] for w in horizon['words']),list(LUNAR))
+            self.assertEqual(len(horizon['windows']),13)
+            self.assertTrue(all(r['inside'] for r in horizon['windows']))
+            self.assertEqual([r['following_night'] for r in horizon['windows']
+                              if r['id'].startswith('LE')],[False]*5)
+            self.assertEqual([r['id'] for r in horizon['windows'] if not r['native_inside']],
+                             ['SE08157','SE08159','LE08277'])
+            self.assertAlmostEqual(projection['independent_width'],798.671693,places=6)
+            self.assertAlmostEqual(projection['carried_width'],798.671146,places=6)
+            angles = [v['arcmin'] for v in projection['angles']]
+            self.assertAlmostEqual(angles[0],79.874139,places=6)
+            self.assertEqual(angles[0],2*angles[1])
+            self.assertEqual([round(v) for v in angles],[80,40,34,32,33,33])

@@ -108,7 +108,7 @@
   "Five lunar records remain one day apart": {
     "id": "V04",
     "status": "Open",
-    "decision": "Bhāskara adds one when converting an elapsed count to a current day in III.5. Applying that label uniformly breaks all eight solar matches. At 75° E, midnight settles only two lunar dates. Assigning each maximum to the nearest 06:00 matches all thirteen, but many evening cutoffs work. The recorded solar example uses the preceding sunrise. A lunar instruction specifying which sunrise to count is still needed.",
+    "decision": "The five word numerals agree with the printed counts. All five catalogue maxima fall in the night ending at sunrise on the named date, and none in the following night. All eight solar maxima fit the named daylight. Grahaṇamaṇḍana 26 specifies sunset for the full-moon calculation. Which sunrise Parameśvara used to label that night remains open. Keep the −1 UT day residual.",
     "sources": [
       {
         "verse": "3.5",
@@ -121,9 +121,261 @@
         "first": 4977,
         "last": 4980,
         "phrase": "śukrādi"
+      },
+      {
+        "verse": "4.27",
+        "first": 6793,
+        "last": 6801,
+        "phrase": "rātriśeṣaghaṭikābhiḥ"
+      },
+      {
+        "verse": "4.38",
+        "first": 6998,
+        "last": 7005,
+        "phrase": "pakṣānte"
       }
     ],
     "checks": {
+      "horizon": {
+        "latitude": 10.850104629797375,
+        "east": 73.71666666666667,
+        "windows": [
+          {
+            "id": "SE08087",
+            "k": 1643524,
+            "start_h": 0.08048754930496216,
+            "end_h": 11.676232159137726,
+            "maximum_h": 4.968611109939714,
+            "native_h": 1.6831813417375088,
+            "phase_minus_max_h": -3.2854297682022056,
+            "inside": true,
+            "native_inside": true
+          },
+          {
+            "id": "SE08109",
+            "k": 1647156,
+            "start_h": 0.009315814822912216,
+            "end_h": 11.800431579351425,
+            "maximum_h": 9.246111109939713,
+            "native_h": 7.418449234217405,
+            "phase_minus_max_h": -1.8276618757223084,
+            "inside": true,
+            "native_inside": true
+          },
+          {
+            "id": "SE08118",
+            "k": 1648722,
+            "start_h": 0.6588217131793499,
+            "end_h": 12.156958792358637,
+            "maximum_h": 3.7491666654952693,
+            "native_h": 2.3918901421129704,
+            "phase_minus_max_h": -1.3572765233822992,
+            "inside": true,
+            "native_inside": true
+          },
+          {
+            "id": "SE08138",
+            "k": 1652000,
+            "start_h": 0.649799644947052,
+            "end_h": 12.086216244846582,
+            "maximum_h": 3.062777776606381,
+            "native_h": 1.5968346185982227,
+            "phase_minus_max_h": -1.4659431580081583,
+            "inside": true,
+            "native_inside": true
+          },
+          {
+            "id": "SE08147",
+            "k": 1653387,
+            "start_h": 0.08605687692761421,
+            "end_h": 11.672760888934135,
+            "maximum_h": 8.877222221050825,
+            "native_h": 5.796331588178873,
+            "phase_minus_max_h": -3.080890632871952,
+            "inside": true,
+            "native_inside": true
+          },
+          {
+            "id": "SE08157",
+            "k": 1655130,
+            "start_h": -0.02674080803990364,
+            "end_h": 12.375607877969742,
+            "maximum_h": 3.202222221050825,
+            "native_h": -0.773132611066103,
+            "phase_minus_max_h": -3.975354832116928,
+            "inside": true,
+            "native_inside": false
+          },
+          {
+            "id": "SE08159",
+            "k": 1655484,
+            "start_h": -0.05686354637145996,
+            "end_h": 12.435922343283892,
+            "maximum_h": 3.5213888877174924,
+            "native_h": -0.20445651188492775,
+            "phase_minus_max_h": -3.72584539960242,
+            "inside": true,
+            "native_inside": false
+          },
+          {
+            "id": "SE08160",
+            "k": 1655662,
+            "start_h": 0.6587749756872654,
+            "end_h": 12.157538887113333,
+            "maximum_h": 3.5333333321619365,
+            "native_h": 1.819986093789339,
+            "phase_minus_max_h": -1.7133472383725974,
+            "inside": true,
+            "native_inside": true
+          },
+          {
+            "id": "LE08260",
+            "k": 1652694,
+            "start_h": -12.248151775449514,
+            "end_h": 0.39686184749007225,
+            "maximum_h": -9.697777778949176,
+            "native_h": -11.40815031901002,
+            "phase_minus_max_h": -1.7103725400608436,
+            "inside": true,
+            "native_inside": true,
+            "following_night": false
+          },
+          {
+            "id": "LE08264",
+            "k": 1653403,
+            "start_h": -12.342478606849909,
+            "end_h": 0.19669604301452637,
+            "maximum_h": -3.4994444456158407,
+            "native_h": -5.083187352865934,
+            "phase_minus_max_h": -1.5837429072500937,
+            "inside": true,
+            "native_inside": true,
+            "following_night": false
+          },
+          {
+            "id": "LE08272",
+            "k": 1654614,
+            "start_h": -11.720376625657082,
+            "end_h": 0.336924534291029,
+            "maximum_h": -1.9930555567269526,
+            "native_h": -4.015243124216795,
+            "phase_minus_max_h": -2.0221875674898424,
+            "inside": true,
+            "native_inside": true,
+            "following_night": false
+          },
+          {
+            "id": "LE08277",
+            "k": 1655293,
+            "start_h": -11.876644223928452,
+            "end_h": 0.6587475501000881,
+            "maximum_h": -10.472500001171397,
+            "native_h": -14.424733523279428,
+            "phase_minus_max_h": -3.952233522108031,
+            "inside": true,
+            "native_inside": false,
+            "following_night": false
+          },
+          {
+            "id": "LE08279",
+            "k": 1655647,
+            "start_h": -11.971978068351746,
+            "end_h": 0.631911501288414,
+            "maximum_h": -8.483888890060285,
+            "native_h": -11.485183585435152,
+            "phase_minus_max_h": -3.0012946953748667,
+            "inside": true,
+            "native_inside": true,
+            "following_night": false
+          }
+        ],
+        "words": [
+          {
+            "verse": "82",
+            "names": "adri abdhi ṣaṭ pañca bāṇa aṅga eka",
+            "groups": [
+              7,
+              4,
+              6,
+              5,
+              5,
+              6,
+              1
+            ],
+            "k": 1655647,
+            "report": "15 at ingress, 2 at release",
+            "id": "LE08279",
+            "umbral_magnitude": 1.2331
+          },
+          {
+            "verse": "83",
+            "names": "rāma randhra yama prāṇa bāṇa ṣaṭ śaśin",
+            "groups": [
+              3,
+              9,
+              2,
+              5,
+              5,
+              6,
+              1
+            ],
+            "k": 1655293,
+            "report": "Unseen",
+            "id": "LE08277",
+            "umbral_magnitude": -0.1089
+          },
+          {
+            "verse": "84",
+            "names": "veda randhra rasa akṣi iṣu rasa śītāṃśu",
+            "groups": [
+              4,
+              9,
+              6,
+              2,
+              5,
+              6,
+              1
+            ],
+            "k": 1652694,
+            "report": "Slight",
+            "id": "LE08260",
+            "umbral_magnitude": 0.0362
+          },
+          {
+            "verse": "85a",
+            "names": "manu aṅga abdhi iṣu ṣaṭ candra",
+            "groups": [
+              14,
+              6,
+              4,
+              5,
+              6,
+              1
+            ],
+            "k": 1654614,
+            "report": "Total",
+            "id": "LE08272",
+            "umbral_magnitude": 1.0683
+          },
+          {
+            "verse": "85b",
+            "names": "tri kha abdhi tri iṣu rasa indu",
+            "groups": [
+              3,
+              0,
+              4,
+              3,
+              5,
+              6,
+              1
+            ],
+            "k": 1653403,
+            "report": "Total",
+            "id": "LE08264",
+            "umbral_magnitude": 1.1971
+          }
+        ]
+      },
       "rows": [
         {
           "id": "SE08087",
@@ -599,8 +851,20 @@
   "Width of the shadow at the Moon": {
     "id": "V17",
     "status": "Open",
-    "decision": "Someśvara’s angular example switches to a half-width. W × R/(2M) gives 39.9370′ at R = 3,438 and 39.9487′ at 3,439. For solar distances 459,585 and 457,585 the diameters are 32.9897′ and 33.1339′. The lunar diameter is 31.5027′. Neither a radius change nor ordinary rounding explains the full sequence. Preserve “800 | 19” and “31 | 10” pending a facsimile of this example.",
+    "decision": "The full diameter is 798.671693 yojanas or 79.874139′. Its radius is 39.937070′. Śukla’s print reads 3,438 where the e-text has 3,439. The print already gives 689 and 800 | 19. Neither follows from the stated inputs. The calculation is settled, but the original numerals still need a folio comparison.",
     "sources": [
+      {
+        "verse": "2.18",
+        "first": 2423,
+        "last": 2428,
+        "phrase": "aśītiviṣkambhatamomayena"
+      },
+      {
+        "verse": "4.39",
+        "first": 7009,
+        "last": 7014,
+        "phrase": "459585"
+      },
       {
         "verse": "4.40",
         "first": 7025,
@@ -617,6 +881,48 @@
         32.98971898560658,
         33.133909546860146
       ],
+      "projection": {
+        "angles": [
+          {
+            "label": "Shadow diameter",
+            "arcmin": 79.87413911420404,
+            "reading": "80 (II.18)",
+            "delta_arcmin": -0.12586088579595484
+          },
+          {
+            "label": "Shadow radius",
+            "arcmin": 39.93706955710202,
+            "reading": "800 | 19",
+            "delta_arcmin": -760.3795971095647
+          },
+          {
+            "label": "Radius using 689",
+            "arcmin": 34.45300637053844,
+            "reading": "800 | 19",
+            "delta_arcmin": -765.8636602961283
+          },
+          {
+            "label": "Moon",
+            "arcmin": 31.50274893097129,
+            "reading": "31 | 10",
+            "delta_arcmin": 0.3360822643046223
+          },
+          {
+            "label": "Sun at 459,585",
+            "arcmin": 32.98971898560658,
+            "reading": "33 | 00",
+            "delta_arcmin": -0.01028101439342015
+          },
+          {
+            "label": "Sun at 457,585",
+            "arcmin": 33.133909546860146,
+            "reading": "33 | 00",
+            "delta_arcmin": 0.1339095468601462
+          }
+        ],
+        "independent_width": 798.6716929403701,
+        "carried_width": 798.6711460799331
+      },
       "lunar_diameter_arcmin": 31.50274893097129,
       "lunar_residual_if_sexagesimal": 0.33608226430462196
     },

@@ -45,7 +45,7 @@ The result depends on the historical window, the zero-based elapsed-day reading,
 
 **Separate check.** Nīlakaṇṭha’s day 1,668,478 was withheld. The selected offset maps it to SE08238, 6 March 1467 Julian. It supports this mapping but cannot by itself discriminate between every candidate.
 
-**Lunar control.** For all five lunar counts the nearest catalogue event falls on the preceding UT civil date. The records are 1,652,694 (LE08260), 1,653,403 (LE08264), 1,654,614 (LE08272), 1,655,293 (LE08277, penumbral, reported unseen) and 1,655,647 (LE08279). Some events remain before midnight in India, so a simple conversion to Indian local time cannot explain the whole difference. Night labelling, copying and counting conventions need further evidence. This control remains open.
+**Lunar control.** For all five lunar counts the nearest catalogue event falls on the preceding UT civil date. The records are 1,652,694 (LE08260), 1,653,403 (LE08264), 1,654,614 (LE08272), 1,655,293 (LE08277, penumbral, reported unseen) and 1,655,647 (LE08279). Some events remain before midnight in India, so a simple conversion to Indian local time cannot explain the whole difference. The night ending at the named sunrise fits every catalogue maximum. The historical labelling rule remains open.
 
 **Separate year check.** The [Aihole inscription](https://ignca.gov.in/Asi_data/67531.pdf#page=10) pairs 3,735 years from Bhārata with Śaka 556. If the Bhārata count denotes the same elapsed era, 78 + 556 − 3,735 = −3101 in astronomical numbering, or 3102 BCE. The equivalence is an assumption. The inscription supplies no independent sunrise instant.
 
@@ -68,3 +68,13 @@ Any local boundary later than 15:11:54 and no later than 19:28:47 gives the same
 ## Clock boundary
 
 JDN 588466 corresponds to Julian midnight JD 588465.5. Applying the existing 06:00 mean time and 75°43′ east convention gives JD UT 588465.539675926. The independent test selects a date. The fraction still comes from the inherited clock convention. The engine's geometric sunrise is a separate output.
+
+## The night ending at sunrise
+
+The [Siddhāntadīpikā on V.77, p. 331](https://archive.org/details/tdl.58526-mahabhaskariya-of-bhaskaracarya-with-the-bhas-ya-of-govindasvamin-and-/page/n467/mode/1up) gives the five lunar counts in verses 82–85. Reverse the word groups, preserving the two places of manu in 85a. All agree with the edition’s parenthetical numerals. The apparatus reports a non-numerical reading at 83. The editor describes the Travancore palm leaf 274 and T.931 transcript in the introduction, pp. lix–lxi. Neither a second scan nor the absence of a reported variant establishes unanimity of the manuscripts.
+
+[Grahaṇamaṇḍana 26–30](https://archive.org/details/dshk_grahana-mandana-by-paramesvara-edited-and-translated-by-k-v-sarma-sanskrit-/page/n35/mode/1up) uses sunrise at new moon and sunset at full moon. A computational starting point leaves the calendar label of a night unspecified. Use vv. 14–15 to project Aśvattha onto the fixed engine meridian, 18/3240 turn west and latitude atan((2 + 18/60)/12). This is a test location, without any change to the motions or epoch.
+
+In eclipse_review.py compare each catalogue maximum JD = 588466 − 0.5 + k + residual + UT seconds/86400 against the modeled horizon. For count k all five lunar maxima occur between sunset of k−1 and sunrise of k. None occur in the night beginning at sunset of k. Eight of eight solar maxima occur in daylight on k. The [NASA umbral magnitudes](https://eclipse.gsfc.nasa.gov/LEcat5/LE1401-1500.html) distinguish the slight eclipse in v.84 (+0.0362) from the penumbral event reported unseen in v.83 (−0.1089). Visibility depends on further conditions.
+
+Separately compute conjunction or opposition with the unchanged engine. SE08157 and SE08159 precede sunrise, and LE08277 precedes the previous sunset by about 2.55 h. Ten of thirteen phases lie in those intervals. A phase time differs from the time of greatest eclipse. No record is shifted. The explicit rule connecting an observation at night to the count at dawn remains unverified.

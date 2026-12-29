@@ -26,7 +26,7 @@ finding('Interpretation','Apparent motion and Pravaha','The moving-boat analogy 
 finding('Calculation','Ujjayinī on the model meridian','A quarter of a quarter of the circumference gives a latitude of 22.5°. Using diameter 1,050 and ratio 3.1416 gives 206.1675 yojanas, equal to the 206 + 67/400 carried in the commentary. The engine’s 75°43′ east reference is a separate clock convention.','1.7 2.10 4.13 4.14','checks epoch','gola')
 finding('Implementation','Horizon crossings','The horizon displacement is the product of the declination sine and the latitude sine divided by the colatitude sine. The engine uses the changing solar position to find centre crossings. Its local mean times omit terrain, atmospheric refraction and time zones.','4.23 4.24 4.25 4.26 4.27 4.28 4.32','checks','gola')
 finding('Commentary','A node is necessary for eclipses','New or full moon gives the initial alignment. Latitude determines whether the disks overlap. The commentary describes a time shift for the solar event. The engine projects the observer’s position for solar parallax and tests lunar umbral contacts geocentrically.','4.2 4.33 4.34 4.37 4.38','checks','gola')
-finding('Discrepancy','Recomputing the shadow width','Someśvara’s e-text prints 689 yojanas. Its carried length 143,620 and lunar distance 34,377 give 798.671146. Retaining the fractional shadow length 143,620.3125 gives 798.671693. The discrepancy survives both choices. The same passage later prints a solar distance of 457,585 against 459,585 in IV.39.','2.15 4.39 4.40','checks issues','gola')
+finding('Discrepancy','Recomputing the shadow width','Someśvara’s print and e-text give 689 yojanas. Its carried length 143,620 and lunar distance 34,377 give 798.671146. Retaining the fractional shadow length 143,620.3125 gives 798.671693. The discrepancy survives both choices. The same passage later prints a solar distance of 457,585 against 459,585 in IV.39.','2.15 4.39 4.40','checks issues','gola')
 finding('Commentary','Eclipse magnitude and visibility','The chord rules use sum and difference of radii for external and internal contact. The linear amount obscured differs from the area. The one-eighth rule describes a historical reporting threshold. The engine separately checks whether the centre is above the local horizon.','4.41 4.42 4.43 4.44 4.46 4.47','checks','gola')
 finding('Historical evidence','Eight transmitted day counts',`The search of ${epoch.catalogue_counts.SE} solar eclipses in ${epoch.catalogue_scope} gives ${epoch.all_solar_candidates.length} calendar origins matching all eight records. Of ${epoch.weekday_candidates.length} Friday candidates only JDN ${epoch.single_daylight_candidate} passes all eight daytime screens at 75° E. This conditionally selects 18 February 3102 BCE in the Julian calendar.`,'1.5 3.5 3.10 4.38','epoch checks','epoch')
 finding('Historical evidence','A separate solar record and an era check','Nīlakaṇṭha’s withheld count 1,668,478 matches the eclipse of 6 March 1467 Julian. The Aihole year calculation gives 78 + 556 − 3,735 = −3101 only if its Bhārata era is the same elapsed era. The age of 23 in 499 CE follows from the selected origin and supplies no independent date.','1.5 3.10','epoch','epoch')
@@ -97,9 +97,51 @@ function pairTable(x){
  return `<details class="auditData"><summary>Station times · 1–2026 CE</summary><p>Absolute time differences between daily and three-hour searches, before and after the local search. The three-day grouping rule is unchanged.</p>
  ${table(['Planet','Pairs','Before > 1 s','Max before (s)','Max after (s)'],Object.entries(x.pairs).map(([p,[n,errors,before,after]])=>[p,fmt(n),errors,before.toFixed(3),after.toFixed(3)]))}</details>`
 }
+const editions={
+ sastri:'tdl.58526-mahabhaskariya-of-bhaskaracarya-with-the-bhas-ya-of-govindasvamin-and-',
+ sastri2:'SsdP_mahabhaskariya-of-bhaskaracharya-with-bhashya-of-govinda-swami-and-siddhanta-dip',
+ sarma:'dshk_grahana-mandana-by-paramesvara-edited-and-translated-by-k-v-sarma-sanskrit-',
+ sukla:'AryabhatiyaWithBhaskaraSomeshwarCommentary',
+ sukla2:'aryabhatiyaofaryabhattacommentaryofbhaskaraisomeshvarakripashankarshuklavol2_820_s'
+}
+const facsimile=(name,leaf,title)=>a(`https://archive.org/details/${editions[name]}/page/n${leaf}/mode/1up`,title)
+function eclipseNights(x){
+ const times=x.windows.map(r=>[r.id,fmt(r.k),...[r.start_h,r.maximum_h,r.end_h,r.native_h,r.phase_minus_max_h].map(v=>v.toFixed(3)),r.native_inside?'Inside':`<strong>Outside</strong>`])
+ return `<details class="eclipseEvidence"><summary>Five Sanskrit counts · two nights and eight solar controls</summary>
+ <h4>Parameśvara’s observations</h4>
+ <p>Siddhāntadīpikā on Mahābhāskarīya V.77, embedded verses 82–85. Read the number words from units upward. Reverse the groups to write the count k. In 85a, <i>manu</i> contributes fourteen as one group.</p>
+ ${table(['Verse','Words · normalized','Groups','Kali day k','Report','NASA','Umbral magnitude'],x.words.map(w=>[w.verse,w.names,w.groups.join(' · '),fmt(w.k),w.report,w.id,w.umbral_magnitude.toFixed(4)]))}
+ <p>Verse 82 gives two shadow measures (padabhā) at contact. These differ from eclipse magnitude. In 83 the report <span lang="sa">नैव दृष्टं</span> agrees with the absence of an umbral phase, although visibility cannot be recovered. The small positive magnitude in 84 agrees with <span lang="sa">ईषद्ग्रस्तः</span>. Both events in 85 reach totality.</p>
+ <p>${facsimile('sastri',467,'Kuppanna Sastri 1957 · p. 331')} · ${facsimile('sastri2',470,'Second scan of the same edition')} · ${facsimile('sastri',65,'Manuscripts A and B · pp. lix–lxi')}</p>
+ <p>The editor used Travancore palm leaf MS 274 and transcript T.931 of Palace MS 976. The note at 83 records B’s वै for खे. No variant count appears in this passage’s apparatus. The scans show print, and the manuscript leaves have yet to be checked.</p>
+ <h4>Which night contains the eclipse?</h4>
+ <p lang="sa">उदयेऽमावास्यायां रविचन्द्रौ, चन्द्रषड्भयुतसूर्यौ ।<br>पूर्णिमास्तमये विन्यस्य, विचिन्तयेत् तयोयोगम् ॥ २६ ॥</p>
+ <p>Grahaṇamaṇḍana 26 uses sunrise at new moon and sunset at full moon, advancing the Sun six signs for opposition. The following verses allow motion forward or backward. IV.38 locates the full-moon event at the end of the fortnight. Someśvara’s IV.27 counts back from dawn for a different calculation. Neither passage defines the date of a night observation.</p>
+ <p>Hours from engine day k at the fixed epoch. For LE, start is sunset on k − 1 and end is sunrise on k. For SE, both crossings belong to k. All catalogue maxima are inside. Moving the lunar interval to the night starting on k gives zero matches.</p>
+ ${table(['ID','k','Start','Maximum','End','AB phase','Phase − max','Phase in interval'],times)}
+ <p>Maximum uses the catalogue’s dynamical time minus ΔT. AB phase is the unchanged engine’s geocentric opposition or conjunction. Four lunar and six solar phases fit. LE08277 falls before sunset. These phases are distinct from greatest eclipse and local contacts.</p>
+ <p>The horizon test projects Aśvattha onto the engine meridian. The 18/3,240 turn west gives ${x.east.toFixed(4)}° E and a shadow of 2 + 18/60 on a 12-unit gnomon gives ${x.latitude.toFixed(4)}° N. This is a model location. The calendar origin remains JDN 588466.</p>
+ ${facsimile('sarma',29,'Grahaṇamaṇḍana 14–15')} · ${facsimile('sarma',35,'26–30')} · ${a('https://eclipse.gsfc.nasa.gov/LEcat5/LE1401-1500.html','NASA lunar catalogue')}</details>`
+}
+function shadowWitness(x){
+ return `<details class="eclipseEvidence"><summary>Compare the printed digits and recompute the angles</summary>
+ <h4>Someśvara on IV.39–40</h4>
+ ${table(['Quantity','Śukla pp. 278–279','GRETIL'],[
+ ['Sun distance, IV.39','४५९५८५','459585'],['Shadow diameter','६८९','689'],['First vyāsārdha','३४३८','3439'],
+ ['Angular half-width','८०० । १९','800 | 19'],['Sun distance, IV.40','४५७५८५','457585'],
+ ['Sun diameter','३३ । ००','33 | 00'],['Moon diameter','३१ । १०','31 | 10']])}
+ <p>${facsimile('sukla',398,'Śukla 1976 · pp. 278–279')} · ${facsimile('sukla2',405,'Second scan of the same print')} · ${a(studySource,'Electronic text')}</p>
+ <p>IV.40 gives the diameter (viṣkambha). Someśvara then takes half (tamoviṣkambhārdha). The radius R = 3,438 converts the linear measures into arcminutes. The GRETIL transcription below is preserved.</p>
+ <p>From IV.39, L = 459,585 × 1,050 / 3,360 = 143,620.3125 yojanas. Carrying only 143,620 leaves 109,243 to the tip. The resulting width is ${x.carried_width.toFixed(6)}, exceeding 689 by ${(x.carried_width-689).toFixed(6)} yojanas.</p>
+ <p>Mahābhāskarīya V.72–73 gives a second calculation. Subtract 3,360 × 34,377 / 459,585 from 1,050. This yields ${x.independent_width.toFixed(6)} yojanas, exactly the full-precision IV.40 ratio. Apply R / 34,377 to the full width, then halve for the radius.</p>
+ ${table(['Measure','Calculated ′','Comparison','Difference ′'],x.angles.map(v=>[v.label,v.arcmin.toFixed(6),v.reading,v.delta_arcmin.toFixed(6)]))}
+ <p>Differences subtract the comparison, testing the separator as minutes and seconds. That interpretation fails for the printed half-width. Both solar distances round to 33′. The lunar value rounds to 32′. Bhāskara’s independent II.18 geometry exercise uses 80 and 32 as diameters with overlap 8. This supports the scale but supplies no replacement digits.</p>
+ <p>Śukla identifies F (Bombay University, catalogue 335, accession 2495) as Dayārāma’s 1863 copy. Yano describes 335 as an incomplete copy of 329 based on microfilms. Comparing both IV.40 folios is still necessary to place the discrepancy in transmission.</p>
+ ${facsimile('sastri',454,'Mahābhāskarīya V.72–73')} · ${facsimile('sukla',116,'Śukla · p. cxiii')} · ${a('https://www.jstage.jst.go.jp/article/ibk1952/26/2/26_2_1046/_pdf/-char/en#page=4','Yano · manuscript report')} · ${a('https://sa.wikisource.org/wiki/पृष्ठम्:आर्यभटीयम्.djvu/224','Sūryadeva · conversion')}</details>`
+}
 function reviewMarkup(r){
  if(!r)return ''
- const extra=r.id==='V04'?labelTable(r.checks):r.id==='V06'?pairTable(r.checks):''
+ const extra=r.id==='V04'?eclipseNights(r.checks.horizon)+labelTable(r.checks):r.id==='V17'?shadowWitness(r.checks.projection):r.id==='V06'?pairTable(r.checks):''
  return `<div class="decision" data-review="${r.id}"><b data-result="${r.status}">${r.id} · ${r.status}</b>
  <p>${r.decision}</p>${extra}<details class="witness"><summary>Sanskrit evidence · ${r.sources.map(s=>s.verse).filter((v,i,l)=>l.indexOf(v)===i).join(' · ')}</summary>
  ${r.base?`<p>Base transcription · <strong lang="sa-Latn">${r.base}</strong></p>`:''}
@@ -107,11 +149,11 @@ function reviewMarkup(r){
  <small>${a(studySource,'GRETIL · commentary')}${r.scan?' · '+a(r.scan,'Sūryadeva · scanned edition'):''}</small></details></div>`
 }
 $('commentaries').addEventListener('toggle',e=>{
- if(!e.target.open||!e.target.matches('.witness,.auditData'))return
+ if(!e.target.open||!e.target.matches('.witness,.auditData,.eclipseEvidence'))return
  const el=e.target.closest('.decision')
  const r=reviewed.find(f=>f.review.id===el.dataset.review).review
  renderEvidence(el,r)
- log('commentary.evidence',{review:r.id,status:r.status,sources:r.sources,checks:r.checks})
+ log('commentary.evidence',{panel:e.target.className,review:r.id,status:r.status,sources:r.sources,checks:r.checks})
 },true)
 function renderEvidence(el,r){
  el.querySelectorAll('.readingLines').forEach((div,i)=>{
@@ -140,7 +182,7 @@ function epochPanel(){
  const r=epoch.comparisons, solar=r.filter(x=>x.id.startsWith('SE')), lunar=r.filter(x=>x.id.startsWith('LE'))
  const candidates=epoch.weekday_candidates
  log('commentary.epoch',{evidence:'validation/epoch.json',verses:['1.5','3.10','4.38'],daylightCandidates:candidates,comparisons:r},lunar.some(x=>x.catalogue_minus_record_days)?'warning':'info')
- return box('Friday · 18 February 3102 BCE',`<b>Conditional calendar result</b><p>${solar.length} solar records agree at the selected day number. All ${lunar.length} lunar records have a residual of −1 UT day. The clock fraction remains a convention. <a href="#commentary-issues">Compare five day labels in V04 →</a></p>`+
+ return box('Friday · 18 February 3102 BCE',`<b>Conditional calendar result</b><p>${solar.length} solar records agree at the selected day number. All ${lunar.length} lunar records have a residual of −1 UT day. The clock fraction remains a convention. <a href="#commentary-issues">Compare both nights in V04 →</a></p>`+
  table(['Friday JDN','06–18 hits','04–20 hits'],candidates.map(x=>[x.jdn,x.daylight_hits+'/8',x.broad_daylight_hits+'/8']))+
  `<details><summary>All thirteen catalogue comparisons</summary>${table(['Kali day','Event','Julian date · TD','UT residual (days)'],r.map(x=>[x.kali,x.id,x.date_td,x.catalogue_minus_record_days]))}</details><a href="#epoch">Full epoch audit →</a>`)
 }

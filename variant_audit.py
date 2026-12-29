@@ -8,6 +8,7 @@ from diagnostics import investigation
 import canon as c
 from gola import geometry
 from epoch_audit import audit
+from eclipse_review import windows, diameters
 
 ROOT = Path(__file__).parent
 RES, CON, OPEN = 'Resolved', 'Conditional', 'Open'
@@ -79,8 +80,10 @@ def review(root, comm, event):
     if any(r['nearest'] != 0 for r in rows):
         raise ValueError('Day-label comparison changed')
     entry('Five lunar records remain one day apart', OPEN,
-          'Bhāskara adds one when converting an elapsed count to a current day in III.5. Applying that label uniformly breaks all eight solar matches. At 75° E, midnight settles only two lunar dates. Assigning each maximum to the nearest 06:00 matches all thirteen, but many evening cutoffs work. The recorded solar example uses the preceding sunrise. A lunar instruction specifying which sunrise to count is still needed.',
-          [('3.5',4679,4687,'ekaḥ prakṣepaḥ'),('3.10',4977,4980,'śukrādi')],
+          'The five word numerals agree with the printed counts. All five catalogue maxima fall in the night ending at sunrise on the named date, and none in the following night. All eight solar maxima fit the named daylight. Grahaṇamaṇḍana 26 specifies sunset for the full-moon calculation. Which sunrise Parameśvara used to label that night remains open. Keep the −1 UT day residual.',
+          [('3.5',4679,4687,'ekaḥ prakṣepaḥ'),('3.10',4977,4980,'śukrādi'),
+           ('4.27',6793,6801,'rātriśeṣaghaṭikābhiḥ'),('4.38',6998,7005,'pakṣānte')],
+          horizon=windows(epoch,event),
           rows=rows, east_degrees=75, mean_hour=6, units='days', expected=0,
           records='https://www.wisdomlib.org/hinduism/book/indian-astronomy-a-source-book/ocr/1621529/54',
           solar_example='https://www.wisdomlib.org/hinduism/book/indian-astronomy-a-source-book/ocr/1621529/56')
@@ -139,8 +142,10 @@ def review(root, comm, event):
     solar = [sun*c.R/s for s in (459585,457585)]
     lunar = moon*c.R/m
     entry('Width of the shadow at the Moon', OPEN,
-          f'Someśvara’s angular example switches to a half-width. W × R/(2M) gives {radii[0]:.4f}′ at R = 3,438 and {radii[1]:.4f}′ at 3,439. For solar distances 459,585 and 457,585 the diameters are {solar[0]:.4f}′ and {solar[1]:.4f}′. The lunar diameter is {lunar:.4f}′. Neither a radius change nor ordinary rounding explains the full sequence. Preserve “800 | 19” and “31 | 10” pending a facsimile of this example.',
-          [('4.40',7025,7032,'800 | 19')],223, radii_arcmin=radii,solar_diameters_arcmin=solar,
+          'The full diameter is 798.671693 yojanas or 79.874139′. Its radius is 39.937070′. Śukla’s print reads 3,438 where the e-text has 3,439. The print already gives 689 and 800 | 19. Neither follows from the stated inputs. The calculation is settled, but the original numerals still need a folio comparison.',
+          [('2.18',2423,2428,'aśītiviṣkambhatamomayena'),('4.39',7009,7014,'459585'),
+           ('4.40',7025,7032,'800 | 19')],223, radii_arcmin=radii,solar_diameters_arcmin=solar,
+          projection=diameters(event),
           lunar_diameter_arcmin=lunar, lunar_residual_if_sexagesimal=lunar-(31+10/60))
     entry('Orientation at contact', RES,
           'Someśvara expands the compound and specifies utkramajyā after multiplying the time by six. Sūryadeva also gives utkrama. For this reading use the versed sine from noon for solar events and from midnight for lunar events. Keep the other reading distinct when comparing traditions.',

@@ -101,6 +101,12 @@ def run(browser,width):
         assert page.locator('#commentRows [data-result="'+status+'"]').count()==n
     page.click('.auditData summary')
     assert page.locator('.auditData tbody tr').count()==15
+    for code,counts,value in [('V04',[5,13],'LE08277'),('V17',[7,6],'79.874139')]:
+        panel=page.locator(f'[data-review="{code}"] .eclipseEvidence')
+        panel.locator('summary').click()
+        assert value in panel.inner_text()
+        assert [t.locator('tbody tr').count() for t in panel.locator('table').all()]==counts
+        assert panel.locator('a[href^="https://archive.org/"]').count()>=3
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     with page.expect_download() as dl:
         page.click('#saveFindings')
