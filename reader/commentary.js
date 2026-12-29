@@ -1,5 +1,5 @@
 // Register only reviewed findings. The original text is read from the same ranges as the verses.
-const commentPages=new Set(['commentaries','commentary-index','bhaskara','somesvara','commentary-issues','commentary-phases','commentary-epoch','commentary-checks'])
+const commentPages=new Set(['commentaries','commentary-index','bhaskara','somesvara','commentary-issues','commentary-sky','commentary-phases','commentary-epoch','commentary-checks'])
 const writers=['Bhāskara I','Someśvara']
 const writer=r=>writers[Number(r.commentaryStart>=6407)]
 const studySource='https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_AryabhaTa-AryabhaTIya-comm.htm'
@@ -13,6 +13,10 @@ function finding(kind,title,summary,verseIds,topics='',related=''){
  if(refs.some(v=>!verseById.has(v)))throw Error('Unknown commentary verse in '+title)
  register.push({kind,title,summary,refs,topics:topics.split(' ').filter(Boolean),related})
 }
+finding('Discrepancy','No common Kali day from the seven positions','For 28 December 2026 at 12:00 UTC, no instant in the 394,479,375-day quarter reproduces all six angles from the Sun within 1°. A Gregorian date for day zero cannot be derived from this snapshot under the frozen model.','1.3 1.4 1.5 1.10 1.11 1.12 3.17 3.22 3.23 3.24','sky epoch','commentary-sky')
+finding('Calculation','The weekday narrows the search','Monday requires three elapsed days modulo seven from Friday. With the model clock fixed, the smallest maximum angular error among 56,354,196 days is 3.089°. Relaxing the limit to 10° admits 19 choices.','1.4 1.5 3.5','sky','commentary-sky')
+finding('Discrepancy','Check of the eclipse-derived count','The eclipse count of 1,872,937 was withheld until the search finished. At that count Saturn differs from the input by −10.34° relative to the Sun. The result leaves the calendar evidence conditional.','1.3 1.5 3.22 3.23','sky epoch','commentary-epoch')
+finding('Calculation','Why recovering a generated position is circular','The search recovered synthetic day 12,345,678 even after rotating all seven longitudes by 37°. This tests the inverse calculation. Using the atlas’s own dated positions would put its stored epoch into the input.','1.3 1.4 1.5 3.17','sky checks','commentary-sky')
 finding('Calculation','Backtracking the Kali day from 28 December 2026','Nīlakaṇṭha’s day 1,668,478 plus 204,459 days gives 1,872,937 elapsed days on Monday, 28 December 2026. Counting day zero as the first day gives 1,872,938. Friday plus three weekdays is Monday. The eight solar records agree with the elapsed count.','1.5 3.5 3.10 4.38','epoch','commentary-epoch')
 finding('Commentary','Three starting weekdays','Bhāskara distinguishes Thursday at the start of the kalpa, Wednesday at the start of the yuga and Friday at the start of Kali. The clock chosen for a day count determines which weekday to use.','1.4 1.5 3.5','epoch checks','epoch')
 finding('Commentary','Two offsets survive at Kali zero','Bhāskara gives three signs for the lunar apogee and six for the node when counting from Kali. In degrees these are 90° and 180°. Applying zero to both would erase information from the preceding three quarters.','1.4 1.5','epoch checks','wheel')
@@ -239,18 +243,66 @@ const studyNotes=r=>register.filter(f=>f.refs.includes(r.id))
 const noteMarkup=f=>`<div class="studyCard"><b>${f.kind}${f.basis?' · '+f.basis:''}</b><h3>${f.title}</h3><p>${f.summary}</p>${phaseMarkup(f)}${reviewMarkup(f.review)}<div class="citations">${refsFor(f.refs)}${f.related?`<a href="#${f.related}">${routeName(f.related)} →</a>`:''}</div></div>`
 const labels={
  'commentaries':'All findings','commentary-index':'Verse-by-verse index',bhaskara:writers[0],somesvara:writers[1],
- 'commentary-phases':'Eclipse phase audit','commentary-checks':'Mathematical checks','commentary-epoch':'Kali epoch evidence','commentary-issues':'Variants & open questions'
+ 'commentary-sky':'Planetary backtracking','commentary-phases':'Eclipse phase audit','commentary-checks':'Mathematical checks','commentary-epoch':'Kali epoch evidence','commentary-issues':'Variants & open questions'
 }
 const introCopy={
- 'commentaries':`<div class="grid studyAuthors"><a href="#bhaskara" class="box"><b>I.1 – IV.5</b><h3>Bhāskara I</h3>76 verses · 75 passages →</a><a href="#somesvara" class="box"><b>IV.6 – IV.50</b><h3>Someśvara</h3>45 verses · 45 passages →</a></div><p>Choose a verse number to read its original Sanskrit commentary alongside the English explanation. The register separates commentary readings, calculations, historical evidence and open questions. <a href="#commentary-index">Browse all 121 verses →</a> · <a href="#commentary-issues">Review all 22 variants and questions →</a> · <a href="#commentary-phases">Three eclipse phases →</a></p>`,
+ 'commentaries':`<div class="grid studyAuthors"><a href="#bhaskara" class="box"><b>I.1 – IV.5</b><h3>Bhāskara I</h3>76 verses · 75 passages →</a><a href="#somesvara" class="box"><b>IV.6 – IV.50</b><h3>Someśvara</h3>45 verses · 45 passages →</a></div><p>Choose a verse number to read its original Sanskrit commentary alongside the English explanation. The register separates commentary readings, calculations, historical evidence and open questions. <a href="#commentary-index">Browse all 121 verses →</a> · <a href="#commentary-issues">Review all 22 variants and questions →</a> · <a href="#commentary-phases">Three eclipse phases →</a> · <a href="#commentary-sky">Planetary backtracking →</a></p>`,
  'commentary-index':'<p>Use a verse number, subject or Sanskrit term to locate a passage. The 121 entries span 120 source ranges because II.32–33 share one explanation.</p>',
  bhaskara:`<p>From the opening invocation through the illumination of the spheres. Bhāskara I’s surviving exposition covers all of the first three chapters and the first five verses of Golapāda. <a href="#sources">Edition and attribution →</a></p>`,
  somesvara:`<p>Someśvara continues the composite edition from the description of the globe through the final verse. IV.50 preserves both closing texts. <a href="#sources">Edition and attribution →</a></p>`,
+ 'commentary-sky':'',
  'commentary-phases':'',
  'commentary-issues':reviewIntro(),
- 'commentary-epoch':'<p>Read the weekday argument alongside the historical comparison. The transmitted intervals and the external calendar test answer different questions.</p>',
+ 'commentary-epoch':'<p>Read the weekday argument alongside the historical comparison. The transmitted intervals and the external calendar test answer different questions. <a href="#commentary-sky">Compare the planetary search →</a></p>',
  'commentary-checks':'<p>Recompute selected identities with the unchanged constants. The station and archive results come from the embedded validation records.</p>'
 }
+const skyProof=audit.sky
+function skyPanel(){
+ const {scan,calendar,source}=skyProof
+ const choices=[calendar,...scan.ranked]
+ return `<p><strong>28 December 2026 · 12:00 UTC</strong> · The seven positions do not recover a common Kali day. Even allowing the time of day to vary, no interval survives a 1° tolerance for all six angles from the Sun.</p>
+ <div class="box"><h3>Compare an elapsed day</h3>
+ <p>The first choice checks the prior eclipse count after the search. The other choices show the closest results on the Monday grid. These are numerical comparisons, not proposed dates.</p>
+ <label>Day to test <select id="skyDay">${choices.map((r,i)=>`<option value="${i}">${i?'Rank '+i:'Eclipse count'} · ${fmt(r.elapsed)}</option>`).join('')}</select></label>
+ <div id="skyAngles" aria-live="polite"></div>
+ <details><summary>Seven input positions and their sources</summary>
+ <p>Both tables give geocentric tropical positions for the same instant. These are calculated ephemeris entries. We use the decimal column for the search and the second table to check rounding.</p>
+ ${table(['Body','Longitude','Second table'],skyProof.names.map(b=>[b,fx(source.degrees[b],2)+'°',Math.floor(source.arcminutes[b]/60)+'° '+source.arcminutes[b]%60+'′']))}
+ ${a(source.source,'Noviluna')} · ${a(source.crosscheck,'EsperOwl')} · ${a(repo+'evidence/sky_20261228.json','Input data')}</details></div>
+ <details class="box"><summary>How the search covers the full Kali quarter</summary>
+ <p>I.3–5 give (1,582,237,500 − 4,320,000) / 4 = ${fmt(scan.quarter)} days. The relative search takes no civil epoch. It retains the 90° lunar apogee and 180° node at day zero. Mean and true longitudes differ.</p>
+ <p>We subtract the Sun’s longitude in each frame. That removes a common zodiac offset. For each return of the mean Moon–Sun angle, the maximum solar and lunar corrections confine a possible match to within one day. Within each window, motion bounds rule out intervals where a body cannot get close enough. Remaining intervals are subdivided.</p>
+ ${table(['Tolerance per angle','Windows','Intervals checked','Unexcluded'],scan.continuous.map(t=>[t.tolerance+'°',fmt(t.windows),fmt(t.cells),t.possible]))}
+ <p>The 0.01° test allows for rounding two decimal inputs. The wider test is a sensitivity check. The bounds cover the implemented longitude rules and do not estimate historical observational accuracy.</p>
+ <h4>A separate check with a fixed clock</h4>
+ <p>Bhāskara on ${passageLink('1.5','I.5')} gives <span lang="sa-Latn">kaliyugādeḥ śukrāt</span> (line 631). From Friday to Monday gives a remainder of three days modulo seven. We tested ${fmt(scan.days)} such days at the engine’s fixed time offset of ${fx(skyProof.fraction,9)} day after mean dawn at 75°43′ E. Each score is the largest absolute angular error.</p>
+ ${table(['Maximum error allowed','Days passing'],scan.thresholds.map(([limit,n])=>[limit+'°',fmt(n)]))}
+ ${a(repo+'docs/SKY.md','Method and bounds')} · ${a(repo+'sky_audit.py','Reproduce the search')}</details>`
+}
+function initSky(){
+ const {scan,calendar,names,relative_deg,fraction}=skyProof
+ function render(){
+  const i=Number($('skyDay').value)
+  const test=[calendar,...scan.ranked][i]
+  const lon=names.map((_,j)=>planet(j,test.elapsed+fraction).lon)
+  const angles=lon.slice(1).map(v=>mod(v-lon[0]))
+  const errors=angles.map((v,j)=>delta(v-relative_deg[j]))
+  const peak=Math.max(...errors.map(Math.abs))
+  const rows=errors.map((v,j)=>{
+   const w=Math.abs(v)*100/24
+   const bar=`<div class="angleTrack"><span style="left:${v<0?50-w:50}%;width:${w}%;background:${v<0?'#9d5424':'#1a715c'}"></span></div>`
+   return [names[j+1],fx(relative_deg[j],2)+'°',fx(angles[j],2)+'°',(v>0?'+':'')+fx(v,2)+'°',bar]
+  })
+  $('skyAngles').innerHTML=`<p><strong>Largest error · ${fx(peak,3)}°</strong> · ${names[1+errors.findIndex(e=>Math.abs(e)===peak)]}</p>
+    ${table(['Body','Input ∠','Model ∠','Error','−12° · 0 · +12°'],rows)}
+    <small>Angles run eastward from the Sun. Error is model minus input wrapped to ±180°. The centre line marks agreement.</small>`
+  log('commentary.sky',{day:test.elapsed,fraction,angles,errors,maximum:peak,expected:test.worst_deg,source:skyProof.source.utc},'warning')
+ }
+ $('skyDay').onchange=render
+ log('commentary.skySearch',{evidence:'validation/sky.json',verses:['1.3','1.4','1.5','1.10','3.22','3.23','3.24'],...skyProof},'warning')
+ render()
+}
+
 const dayProof=audit.kali_day
 let dateChoice='',dayResult=null
 const chicagoDate=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
@@ -392,7 +444,8 @@ function showCommentPage(id,passage){
  studyFilterPage=id
  $('commentHeading').innerHTML=`<b>Commentaries · Sanskrit sources</b><h2>${labels[id]}</h2>`
  $('commentKind').hidden=isIndex()
- $('commentIntro').innerHTML=introCopy[id]+(id==='commentary-phases'?phaseIntro():id==='commentary-epoch'?epochPanel():id==='commentary-checks'?numberPanel():'')
+ $('commentIntro').innerHTML=introCopy[id]+(id==='commentary-sky'?skyPanel():id==='commentary-phases'?phaseIntro():id==='commentary-epoch'?epochPanel():id==='commentary-checks'?numberPanel():'')
+ if(id==='commentary-sky')initSky()
  if(id==='commentary-epoch')initBacktrack()
  if(id==='commentary-issues'){
   const buttons=all('.reviewFilters button')
@@ -411,7 +464,7 @@ for(const k of new Set(register.map(f=>f.kind)))$('commentKind').add(new Option(
 $('commentQuery').oninput=$('commentChapter').onchange=$('commentKind').onchange=renderIndex
 $('saveFindings').onclick=()=>{
  const refs=new Set(filteredEntries.flatMap(f=>f.refs||[f.verse]))
- save('commentaries',{edition:studySource,credit:'Danielle Feller after K. S. Shukla (1976), GRETIL',license:'https://creativecommons.org/licenses/by-nc-sa/4.0/',view:current,entries:filteredEntries,backtrack:current==='commentary-epoch'?dayResult:undefined,
+ save('commentaries',{edition:studySource,credit:'Danielle Feller after K. S. Shukla (1976), GRETIL',license:'https://creativecommons.org/licenses/by-nc-sa/4.0/',view:current,entries:filteredEntries,sky:current==='commentary-sky'?skyProof:undefined,backtrack:current==='commentary-epoch'?dayResult:undefined,
  ranges:catalog.filter(r=>refs.has(r.id)).map(r=>({verse:r.id,author:writer(r),start:r.commentaryStart,end:bh[r.commentaryStart]?.[0]}))})
  log('commentary.export',{view:current,count:filteredEntries.length})
 }

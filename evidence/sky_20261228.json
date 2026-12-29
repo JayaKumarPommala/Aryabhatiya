@@ -1,0 +1,8 @@
+{
+  "utc": "2026-12-28T12:00:00Z",
+  "frame": "geocentric tropical ecliptic longitude, degrees",
+  "source": "https://noviluna.app/en/ephemeris/2026-12-28",
+  "crosscheck": "https://esperowl.com/tools/planet-positions/2026-12-28",
+  "degrees": {"Sun":276.75,"Moon":158.12,"Mercury":274.32,"Venus":230.04,"Mars":159.40,"Jupiter":146.64,"Saturn":8.21},
+  "arcminutes": {"Sun":16605,"Moon":9487,"Mercury":16459,"Venus":13802,"Mars":9564,"Jupiter":8798,"Saturn":493}
+}

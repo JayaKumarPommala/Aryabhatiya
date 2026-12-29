@@ -60,3 +60,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 13px
 .decision .scroll{overflow-x:auto}
 .decision .scroll td,.decision .scroll th{white-space:nowrap}
 .decision summary{font-size:15px}
+#skyAngles table{font-variant-numeric:tabular-nums}
+#skyAngles th,#skyAngles td{white-space:nowrap}
+.angleTrack{position:relative;height:16px;min-width:125px;background:linear-gradient(to right,var(--wash) 49.6%,#819382 49.6% 50.4%,var(--wash) 50.4%);border-radius:4px}
+.angleTrack span{position:absolute;top:3px;height:10px;border-radius:2px}

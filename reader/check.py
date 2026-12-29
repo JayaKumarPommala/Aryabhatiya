@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===76')
-    assert page.locator('#commentRows .studyCard').count()==76
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===80')
+    assert page.locator('#commentRows .studyCard').count()==80
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -131,6 +131,19 @@ def run(browser,width):
         page.click('#saveFindings')
     case=json.loads(dl.value.path().read_text())['entries'][0]['phaseCase']
     assert case['id']=='LE08277' and not case['locations'][0]['contacts']
+    go('commentary-sky')
+    assert page.locator('#commentRows .studyCard').count()==4
+    assert page.locator('#skyAngles tbody tr').count()==6
+    assert '10.341°' in page.locator('#skyAngles').inner_text()
+    for i,value in enumerate(['3.089°','5.054°','5.388°'],1):
+        page.select_option('#skyDay',str(i))
+        assert value in page.locator('#skyAngles').inner_text()
+    page.evaluate("all('#commentIntro details').forEach(n=>n.open=true)")
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    sky=json.loads(dl.value.path().read_text())['sky']
+    assert sky['scan']['days']==56354196 and sky['control_day']==sky['control']['elapsed']
     go('commentary-epoch')
     assert page.locator('#commentIntro details tbody tr').count()==13
     assert page.evaluate("$('kaliDate').value===chicagoDate()")
@@ -152,6 +165,9 @@ def run(browser,width):
         page.click('#export')
     logged=json.loads(dl.value.path().read_text())['historyLog']
     assert all(row['utc'] and row['session'] for row in logged)
+    assert any(row['stage']=='commentary.skySearch' for row in logged)
+    assert all(abs(row['data']['expected']-row['data']['maximum'])<1e-6
+               for row in logged if row['stage']=='commentary.sky')
     assert any(row['stage']=='commentary.phaseTrace' for row in logged)
     assert any(row['stage']=='commentary.variants' for row in logged)
     assert any(row['stage']=='commentary.evidence' for row in logged)

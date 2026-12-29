@@ -88,3 +88,7 @@ The [phase audit](PHASES.md) compares SE08157, SE08159 and LE08277 with catalogu
 Start with the [recorded pairing attributed to Nīlakaṇṭha](https://www2.nao.ac.jp/~mitsurusoma/WS2014/subbarayappa.pdf#page=4) and [SE08238](https://eclipse.gsfc.nasa.gov/SEcat5/SE1401-1500.html). On 6 March 1467 Julian (15 March Gregorian), JDN 2,256,944, the reported Kali count is 1,668,478. The day number for 28 December 2026 Gregorian is 2,461,403. The intervening 204,459 days give 1,872,937 elapsed days. This is 267,562 weeks and three days, taking Friday to Monday. The ordinal label is 1,872,938.
 
 Subtracting the elapsed count gives JDN 588466, Friday 18 February 3102 BCE Julian. This arithmetic is conditional on the recorded pairing. It neither assumes the engine epoch as input nor proves a physical conjunction. The eight solar controls agree. Using the five lunar UT dates without night relabelling gives 1,872,938 as an elapsed count, one too many. That numerical coincidence with the ordinal is a separate issue.
+
+## Independent position check
+
+The [planetary backtrack](SKY.md) uses seven positions from 28 December 2026, excluding the recorded day counts from the search. It finds no common match even within 1° per Sun-relative angle. The historical result above remains conditional on its calendar evidence.
