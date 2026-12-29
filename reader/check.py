@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===257')
-    assert page.locator('#commentRows .studyCard').count()==257
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===265')
+    assert page.locator('#commentRows .studyCard').count()==265
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -284,6 +284,17 @@ def run(browser,width):
     assert len(report['entries'])==20
     assert report['somesvara']['profiles']['weekly_28']['summary']['resolved']==10
     assert report['somesvara']['profiles']['weekly_28']['summary']['matches']==48
+    go('commentary-epoch499')
+    assert page.locator('#commentRows .studyCard').count()==8
+    assert page.locator('.epoch499Case').count()==29
+    assert 'Window 499 CE' in page.locator('#epoch499Trace').inner_text()
+    page.locator('.epoch499Case[data-year="600"]').click()
+    assert 'Window 600 CE' in page.locator('#epoch499Trace').inner_text()
+    assert page.evaluate("historyLog.some(r=>r.stage==='commentary.epoch499Window')")
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    report=json.loads(dl.value.path().read_text())
+    assert report['epoch499']['comparison']['rank_499']==2
     go('commentary-seasonclock')
     assert page.locator('#commentRows .studyCard').count()==10
     assert page.locator('.seasonClockCase').count()==12
