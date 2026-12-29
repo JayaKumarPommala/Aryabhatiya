@@ -4,7 +4,7 @@ This standalone package implements the ABH_ROOT historical longitude profile of 
 
 ## Commentaries
 
-[All findings](index.html#commentaries) indexes 219 findings linked across 121 verses. Filter by chapter or evidence type and export matching records with source ranges. The [verse index](index.html#commentary-index) opens the original IAST or generated Devanagari beside each English study reading. Direct links use `#c2.5` for a commentary and `#v2.5` for the root verse. The [epoch evidence](index.html#commentary-epoch), [numerical checks](index.html#commentary-checks) and [open questions](index.html#commentary-issues) keep external evidence and software choices distinct from the Sanskrit. II.5 and IV.40 retain the electronic readings even where recomputation differs.
+[All findings](index.html#commentaries) indexes 229 findings linked across 121 verses. Filter by chapter or evidence type and export matching records with source ranges. The [verse index](index.html#commentary-index) opens the original IAST or generated Devanagari beside each English study reading. Direct links use `#c2.5` for a commentary and `#v2.5` for the root verse. The [epoch evidence](index.html#commentary-epoch), [numerical checks](index.html#commentary-checks) and [open questions](index.html#commentary-issues) keep external evidence and software choices distinct from the Sanskrit. II.5 and IV.40 retain the electronic readings even where recomputation differs.
 
 The [22 reviews](index.html#commentary-issues) contain 18 decisions on the cited readings or computations, two conditional chronological inferences and two open textual questions. V04 [decodes the five lunar records](docs/EPOCH.md#the-night-ending-at-sunrise) and tests both adjacent nights. V17 [separates the computed diameter from the transmitted figures](docs/GOLA.md#iv40-and-the-printed-example). Each entry has numbered IAST excerpts from the composite edition. Selected entries also link to the corresponding page of [Sūryadeva’s commentary](https://sa.wikisource.org/wiki/ARYABHATIYA_OF_ARYABHATA). These are comparisons of editions. They do not establish a manuscript genealogy.
 
@@ -169,3 +169,11 @@ and matches 48/49 classifications; one new false positive remains. Literal
 pre-2025 eclipse-contact inversion is separately evaluated with all branches
 and resolves at most eight of ten. A single initialization resolves only
 four. See [source, method and limitations](docs/SOMESVARA_OBSERVATIONS.md).
+
+[IV.48 · near-syzygy contact screen](index.html#commentary-refinement)
+extends the observation-initialized investigation with independent regular
+quarter-day position surrogates. A conservative two-state occurrence screen
+matches 49/49 2025–26 development classifications and 48/49 2021–22 transfer
+classifications. It is a decision policy, not a unique physical solution:
+both state outputs are retained, the 2021-11-19 mismatch remains, and the
+frozen Kali engine is untouched. See [method](docs/LATITUDE_REFINEMENT.md).
