@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===287')
-    assert page.locator('#commentRows .studyCard').count()==287
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===297')
+    assert page.locator('#commentRows .studyCard').count()==297
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -284,6 +284,24 @@ def run(browser,width):
     assert len(report['entries'])==20
     assert report['somesvara']['profiles']['weekly_28']['summary']['resolved']==10
     assert report['somesvara']['profiles']['weekly_28']['summary']['matches']==48
+    go('commentary-samskara')
+    assert page.locator('#commentRows .studyCard').count()==10
+    assert page.locator('.samskaraCase').count()==10
+    assert page.locator('#samskaraProfile option').count()==10
+    assert '25.653' in page.locator('#samskaraHistory').inner_text()
+    page.select_option('#samskaraYear','1342')
+    assert '38.435' in page.locator('#samskaraHistory').inner_text()
+    page.locator('.samskaraCase').filter(has_text='LE09708').click()
+    assert '0.896342' in page.locator('#samskaraTrace').inner_text()
+    page.select_option('#samskaraProfile','jya/repeat_star')
+    assert 'Physical UT' in page.locator('#samskaraTrace').inner_text()
+    page.select_option('#samskaraPeriod','transfer')
+    assert page.locator('.samskaraCase').count()==9
+    assert page.evaluate("historyLog.some(r=>r.stage==='commentary.samskaraCase')")
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    report=json.loads(dl.value.path().read_text())
+    assert report['samskara']['historical']['years'][1]['rounded_matches']==4
     go('commentary-mahabhaskariya')
     assert page.locator('#commentRows .studyCard').count()==12
     assert page.locator('.mbCase').count()==10

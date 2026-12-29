@@ -246,3 +246,9 @@ gap, all comparison outcomes and the freeze digest. Logs remain local.
 The reviewed records include all-phase class/residual/gap summary, full
 detail for each discrepant case, and all rate/contact summaries. Source
 texts are cited above; no unsupported manuscript variants are invented.
+
+**Follow-up:** [Śakābda, dhruva and bhujāntara](SAMSKARA_DHRUVA.md)
+decodes the quoted Haridatta correction, reconstructs Parameśvara's own
+four-body historical checkpoint within its displayed minute precision
+without introducing those corrections into the forward model, and
+tests the repeated bhujāvivara clock conversion.
