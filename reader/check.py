@@ -87,6 +87,30 @@ def run(browser,width):
     page.select_option('#sourceScript','sa')
     assert 'तमसः' in page.locator('#original').text_content()
     assert page.evaluate("catalog.every(r=>{showCommentPage('commentary-index',r);return $('original').textContent===bh[r.commentaryStart][2]})")
+    go('commentary-issues')
+    assert page.locator('#commentRows .decision').count()==22
+    assert page.evaluate("new Set(reviewed.map(f=>f.review.id)).size===22")
+    page.evaluate("all('#commentRows .witness').forEach(d=>d.open=true)")
+    page.wait_for_function("all('#commentRows .readingLines').every(d=>d.textContent.length)")
+    assert page.evaluate("""reviewed.every(f=>f.review.sources.every((s,i)=>
+        document.querySelectorAll('#commentRows [data-review="'+f.review.id+'"] .readingLines')[i]
+        .textContent.includes(s.phrase)))""")
+    for status,n in [('Resolved',18),('Conditional',2),('Open',2)]:
+        page.click('[data-status="'+status+'"]')
+        assert page.locator('#commentRows .studyCard').count()==n
+        assert page.locator('#commentRows [data-result="'+status+'"]').count()==n
+    page.click('.auditData summary')
+    assert page.locator('.auditData tbody tr').count()==15
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    opened=json.loads(dl.value.path().read_text())['entries']
+    assert [f['review']['id'] for f in opened]==['V04','V17']
+    page.click('[data-status=""]')
+    page.fill('#commentQuery','V06')
+    assert page.locator('#commentRows .studyCard').count()==1
+    page.click('.auditData summary')
+    assert page.locator('.auditData tbody tr').count()==5
     go('commentary-epoch')
     assert page.locator('#commentIntro details tbody tr').count()==13
     go('commentary-checks')
@@ -95,6 +119,8 @@ def run(browser,width):
         page.click('#export')
     logged=json.loads(dl.value.path().read_text())['historyLog']
     assert all(row['utc'] and row['session'] for row in logged)
+    assert any(row['stage']=='commentary.variants' for row in logged)
+    assert any(row['stage']=='commentary.evidence' for row in logged)
     checks=next(row['data']['report'] for row in logged if row['stage']=='commentary.calculations')
     assert any(r['residual']==-8000 and r['verse']=='2.5' for r in checks)
     assert all(abs(r['residual'])<1e-8 for r in checks if r['verse'] not in ('2.5','4.39','4.40'))

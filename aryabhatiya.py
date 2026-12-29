@@ -229,9 +229,29 @@ class Engine:
         # Interpolated jyā can produce a cluster of sign flips near a turn.
         # Scan beyond both edges so a short request sees the same cluster.
         crossings = self._crossings(start-6, end+6, step, planet, target, error)
-        for ev in group_stations(crossings):
+        for ev in self.refine_stations(planet, group_stations(crossings), step):
             if start <= ev["ahargana"] < end:
                 yield ev
+
+    def refine_stations(self, planet, candidates, step):
+        """Recheck a bracket on a day-aligned grid before choosing its extremum.
+
+        Interpolated jyā can hide a pair of speed reversals inside one coarse step.
+        Keep the existing grouping rule, allow a finer requested resolution, and
+        select the nearest group of the same net direction. Leave raw mode alone.
+        """
+        resolution = min(step, 1/64)
+        for seed in candidates:
+            center = seed["ahargana"]
+            lo = math.floor(center)-3
+            hi = math.ceil(center)+3
+            local = self._crossings(lo, hi, resolution, planet, None,
+                                    lambda t: self.speed(planet,t))
+            choices = [r for r in group_stations(local)
+                       if r["direction"] == seed["direction"]]
+            if not choices:
+                raise ArithmeticError(f"No matching refined station for {planet} near {center}")
+            yield min(choices,key=lambda r:abs(r["ahargana"]-center))
 
     def _crossings(self, start, end, step, planet, target, error):
         a, fa = start, error(start)

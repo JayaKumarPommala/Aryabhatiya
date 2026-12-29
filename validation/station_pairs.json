@@ -1,0 +1,316 @@
+{
+  "Mercury": {
+    "raw": [
+      12772,
+      12772
+    ],
+    "grouped": 12772,
+    "before": {
+      "over_one_second": 0,
+      "median_seconds": 0.0,
+      "max_seconds": 0.0,
+      "worst_pair": [
+        {
+          "ahargana": 1132988.44965414,
+          "jd_ut": 1721453.989330066,
+          "body": "Mercury",
+          "direction": "D2R",
+          "longitude_deg": 330.01492987418317,
+          "crossing_count": 1
+        },
+        {
+          "ahargana": 1132988.44965414,
+          "jd_ut": 1721453.989330066,
+          "body": "Mercury",
+          "direction": "D2R",
+          "longitude_deg": 330.01492987418317,
+          "crossing_count": 1
+        }
+      ]
+    },
+    "refined": {
+      "over_one_second": 0,
+      "median_seconds": 0.0,
+      "max_seconds": 0.0,
+      "worst_pair": [
+        {
+          "ahargana": 1132988.44965414,
+          "jd_ut": 1721453.989330066,
+          "body": "Mercury",
+          "direction": "D2R",
+          "longitude_deg": 330.01492987418317,
+          "crossing_count": 1
+        },
+        {
+          "ahargana": 1132988.44965414,
+          "jd_ut": 1721453.989330066,
+          "body": "Mercury",
+          "direction": "D2R",
+          "longitude_deg": 330.01492987418317,
+          "crossing_count": 1
+        }
+      ]
+    },
+    "challenge": null
+  },
+  "Venus": {
+    "raw": [
+      2536,
+      3404
+    ],
+    "grouped": 2536,
+    "before": {
+      "over_one_second": 116,
+      "median_seconds": 0.0,
+      "max_seconds": 84629.7818005085,
+      "worst_pair": [
+        {
+          "ahargana": 1178035.7519830517,
+          "jd_ut": 1766501.2916589775,
+          "body": "Venus",
+          "direction": "R2D",
+          "longitude_deg": 46.87422907875002,
+          "crossing_count": 1
+        },
+        {
+          "ahargana": 1178036.731494415,
+          "jd_ut": 1766502.271170341,
+          "body": "Venus",
+          "direction": "R2D",
+          "longitude_deg": 46.870626454153694,
+          "crossing_count": 3
+        }
+      ]
+    },
+    "refined": {
+      "over_one_second": 0,
+      "median_seconds": 0.0,
+      "max_seconds": 0.0,
+      "worst_pair": [
+        {
+          "ahargana": 1133035.1277819532,
+          "jd_ut": 1721500.667457879,
+          "body": "Venus",
+          "direction": "D2R",
+          "longitude_deg": 33.07486199559217,
+          "crossing_count": 1
+        },
+        {
+          "ahargana": 1133035.1277819532,
+          "jd_ut": 1721500.667457879,
+          "body": "Venus",
+          "direction": "D2R",
+          "longitude_deg": 33.07486199559217,
+          "crossing_count": 1
+        }
+      ]
+    },
+    "challenge": {
+      "over_one_second": 0,
+      "median_seconds": 0.0,
+      "max_seconds": 0.0,
+      "worst_pair": [
+        {
+          "ahargana": 1158721.8700941806,
+          "jd_ut": 1747187.4097701064,
+          "body": "Venus",
+          "direction": "D2R",
+          "longitude_deg": 147.55101627674077,
+          "crossing_count": 3
+        },
+        {
+          "ahargana": 1158721.8700941806,
+          "jd_ut": 1747187.4097701064,
+          "body": "Venus",
+          "direction": "D2R",
+          "longitude_deg": 147.55101627674077,
+          "crossing_count": 3
+        }
+      ]
+    }
+  },
+  "Mars": {
+    "raw": [
+      2133,
+      2535
+    ],
+    "grouped": 1897,
+    "before": {
+      "over_one_second": 27,
+      "median_seconds": 0.0,
+      "max_seconds": 151721.17021679878,
+      "worst_pair": [
+        {
+          "ahargana": 1302803.7458851808,
+          "jd_ut": 1891269.2855611066,
+          "body": "Mars",
+          "direction": "D2R",
+          "longitude_deg": 156.163614393978,
+          "crossing_count": 1
+        },
+        {
+          "ahargana": 1302801.989853118,
+          "jd_ut": 1891267.529529044,
+          "body": "Mars",
+          "direction": "D2R",
+          "longitude_deg": 156.16430496755422,
+          "crossing_count": 3
+        }
+      ]
+    },
+    "refined": {
+      "over_one_second": 0,
+      "median_seconds": 0.0,
+      "max_seconds": 0.0,
+      "worst_pair": [
+        {
+          "ahargana": 1133604.0446885894,
+          "jd_ut": 1722069.5843645153,
+          "body": "Mars",
+          "direction": "D2R",
+          "longitude_deg": 68.42691555039383,
+          "crossing_count": 1
+        },
+        {
+          "ahargana": 1133604.0446885894,
+          "jd_ut": 1722069.5843645153,
+          "body": "Mars",
+          "direction": "D2R",
+          "longitude_deg": 68.42691555039383,
+          "crossing_count": 1
+        }
+      ]
+    },
+    "challenge": {
+      "over_one_second": 0,
+      "median_seconds": 0.0,
+      "max_seconds": 0.0,
+      "worst_pair": [
+        {
+          "ahargana": 1153827.8819589284,
+          "jd_ut": 1742293.4216348543,
+          "body": "Mars",
+          "direction": "D2R",
+          "longitude_deg": 201.08809599665966,
+          "crossing_count": 3
+        },
+        {
+          "ahargana": 1153827.8819589284,
+          "jd_ut": 1742293.4216348543,
+          "body": "Mars",
+          "direction": "D2R",
+          "longitude_deg": 201.08809599665966,
+          "crossing_count": 3
+        }
+      ]
+    }
+  },
+  "Jupiter": {
+    "raw": [
+      3711,
+      3711
+    ],
+    "grouped": 3711,
+    "before": {
+      "over_one_second": 0,
+      "median_seconds": 0.0,
+      "max_seconds": 0.0,
+      "worst_pair": [
+        {
+          "ahargana": 1132986.1675131735,
+          "jd_ut": 1721451.7071890994,
+          "body": "Jupiter",
+          "direction": "D2R",
+          "longitude_deg": 196.61694625752799,
+          "crossing_count": 1
+        },
+        {
+          "ahargana": 1132986.1675131735,
+          "jd_ut": 1721451.7071890994,
+          "body": "Jupiter",
+          "direction": "D2R",
+          "longitude_deg": 196.61694625752799,
+          "crossing_count": 1
+        }
+      ]
+    },
+    "refined": {
+      "over_one_second": 0,
+      "median_seconds": 0.0,
+      "max_seconds": 0.0,
+      "worst_pair": [
+        {
+          "ahargana": 1132986.1675131735,
+          "jd_ut": 1721451.7071890994,
+          "body": "Jupiter",
+          "direction": "D2R",
+          "longitude_deg": 196.61694625752799,
+          "crossing_count": 1
+        },
+        {
+          "ahargana": 1132986.1675131735,
+          "jd_ut": 1721451.7071890994,
+          "body": "Jupiter",
+          "direction": "D2R",
+          "longitude_deg": 196.61694625752799,
+          "crossing_count": 1
+        }
+      ]
+    },
+    "challenge": null
+  },
+  "Saturn": {
+    "raw": [
+      3915,
+      3917
+    ],
+    "grouped": 3915,
+    "before": {
+      "over_one_second": 0,
+      "median_seconds": 0.0,
+      "max_seconds": 0.0,
+      "worst_pair": [
+        {
+          "ahargana": 1133001.5536906081,
+          "jd_ut": 1721467.093366534,
+          "body": "Saturn",
+          "direction": "R2D",
+          "longitude_deg": 84.26157310649053,
+          "crossing_count": 1
+        },
+        {
+          "ahargana": 1133001.5536906081,
+          "jd_ut": 1721467.093366534,
+          "body": "Saturn",
+          "direction": "R2D",
+          "longitude_deg": 84.26157310649053,
+          "crossing_count": 1
+        }
+      ]
+    },
+    "refined": {
+      "over_one_second": 0,
+      "median_seconds": 0.0,
+      "max_seconds": 0.0,
+      "worst_pair": [
+        {
+          "ahargana": 1133001.5536906081,
+          "jd_ut": 1721467.093366534,
+          "body": "Saturn",
+          "direction": "R2D",
+          "longitude_deg": 84.26157310649053,
+          "crossing_count": 1
+        },
+        {
+          "ahargana": 1133001.5536906081,
+          "jd_ut": 1721467.093366534,
+          "body": "Saturn",
+          "direction": "R2D",
+          "longitude_deg": 84.26157310649053,
+          "crossing_count": 1
+        }
+      ]
+    },
+    "challenge": null
+  }
+}

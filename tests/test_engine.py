@@ -114,6 +114,17 @@ class Historical(unittest.TestCase):
                 self.assertGreater(sign*e.speed(planet,t-.001),0)
                 self.assertLess(sign*e.speed(planet,t+.001),0)
 
+    def test_station_grid_regression(self):
+        e = a.Engine()
+        for body,start in (("Venus",1178032), ("Mars",1302798)):
+            def search(step):
+                return list(e.events(start,start+10,planet=body,step=step))
+            daily, fine = search(1),search(.125)
+            self.assertEqual(len(daily),1)
+            self.assertEqual(daily,fine)
+            t = daily[0]["ahargana"]
+            self.assertEqual(list(e.events(t-.1,t+.1,planet=body,step=1)),daily)
+
     def test_station_clusters(self):
         e = a.Engine()
         for planet, start in (("Venus",1151715),("Mars",1134445),("Saturn",1280312)):

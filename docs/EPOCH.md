@@ -49,6 +49,22 @@ The result depends on the historical window, the zero-based elapsed-day reading,
 
 **Separate year check.** The [Aihole inscription](https://ignca.gov.in/Asi_data/67531.pdf#page=10) pairs 3,735 years from Bhārata with Śaka 556. If the Bhārata count denotes the same elapsed era, 78 + 556 − 3,735 = −3101 in astronomical numbering, or 3102 BCE. The equivalence is an assumption. The inscription supplies no independent sunrise instant.
 
+## Testing night labels without changing the epoch
+
+[Bhāskara on III.5](../index.html#c3.5), lines 4679–4687, distinguishes the elapsed count from the current day in a particular conversion. [Nīlakaṇṭha on the solar example](https://www.wisdomlib.org/hinduism/book/indian-astronomy-a-source-book/ocr/1621529/56) takes the preceding sunrise for 1,643,524. The [lunar records](https://www.wisdomlib.org/hinduism/book/indian-astronomy-a-source-book/ocr/1621529/55) do not specify an equivalent boundary. The online source book is unproofread OCR.
+
+For greatest eclipse at 75° E let t be UT seconds plus 18,000, retaining any carry. Let d be the original integer UT residual. For each event test all five rules uniformly. A match means zero residual.
+
+| Day label | Residual in days | Solar matches | Lunar matches |
+|---|---|---:|---:|
+| UT date | d | 8/8 | 0/5 |
+| Local midnight | d + floor(t/86400) | 8/8 | 2/5 |
+| Elapsed from 06:00 | e = d + floor((t−21600)/86400) | 8/8 | 0/5 |
+| Current from 06:00 | e + 1 | 0/8 | 5/5 |
+| Nearest 06:00 | d + floor((t+21600)/86400) | 8/8 | 5/5 |
+
+Any local boundary later than 15:11:54 and no later than 19:28:47 gives the same matches when the evening takes the next date. The mean-clock rule is a retrospective diagnostic. These records cannot identify a unique historical convention. Greatest eclipse times need not coincide with recorded contact times. No record, epoch or engine result uses the proposed relabelling. See V04 in the [review](../index.html#commentary-issues).
+
 ## Clock boundary
 
 JDN 588466 corresponds to Julian midnight JD 588465.5. Applying the existing 06:00 mean time and 75°43′ east convention gives JD UT 588465.539675926. The independent test selects a date. The fraction still comes from the inherited clock convention. The engine's geometric sunrise is a separate output.

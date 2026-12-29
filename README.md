@@ -6,6 +6,8 @@ This standalone package implements the ABH_ROOT historical longitude profile of 
 
 [All findings](index.html#commentaries) indexes 70 findings linked across 121 verses. Filter by chapter or evidence type and export matching records with source ranges. The [verse index](index.html#commentary-index) opens the original IAST or generated Devanagari beside each English study reading. Direct links use `#c2.5` for a commentary and `#v2.5` for the root verse. The [epoch evidence](index.html#commentary-epoch), [numerical checks](index.html#commentary-checks) and [open questions](index.html#commentary-issues) keep external evidence and software choices distinct from the Sanskrit. II.5 and IV.40 retain the electronic readings even where recomputation differs.
 
+The [22 reviews](index.html#commentary-issues) contain 18 decisions on the cited readings or computations, two conditional chronological inferences and two open textual questions. V04 compares five day conventions. V17 keeps the angular figures in Someśvara’s IV.40 unresolved. Each entry has numbered IAST excerpts from the composite edition. Selected entries also link to the corresponding page of [Sūryadeva’s commentary](https://sa.wikisource.org/wiki/ARYABHATIYA_OF_ARYABHATA). These are comparisons of editions. They do not establish a manuscript genealogy.
+
 ## Diagnostic logging
 
 Logging is required for subsequent investigations. See [AGENTS.md](AGENTS.md). The engine CLI, independent epoch audit, archive comparison and station audit automatically append timestamped JSON Lines in `.aryabhatiya/logs/YYYY-MM-DD.jsonl` under the working directory. Set `ARYABHATIYA_LOG_DIR` to change the destination. If a file cannot be written, the command reports it and writes the diagnostic records to standard error. Standard output remains the requested JSON. The optional `--trace` flag still controls the extra fields in snapshot output. Direct library and native function calls have no logging side effects.
@@ -32,6 +34,9 @@ Bhāskara I survives through IV.5. Someśvara supplies IV.6–50 in this edition
 To regenerate, save the two linked GRETIL HTML files as `root.htm` and `comm.htm`, respectively. Install lxml and indic-transliteration. Run the following commands from the project root.
 
 ```sh
+make
+python3 station_pairs.py > validation/station_pairs.json
+python3 variant_audit.py root.htm comm.htm > validation/variants.json
 python3 reader/build.py root.htm comm.htm
 make test
 python3 reader/check.py
@@ -117,7 +122,7 @@ The native snapshot returns nine longitudes, nine optional pāda bytes and a tit
 
 The planetary procedure is a commentary-based reconstruction. For a position P and apsis U, manda is −arcjyā(c × jyā(P−U)), with c the local circumference divided by 360. For śīghra use k = śīghrocca − P, b = c × jyā(k), K = hypot(b, 3438 + c × jyā(90°−k)), and correction arcjyā(3438 × b/K). The inverse uses the same piecewise linear table. No floating-point trigonometric library supplies planetary angles.
 
-The table interpolant has changes of slope. Near a turn, the estimated speed can cross zero multiple times. The default station report groups successive crossings up to three days apart, drops groups with no net reversal and selects the strongest longitude extremum in the net direction. It includes six days of context on either side. D2R means direct to retrograde and R2D means retrograde to direct. Use `--raw` with `--stations` to see every sampled crossing. Change `--step` to examine grid sensitivity. This grouping is a numerical reporting choice. Individual station times can depend on step and interpolation.
+The table interpolant has changes of slope. Near a turn, the estimated speed can cross zero multiple times. The default station report groups successive crossings up to three days apart, drops groups with no net reversal and selects the strongest longitude extremum in the net direction. It includes six days of context on either side. Each grouped candidate is checked on a day-aligned local grid with step min(requested step, 1/64 day). The nearest group in the same direction supplies the reported extremum. D2R means direct to retrograde and R2D means retrograde to direct. Use `--raw` with `--stations` to see every sampled crossing. Change `--step` to examine grid sensitivity. This grouping is a numerical reporting choice. Individual station times can depend on step and interpolation.
 
 ### Sources
 
@@ -130,7 +135,8 @@ The table interpolant has changes of slope. Near a turn, the estimated speed can
 `python3 -m unittest discover -s tests -v` runs portable tests and skips native tests until the library is built. `make test` exercises all 28 tests. Run `python3 canon.py` to regenerate the checked-in C constants after editing the source data.
 
 - `validation/archive.json` records 84,312 monthly epochs from 5000 BCE through 2026 CE, using the 15th at 00 UT in the proleptic Julian calendar. Each backend passed 674,496 angular comparisons covering the seven luminaries and planets plus the ascending node. Maximum difference was below 4.63 × 10⁻⁹ degrees. The comparison also checks tithi and the node byte relation. To reproduce, compile the library and run `python3 compare_archive.py /path/to/trusted/core_pkg` using the unpacked historical archive. The optional script imports Python code from the supplied directory.
-- `validation/stations.json` is reproducible with `python3 station_audit.py` after compiling. The 1–2026 CE sweep gave the same grouped counts on 1-day and 0.125-day grids. Mercury 12,772, Venus 2,536, Mars 1,897, Jupiter 3,711 and Saturn 3,915. Direction alternated for all five. The audit compares counts and direction patterns, leaving timestamp accuracy open.
+- `validation/stations.json` is reproducible with `python3 station_audit.py` after compiling. The 1–2026 CE sweep gave the same grouped counts on 1-day and 0.125-day grids. Mercury 12,772, Venus 2,536, Mars 1,897, Jupiter 3,711 and Saturn 3,915. Direction alternated for all five. That audit checks counts and directions.
+- [Paired station times](validation/station_pairs.json) compare chronological pairs in each direction. Before refinement, 116 Venus and 27 Mars pairs differed by more than one second. The maximum differences were 84,629.78 and 151,721.17 seconds respectively. After refinement, the paired grids agree for all 24,831 turns. Rechecking the 143 affected cases at 1/128 day produces no further change. This tests grid repeatability. It provides no external observational validation.
 - `make bench` checks one million nine-body C snapshots, verifies ranges and the node relationship, and prints a checksum. It excludes Python, trace generation, speed and event searches.
 
 These comparisons measure numerical agreement with the archived profile. The eclipse and horizon tests check geometry, contact residuals, and consistency between backends. Modern observational accuracy remains unverified.

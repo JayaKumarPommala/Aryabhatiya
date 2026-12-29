@@ -1,0 +1,730 @@
+{
+  "The latitude divisor": {
+    "id": "V01",
+    "status": "Resolved",
+    "decision": "Bhāskara introduces the radius-only rule with apare āhuḥ (“others say”), objects to it and concludes that the Earth–planet distance divides the numerator. Sūryadeva specifies the third and fourth karṇas. Use K = KₘKₛ/R for the five planets. IV.3 separately constructs the Moon’s latitude sine. For Mars on Kali day 1,380.25, K = 3587.007 gives -1.244500°. The radius alone gives -1.298438°.",
+    "sources": [
+      {
+        "verse": "3.25",
+        "first": 5820,
+        "last": 5826,
+        "phrase": "svakarṇasaṃvargaḥ"
+      },
+      {
+        "verse": "3.25",
+        "first": 5829,
+        "last": 5839,
+        "phrase": "apare āhuḥ"
+      },
+      {
+        "verse": "4.3",
+        "first": 6107,
+        "last": 6111,
+        "phrase": "iṣṭavikṣepajyā"
+      }
+    ],
+    "checks": {
+      "day": 1380.25,
+      "body": "Mars",
+      "geometry": {
+        "manda_karna": 3101.2878721200977,
+        "sighra_karna": 3976.4546669561223,
+        "karna": 3587.0071648244284,
+        "latitude_deg": -1.2444997855146576,
+        "ascending_node_deg": 40,
+        "latitude_argument_deg": 300.062402368413
+      },
+      "radius_only_deg": -1.298437942775899,
+      "difference_deg": 0.053938157261241404
+    },
+    "scan": "https://sa.wikisource.org/wiki/पृष्ठम्:आर्यभटीयम्.djvu/168"
+  },
+  "Apparent motion and Pravaha": {
+    "id": "V02",
+    "status": "Resolved",
+    "decision": "Someśvara frames IV.9 as a debate. He rejects the moving-Earth argument at line 6471 and places the observer among the stars borne by Pravaha. Sūryadeva also denies literal terrestrial rotation here. This settles their interpretation. The boat analogy itself admits relative motion. Count the daily turn only once.",
+    "sources": [
+      {
+        "verse": "4.9",
+        "first": 6456,
+        "last": 6459,
+        "phrase": "pūrvottarapakṣa"
+      },
+      {
+        "verse": "4.9",
+        "first": 6471,
+        "last": 6475,
+        "phrase": "pravahānilākṣiptāni"
+      },
+      {
+        "verse": "4.10",
+        "first": 6478,
+        "last": 6486,
+        "phrase": "pravaha"
+      }
+    ],
+    "checks": {},
+    "scan": "https://sa.wikisource.org/wiki/पृष्ठम्:आर्यभटीयम्.djvu/183"
+  },
+  "Recomputing the shadow width": {
+    "id": "V03",
+    "status": "Resolved",
+    "decision": "Sūryadeva also uses the distance from tip to Moon. Reversing W = 1,050(L − 34,377)/L, a width of 689 would require L = 99,988.504 yojanas. Even using the second solar distance throughout yields 797.573194. The error is in the numerical example. Retain the proportion and the unaltered witness.",
+    "sources": [
+      {
+        "verse": "4.39",
+        "first": 7009,
+        "last": 7014,
+        "phrase": "459585"
+      },
+      {
+        "verse": "4.40",
+        "first": 7022,
+        "last": 7027,
+        "phrase": "689"
+      }
+    ],
+    "checks": {
+      "lengths_yojanas": [
+        143620.3125,
+        143620,
+        142995.3125
+      ],
+      "widths_yojanas": [
+        798.6716929403701,
+        798.6711460799331,
+        797.5731940513784
+      ],
+      "printed": 689,
+      "residuals_yojanas": [
+        109.67169294037012,
+        109.67114607993312,
+        108.57319405137844
+      ],
+      "implied_length": 99988.50415512465
+    },
+    "scan": "https://sa.wikisource.org/wiki/पृष्ठम्:आर्यभटीयम्.djvu/223"
+  },
+  "Five lunar records remain one day apart": {
+    "id": "V04",
+    "status": "Open",
+    "decision": "Bhāskara adds one when converting an elapsed count to a current day in III.5. Applying that label uniformly breaks all eight solar matches. At 75° E, midnight settles only two lunar dates. Assigning each maximum to the nearest 06:00 matches all thirteen, but many evening cutoffs work. The recorded solar example uses the preceding sunrise. A lunar instruction specifying which sunrise to count is still needed.",
+    "sources": [
+      {
+        "verse": "3.5",
+        "first": 4679,
+        "last": 4687,
+        "phrase": "ekaḥ prakṣepaḥ"
+      },
+      {
+        "verse": "3.10",
+        "first": 4977,
+        "last": 4980,
+        "phrase": "śukrādi"
+      }
+    ],
+    "checks": {
+      "rows": [
+        {
+          "id": "SE08087",
+          "local_seconds": 39315,
+          "ut": 0,
+          "midnight": 0,
+          "elapsed": 0,
+          "current": 1,
+          "nearest": 0
+        },
+        {
+          "id": "SE08109",
+          "local_seconds": 54714,
+          "ut": 0,
+          "midnight": 0,
+          "elapsed": 0,
+          "current": 1,
+          "nearest": 0
+        },
+        {
+          "id": "SE08118",
+          "local_seconds": 34925,
+          "ut": 0,
+          "midnight": 0,
+          "elapsed": 0,
+          "current": 1,
+          "nearest": 0
+        },
+        {
+          "id": "SE08138",
+          "local_seconds": 32454,
+          "ut": 0,
+          "midnight": 0,
+          "elapsed": 0,
+          "current": 1,
+          "nearest": 0
+        },
+        {
+          "id": "SE08147",
+          "local_seconds": 53386,
+          "ut": 0,
+          "midnight": 0,
+          "elapsed": 0,
+          "current": 1,
+          "nearest": 0
+        },
+        {
+          "id": "SE08157",
+          "local_seconds": 32956,
+          "ut": 0,
+          "midnight": 0,
+          "elapsed": 0,
+          "current": 1,
+          "nearest": 0
+        },
+        {
+          "id": "SE08159",
+          "local_seconds": 34105,
+          "ut": 0,
+          "midnight": 0,
+          "elapsed": 0,
+          "current": 1,
+          "nearest": 0
+        },
+        {
+          "id": "SE08160",
+          "local_seconds": 34148,
+          "ut": 0,
+          "midnight": 0,
+          "elapsed": 0,
+          "current": 1,
+          "nearest": 0
+        },
+        {
+          "id": "LE08260",
+          "local_seconds": 72916,
+          "ut": -1,
+          "midnight": -1,
+          "elapsed": -1,
+          "current": 0,
+          "nearest": 0
+        },
+        {
+          "id": "LE08264",
+          "local_seconds": 8830,
+          "ut": -1,
+          "midnight": 0,
+          "elapsed": -1,
+          "current": 0,
+          "nearest": 0
+        },
+        {
+          "id": "LE08272",
+          "local_seconds": 14253,
+          "ut": -1,
+          "midnight": 0,
+          "elapsed": -1,
+          "current": 0,
+          "nearest": 0
+        },
+        {
+          "id": "LE08277",
+          "local_seconds": 70127,
+          "ut": -1,
+          "midnight": -1,
+          "elapsed": -1,
+          "current": 0,
+          "nearest": 0
+        },
+        {
+          "id": "LE08279",
+          "local_seconds": 77286,
+          "ut": -1,
+          "midnight": -1,
+          "elapsed": -1,
+          "current": 0,
+          "nearest": 0
+        }
+      ],
+      "east_degrees": 75,
+      "mean_hour": 6,
+      "units": "days",
+      "expected": 0,
+      "records": "https://www.wisdomlib.org/hinduism/book/indian-astronomy-a-source-book/ocr/1621529/54",
+      "solar_example": "https://www.wisdomlib.org/hinduism/book/indian-astronomy-a-source-book/ocr/1621529/56"
+    }
+  },
+  "What the calendar test cannot date": {
+    "id": "V05",
+    "status": "Conditional",
+    "decision": "Wednesday advances by 1,183,438,125 mod 7 = 2 days. Bhāskara confirms Friday and retains offsets of three and six signs. Of twelve solar candidates, three are Fridays. Only JDN 588466 passes the eight daytime checks at 75° E in 1301–1500 CE. This selects 18 February 3102 BCE Julian under elapsed counting. The engine clock separately assumes 75°43′ E.",
+    "sources": [
+      {
+        "verse": "1.5",
+        "first": 631,
+        "last": 638,
+        "phrase": "śukrāt"
+      },
+      {
+        "verse": "3.10",
+        "first": 4977,
+        "last": 4980,
+        "phrase": "rāśitrayam"
+      }
+    ],
+    "checks": {
+      "shift": 2,
+      "candidates": [
+        {
+          "jdn": 587255,
+          "julian": [
+            -3105,
+            10,
+            26
+          ],
+          "daylight_hits": 1,
+          "broad_daylight_hits": 3
+        },
+        {
+          "jdn": 588466,
+          "julian": [
+            -3101,
+            2,
+            18
+          ],
+          "daylight_hits": 8,
+          "broad_daylight_hits": 8
+        },
+        {
+          "jdn": 613596,
+          "julian": [
+            -3033,
+            12,
+            8
+          ],
+          "daylight_hits": 3,
+          "broad_daylight_hits": 5
+        }
+      ],
+      "jdn": 588466
+    }
+  },
+  "Sampling and retrograde stations": {
+    "id": "V06",
+    "status": "Resolved",
+    "decision": "The text specifies motion and reversals. Grid spacing is a software choice. Pairing by time order and direction exposed 143 differences over one second. Rechecking each turn on a day-aligned 1/64-day grid gives identical times for all 24,831 pairs. All 143 disputed times also agree at 1/128 day. This measures repeatability on these grids. Historical timing accuracy remains untested.",
+    "sources": [
+      {
+        "verse": "3.20",
+        "first": 5433,
+        "last": 5438,
+        "phrase": "vakrānuvakra"
+      },
+      {
+        "verse": "3.21",
+        "first": 5468,
+        "last": 5474,
+        "phrase": "vṛtta"
+      }
+    ],
+    "checks": {
+      "years_ce": [
+        1,
+        2026
+      ],
+      "days": [
+        1,
+        0.125
+      ],
+      "refinement_days": 0.015625,
+      "challenge_days": 0.0078125,
+      "challenge_max_seconds": {
+        "Venus": 0.0,
+        "Mars": 0.0
+      },
+      "pairs": {
+        "Mercury": [
+          12772,
+          0,
+          0.0,
+          0.0
+        ],
+        "Venus": [
+          2536,
+          116,
+          84629.7818005085,
+          0.0
+        ],
+        "Mars": [
+          1897,
+          27,
+          151721.17021679878,
+          0.0
+        ],
+        "Jupiter": [
+          3711,
+          0,
+          0.0,
+          0.0
+        ],
+        "Saturn": [
+          3915,
+          0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "A cube-root example fails its reverse check": {
+    "id": "V07",
+    "status": "Resolved",
+    "decision": "Read vasu, aśvin, muni, indu as 8, 2, 7, 1 starting at the units place. The verbal number and the supplied answer independently identify 1,728. The digit string 9728 is inconsistent. Its point of corruption cannot be assigned to a copyist, printer or transcriber from this evidence.",
+    "sources": [
+      {
+        "verse": "2.5",
+        "first": 1364,
+        "last": 1371,
+        "phrase": "vasvaśvimunīndūnām"
+      }
+    ],
+    "checks": {
+      "digits_units_first": [
+        8,
+        2,
+        7,
+        1
+      ],
+      "stated": 9728,
+      "computed": 1728,
+      "residual": -8000,
+      "control": 0
+    }
+  },
+  "Reversal of planetary order": {
+    "id": "V08",
+    "status": "Resolved",
+    "decision": "The commentary names the planets in each list. I.11 repeats the reversal for even quadrants. For Mercury, jhna = 9 + 20 = 29 half-nines, giving 130½°, just as the gloss ends. Its intermediate word for nineteen would give only 85½°. Retain 29.",
+    "sources": [
+      {
+        "verse": "1.10",
+        "first": 970,
+        "last": 973,
+        "phrase": "budhasya"
+      },
+      {
+        "verse": "1.10",
+        "first": 986,
+        "last": 991,
+        "phrase": "śani-guru-kuja"
+      },
+      {
+        "verse": "1.11",
+        "first": 1034,
+        "last": 1038,
+        "phrase": "jhna"
+      }
+    ],
+    "checks": {
+      "token": 29,
+      "degrees": 130.5,
+      "alternative": 85.5
+    }
+  },
+  "A boat in two arguments": {
+    "id": "V09",
+    "status": "Resolved",
+    "decision": "Nausthaḥ is the observer aboard a moving boat. In IV.49 Someśvara explicitly makes one’s own intelligence the boat and astronomical knowledge the jewel. The second metaphor supplies no further rotation rule.",
+    "sources": [
+      {
+        "verse": "4.9",
+        "first": 6457,
+        "last": 6459,
+        "phrase": "nausthaḥ"
+      },
+      {
+        "verse": "4.49",
+        "first": 7268,
+        "last": 7273,
+        "phrase": "svamatiḥ eva nauḥ"
+      }
+    ],
+    "checks": {},
+    "scan": "https://sa.wikisource.org/wiki/पृष्ठम्:आर्यभटीयम्.djvu/236"
+  },
+  "The 24 half-chord differences": {
+    "id": "V10",
+    "status": "Resolved",
+    "decision": "Bhāskara and Sūryadeva both give bhakhi. The alternative drops 100 from every cumulative sum after the first, giving J(30°) = 1,619 and R = 3,338. Only the selected row gives 2 × 1,719 = 3,438 and a decreasing sequence.",
+    "sources": [
+      {
+        "verse": "1.12",
+        "first": 1064,
+        "last": 1067,
+        "phrase": "bhakhi"
+      }
+    ],
+    "checks": {
+      "selected": [
+        1719,
+        3438
+      ],
+      "alternative": [
+        1619,
+        3338
+      ],
+      "tokens": [
+        124,
+        224
+      ]
+    },
+    "scan": "https://sa.wikisource.org/wiki/पृष्ठम्:आर्यभटीयम्.djvu/82",
+    "base": "$bhaki "
+  },
+  "Sum of successive sums": {
+    "id": "V11",
+    "status": "Resolved",
+    "decision": "Bhāskara repeats gaccha as the count. His closing 21 and Sūryadeva’s numbered verse settle the opening 20. For five terms the sums 1, 3, 6, 10 and 15 total 35, also 5 × 6 × 7 ÷ 6.",
+    "sources": [
+      {
+        "verse": "2.21",
+        "first": 2549,
+        "last": 2555,
+        "phrase": "gacchāt"
+      },
+      {
+        "verse": "2.21",
+        "first": 2573,
+        "last": 2574,
+        "phrase": "21"
+      }
+    ],
+    "checks": {
+      "total": 35
+    },
+    "scan": "https://sa.wikisource.org/wiki/पृष्ठम्:आर्यभटीयम्.djvu/113",
+    "base": "gacca-"
+  },
+  "Yuga and the day of Brahmā": {
+    "id": "V12",
+    "status": "Resolved",
+    "decision": "The gloss dvādaśabhiḥ fixes two sixes as twelve. Sūryadeva’s verse likewise lacks the stray 5. The count is 12 × 1,000 × 360 = 4,320,000 human years, agreeing with I.3. The next line assigns 1,008 such yugas to a day of Brahmā.",
+    "sources": [
+      {
+        "verse": "3.8",
+        "first": 4854,
+        "last": 4859,
+        "phrase": "dvādaśabhiḥ"
+      }
+    ],
+    "checks": {
+      "years": 4320000,
+      "residual": 0
+    },
+    "scan": "https://sa.wikisource.org/wiki/पृष्ठम्:आर्यभटीयम्.djvu/143",
+    "base": "dvi-5ṣaṭka"
+  },
+  "The 3,600 years and the author’s age": {
+    "id": "V13",
+    "status": "Conditional",
+    "decision": "Vyatītāḥ and atītāḥ denote elapsed intervals. Sūryadeva places composition at age 23. The age points back to Kali year 3,600 − 23 = 3,577. With astronomical year −3101 as origin the nominal years are 499 and 476 CE. The verse supplies neither an exact birthday nor an independent Julian anchor.",
+    "sources": [
+      {
+        "verse": "3.10",
+        "first": 4960,
+        "last": 4966,
+        "phrase": "tryadhikā"
+      }
+    ],
+    "checks": {
+      "elapsed": 3600,
+      "birth_offset": 3577,
+      "year": 499
+    },
+    "scan": "https://sa.wikisource.org/wiki/पृष्ठम्:आर्यभटीयम्.djvu/145"
+  },
+  "A rotating model sphere": {
+    "id": "V14",
+    "status": "Resolved",
+    "decision": "The stray AB_2.22 splits the wooden sphere from the instruction to turn it. Someśvara explains both halves together and interprets kālasamam as a complete day and night. Sūryadeva also numbers the couplet 22 in the globe chapter. Retain the genuine II.22 separately.",
+    "sources": [
+      {
+        "verse": "4.22",
+        "first": 6709,
+        "last": 6716,
+        "phrase": "ahorātrasamam"
+      }
+    ],
+    "checks": {
+      "occurrences": 2,
+      "verses": 121
+    },
+    "scan": "https://sa.wikisource.org/wiki/पृष्ठम्:आर्यभटीयम्.djvu/195",
+    "base": "AB_2.22"
+  },
+  "Latitude and colatitude": {
+    "id": "V15",
+    "status": "Resolved",
+    "decision": "The nominative avalambakaḥ supplies the perpendicular leg, koṭiḥ. This supports the restored vowel in the segmented form avalambakas. With latitude 30°, use J(60°) = 2,978 for this leg and J(30°) = 1,719 for the other.",
+    "sources": [
+      {
+        "verse": "4.23",
+        "first": 6727,
+        "last": 6729,
+        "phrase": "avalambakaḥ"
+      }
+    ],
+    "checks": {
+      "legs": [
+        1719,
+        2978
+      ]
+    },
+    "scan": "https://sa.wikisource.org/wiki/पृष्ठम्:आर्यभटीयम्.djvu/196",
+    "base": "avalambaks"
+  },
+  "Gnomon at a given time": {
+    "id": "V16",
+    "status": "Resolved",
+    "decision": "The dual gataśeṣayoḥ points to the elapsed and remaining parts of the day. Someśvara repeats both in the time units of his explanation. Sūryadeva’s verse confirms the single ṣ. The two branches measure time from opposite horizons.",
+    "sources": [
+      {
+        "verse": "4.28",
+        "first": 6808,
+        "last": 6812,
+        "phrase": "gataśeṣayoḥ"
+      }
+    ],
+    "checks": {},
+    "scan": "https://sa.wikisource.org/wiki/पृष्ठम्:आर्यभटीयम्.djvu/206",
+    "base": "śeṣsayos"
+  },
+  "Width of the shadow at the Moon": {
+    "id": "V17",
+    "status": "Open",
+    "decision": "Someśvara’s angular example switches to a half-width. W × R/(2M) gives 39.9370′ at R = 3,438 and 39.9487′ at 3,439. For solar distances 459,585 and 457,585 the diameters are 32.9897′ and 33.1339′. The lunar diameter is 31.5027′. Neither a radius change nor ordinary rounding explains the full sequence. Preserve “800 | 19” and “31 | 10” pending a facsimile of this example.",
+    "sources": [
+      {
+        "verse": "4.40",
+        "first": 7025,
+        "last": 7032,
+        "phrase": "800 | 19"
+      }
+    ],
+    "checks": {
+      "radii_arcmin": [
+        39.93704221169401,
+        39.9486585706852
+      ],
+      "solar_diameters_arcmin": [
+        32.98971898560658,
+        33.133909546860146
+      ],
+      "lunar_diameter_arcmin": 31.50274893097129,
+      "lunar_residual_if_sexagesimal": 0.33608226430462196
+    },
+    "scan": "https://sa.wikisource.org/wiki/पृष्ठम्:आर्यभटीयम्.djvu/223"
+  },
+  "Orientation at contact": {
+    "id": "V18",
+    "status": "Resolved",
+    "decision": "Someśvara expands the compound and specifies utkramajyā after multiplying the time by six. Sūryadeva also gives utkrama. For this reading use the versed sine from noon for solar events and from midnight for lunar events. Keep the other reading distinct when comparing traditions.",
+    "sources": [
+      {
+        "verse": "4.45",
+        "first": 7084,
+        "last": 7090,
+        "phrase": "utkramajyā"
+      }
+    ],
+    "checks": {
+      "angle_deg": 30,
+      "versed": 460,
+      "ordinary": 1719
+    },
+    "scan": "https://sa.wikisource.org/wiki/पृष्ठम्:आर्यभटीयम्.djvu/230"
+  },
+  "The name Āryabhaṭīya": {
+    "id": "V19",
+    "status": "Resolved",
+    "decision": "The verse and repeated gloss agree on svāyambhuvam, referring to the earlier teaching associated with Svayambhū. The title names its exposition by Āryabhaṭa. Sūryadeva’s edition has satyam where this witness has nityam. Restoring the first word leaves that independent difference intact.",
+    "sources": [
+      {
+        "verse": "4.50",
+        "first": 7276,
+        "last": 7281,
+        "phrase": "svāyambhuvam"
+      }
+    ],
+    "checks": {},
+    "scan": "https://sa.wikisource.org/wiki/पृष्ठम्:आर्यभटीयम्.djvu/236",
+    "base": "svāyambhuavam"
+  },
+  "One exposition for two verses": {
+    "id": "V20",
+    "status": "Resolved",
+    "decision": "Bhāskara explicitly announces āryāsūtradvayam, a pair of verses. The two numbered quotations precede one continuous explanation. Index each verse against the common passage, giving 121 verses and 120 distinct ranges.",
+    "sources": [
+      {
+        "verse": "2.32",
+        "first": 3189,
+        "last": 3191,
+        "phrase": "āryāsūtradvayam"
+      },
+      {
+        "verse": "2.33",
+        "first": 3192,
+        "last": 3194,
+        "phrase": "33"
+      }
+    ],
+    "checks": {
+      "verses": 121,
+      "ranges": 120
+    }
+  },
+  "A repeated verse number": {
+    "id": "V21",
+    "status": "Resolved",
+    "decision": "IV.5 closes the illumination passage. The next heading introduces the globe, and its exposition closes with 6. Sūryadeva’s text confirms the sequence. Use IV.6 as the link while retaining the duplicate 5 in the displayed source.",
+    "sources": [
+      {
+        "verse": "4.5",
+        "first": 6406,
+        "last": 6406,
+        "phrase": "5"
+      },
+      {
+        "verse": "4.6",
+        "first": 6407,
+        "last": 6411,
+        "phrase": "bhūgolaḥ"
+      },
+      {
+        "verse": "4.6",
+        "first": 6435,
+        "last": 6436,
+        "phrase": "6"
+      }
+    ],
+    "checks": {},
+    "scan": "https://sa.wikisource.org/wiki/पृष्ठम्:आर्यभटीयम्.djvu/181"
+  },
+  "Two separate closing passages": {
+    "id": "V22",
+    "status": "Resolved",
+    "decision": "Someśvara names himself and says he condensed Bhāskara’s exposition. A second heading introduces a separate conclusion attributed to Bhāskara. Keep both colophons outside the root count. The second closing alone cannot establish the authorship of the intervening commentary.",
+    "sources": [
+      {
+        "verse": "4.50",
+        "first": 7284,
+        "last": 7289,
+        "phrase": "bhāskarotpāditā"
+      },
+      {
+        "verse": "4.50",
+        "first": 7290,
+        "last": 7296,
+        "phrase": "bhāskarasya"
+      }
+    ],
+    "checks": {}
+  }
+}
