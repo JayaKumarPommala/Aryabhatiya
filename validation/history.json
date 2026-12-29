@@ -1,0 +1,735 @@
+{
+  "origin": {
+    "east": 75,
+    "solar_events": 3539,
+    "lunar_events": 3611,
+    "matches": 93,
+    "friday": [
+      {
+        "jdn": 97136,
+        "julian": [
+          -4447,
+          12,
+          11
+        ],
+        "local_seconds": [
+          27777,
+          80070,
+          50622,
+          43189,
+          52123,
+          8906,
+          31944,
+          26402
+        ],
+        "hits": [
+          6,
+          6
+        ],
+        "holdout": "SE05075",
+        "lunar_local_date": 3,
+        "lunar_night_ending": 4
+      },
+      {
+        "jdn": 106320,
+        "julian": [
+          -4421,
+          2,
+          2
+        ],
+        "local_seconds": [
+          68931,
+          54465,
+          10333,
+          6259,
+          77379,
+          57001,
+          68073,
+          10892
+        ],
+        "hits": [
+          2,
+          4
+        ],
+        "holdout": "SE05136",
+        "lunar_local_date": 2,
+        "lunar_night_ending": 4
+      },
+      {
+        "jdn": 217060,
+        "julian": [
+          -4118,
+          4,
+          12
+        ],
+        "local_seconds": [
+          45747,
+          43361,
+          3263,
+          3140,
+          56195,
+          24220,
+          23420,
+          5683
+        ],
+        "hits": [
+          5,
+          5
+        ],
+        "holdout": "SE05820",
+        "lunar_local_date": 0,
+        "lunar_night_ending": 3
+      },
+      {
+        "jdn": 243401,
+        "julian": [
+          -4046,
+          5,
+          25
+        ],
+        "local_seconds": [
+          72341,
+          79291,
+          28146,
+          29519,
+          84035,
+          53119,
+          49643,
+          29683
+        ],
+        "hits": [
+          5,
+          5
+        ],
+        "holdout": "SE05993",
+        "lunar_local_date": 1,
+        "lunar_night_ending": 4
+      },
+      {
+        "jdn": 261090,
+        "julian": [
+          -3998,
+          10,
+          29
+        ],
+        "local_seconds": [
+          23839,
+          50252,
+          3025,
+          1063,
+          38389,
+          42307,
+          44217,
+          729
+        ],
+        "hits": [
+          5,
+          5
+        ],
+        "holdout": "SE06115",
+        "lunar_local_date": 0,
+        "lunar_night_ending": 2
+      },
+      {
+        "jdn": 287431,
+        "julian": [
+          -3926,
+          12,
+          11
+        ],
+        "local_seconds": [
+          40347,
+          71853,
+          42965,
+          39436,
+          57391,
+          48798,
+          53809,
+          37615
+        ],
+        "hits": [
+          7,
+          8
+        ],
+        "holdout": "SE06297",
+        "lunar_local_date": 2,
+        "lunar_night_ending": 3
+      },
+      {
+        "jdn": 396960,
+        "julian": [
+          -3626,
+          10,
+          26
+        ],
+        "local_seconds": [
+          43380,
+          80908,
+          34411,
+          31841,
+          61031,
+          54890,
+          60119,
+          26704
+        ],
+        "hits": [
+          7,
+          7
+        ],
+        "holdout": "SE06993",
+        "lunar_local_date": 2,
+        "lunar_night_ending": 3
+      },
+      {
+        "jdn": 452596,
+        "julian": [
+          -3473,
+          2,
+          21
+        ],
+        "local_seconds": [
+          27688,
+          31238,
+          5506,
+          3265,
+          39114,
+          20892,
+          21992,
+          7261
+        ],
+        "hits": [
+          4,
+          5
+        ],
+        "holdout": "SE07350",
+        "lunar_local_date": 0,
+        "lunar_night_ending": 2
+      },
+      {
+        "jdn": 478937,
+        "julian": [
+          -3401,
+          4,
+          5
+        ],
+        "local_seconds": [
+          58342,
+          67493,
+          39212,
+          38698,
+          71356,
+          38864,
+          37439,
+          39814
+        ],
+        "hits": [
+          6,
+          8
+        ],
+        "holdout": "SE07531",
+        "lunar_local_date": 3,
+        "lunar_night_ending": 4
+      },
+      {
+        "jdn": 480148,
+        "julian": [
+          -3398,
+          7,
+          29
+        ],
+        "local_seconds": [
+          38203,
+          68421,
+          9568,
+          10427,
+          54307,
+          30815,
+          30454,
+          4387
+        ],
+        "hits": [
+          4,
+          5
+        ],
+        "holdout": "SE07540",
+        "lunar_local_date": 1,
+        "lunar_night_ending": 2
+      },
+      {
+        "jdn": 588466,
+        "julian": [
+          -3101,
+          2,
+          18
+        ],
+        "local_seconds": [
+          39315,
+          54714,
+          34925,
+          32454,
+          53386,
+          32956,
+          34105,
+          34148
+        ],
+        "hits": [
+          8,
+          8
+        ],
+        "holdout": "SE08238",
+        "lunar_local_date": 2,
+        "lunar_night_ending": 5
+      },
+      {
+        "jdn": 589677,
+        "julian": [
+          -3098,
+          6,
+          13
+        ],
+        "local_seconds": [
+          36084,
+          65401,
+          20033,
+          20573,
+          53370,
+          10752,
+          11583,
+          13404
+        ],
+        "hits": [
+          2,
+          5
+        ],
+        "holdout": "SE08245",
+        "lunar_local_date": 1,
+        "lunar_night_ending": 2
+      }
+    ],
+    "strict": [
+      588466
+    ],
+    "broad": [
+      287431,
+      478937,
+      588466
+    ],
+    "nights": [
+      588466
+    ],
+    "omitted_one": [
+      [
+        588466
+      ],
+      [
+        287431,
+        396960,
+        588466
+      ],
+      [
+        588466
+      ],
+      [
+        588466
+      ],
+      [
+        588466
+      ],
+      [
+        588466
+      ],
+      [
+        588466
+      ],
+      [
+        588466
+      ]
+    ],
+    "zero": 588466,
+    "julian": [
+      -3101,
+      2,
+      18
+    ],
+    "solar_pairs": [
+      [
+        1643524,
+        "SE08087",
+        39315
+      ],
+      [
+        1647156,
+        "SE08109",
+        54714
+      ],
+      [
+        1648722,
+        "SE08118",
+        34925
+      ],
+      [
+        1652000,
+        "SE08138",
+        32454
+      ],
+      [
+        1653387,
+        "SE08147",
+        53386
+      ],
+      [
+        1655130,
+        "SE08157",
+        32956
+      ],
+      [
+        1655484,
+        "SE08159",
+        34105
+      ],
+      [
+        1655662,
+        "SE08160",
+        34148
+      ],
+      [
+        1668478,
+        "SE08238",
+        40011
+      ]
+    ],
+    "lunar_ut_offsets": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "sensitivity": [
+      {
+        "east": 73,
+        "matches": 92,
+        "strict": [
+          588466
+        ],
+        "broad": [
+          287431,
+          478937,
+          588466
+        ],
+        "nights": [
+          588466
+        ]
+      },
+      {
+        "east": 77,
+        "matches": 93,
+        "strict": [
+          588466
+        ],
+        "broad": [
+          478937,
+          588466
+        ],
+        "nights": [
+          588466
+        ]
+      }
+    ]
+  },
+  "report": {
+    "rows": [
+      {
+        "body": "Sun",
+        "initial": 0,
+        "tropical": 1086009.22,
+        "rotated": 1264368,
+        "error25": 31632,
+        "midnight": 0,
+        "sunrise": 0,
+        "reference": 1294925,
+        "error26": 1075,
+        "differences": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "body": "Moon",
+        "initial": 0,
+        "tropical": 1100293.81,
+        "rotated": 1278653,
+        "error25": 17347,
+        "midnight": 1010880,
+        "sunrise": 1010880,
+        "reference": 1009492,
+        "error26": 1388,
+        "differences": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "body": "MoonApsis",
+        "initial": 324000,
+        "tropical": 159927.66,
+        "rotated": 338287,
+        "error25": -14287,
+        "midnight": 128520,
+        "sunrise": 128520,
+        "reference": 127478,
+        "error26": 1042,
+        "differences": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "body": "MoonNode",
+        "initial": 648000,
+        "tropical": 530415.05,
+        "rotated": 708774,
+        "error25": -60774,
+        "midnight": 1267920,
+        "sunrise": 1267920,
+        "reference": 1267346,
+        "error26": 574,
+        "differences": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "body": "Mercury",
+        "initial": 0,
+        "tropical": 966241.65,
+        "rotated": 1144601,
+        "error25": 151399,
+        "midnight": 648000,
+        "sunrise": 669600,
+        "reference": 659391,
+        "error26": 10209,
+        "differences": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "body": "Venus",
+        "initial": 0,
+        "tropical": 1205090.25,
+        "rotated": 87449,
+        "error25": -87449,
+        "midnight": 1283040,
+        "sunrise": 1283040,
+        "reference": 1282071,
+        "error26": 969,
+        "differences": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "body": "Mars",
+        "initial": 0,
+        "tropical": 1044174.67,
+        "rotated": 1222534,
+        "error25": 73466,
+        "midnight": 25920,
+        "sunrise": 25920,
+        "reference": 24765,
+        "error26": 1155,
+        "differences": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "body": "Jupiter",
+        "initial": 0,
+        "tropical": 1147185.74,
+        "rotated": 29545,
+        "error25": -29545,
+        "midnight": 669600,
+        "sunrise": 673920,
+        "reference": 673847,
+        "error26": 73,
+        "differences": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "body": "Saturn",
+        "initial": 0,
+        "tropical": 1016655.07,
+        "rotated": 1195014,
+        "error25": 100986,
+        "midnight": 177120,
+        "sunrise": 177120,
+        "reference": 174073,
+        "error26": 3047,
+        "differences": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "negative_saturn": 457704,
+    "rotation": 178359,
+    "span_days": [
+      1314931.5,
+      1314931.25
+    ],
+    "reverse_local": [
+      588466.0,
+      588466.25
+    ],
+    "forward_local": [
+      1903397.5,
+      1903397.5
+    ],
+    "forward_date": [
+      499,
+      3,
+      21
+    ],
+    "matched": 45
+  },
+  "drg": [
+    {
+      "body": "Sun",
+      "dhruva": 1222,
+      "offset": 1222
+    },
+    {
+      "body": "Moon",
+      "dhruva": 11702,
+      "offset": 11702
+    },
+    {
+      "body": "MoonApsis",
+      "dhruva": 308666,
+      "offset": -15334
+    },
+    {
+      "body": "MoonNode",
+      "dhruva": 657360,
+      "offset": 9360
+    },
+    {
+      "body": "Mercury",
+      "dhruva": 1282560,
+      "offset": -13440
+    },
+    {
+      "body": "Venus",
+      "dhruva": 1281600,
+      "offset": -14400
+    },
+    {
+      "body": "Mars",
+      "dhruva": 180,
+      "offset": 180
+    },
+    {
+      "body": "Jupiter",
+      "dhruva": 1285260,
+      "offset": -10740
+    },
+    {
+      "body": "Saturn",
+      "dhruva": 14880,
+      "offset": 14880
+    }
+  ],
+  "haridatta": {
+    "rates": {
+      "Sun": "0",
+      "Moon": "-9/85",
+      "MoonApsis": "-65/134",
+      "MoonNode": "-13/32",
+      "Mercury": "420/235",
+      "Venus": "-153/235",
+      "Mars": "45/235",
+      "Jupiter": "-47/235",
+      "Saturn": "20/235"
+    },
+    "years": 1504,
+    "day": 1872937.4603240741,
+    "minutes": {
+      "Sun": "0",
+      "Moon": "-13536/85",
+      "MoonApsis": "-48880/67",
+      "MoonNode": "-611",
+      "Mercury": "2688",
+      "Venus": "-4896/5",
+      "Mars": "288",
+      "Jupiter": "-1504/5",
+      "Saturn": "128"
+    },
+    "order": [
+      "Moon",
+      "Mercury",
+      "Venus",
+      "Mars",
+      "Jupiter",
+      "Saturn"
+    ],
+    "before": [
+      -1.9022843208875884,
+      -2.681664425079674,
+      0.6685195303436728,
+      -10.276004478045309,
+      7.748643009145269,
+      -10.34127020357721
+    ],
+    "after": [
+      -3.9515693097616236,
+      9.156483022263643,
+      -0.2543978549560677,
+      -3.7644856646930123,
+      2.465694164401725,
+      -8.101844276212091
+    ],
+    "pair": [
+      18.08991321272248,
+      10.567538440613816
+    ],
+    "control": 0.0
+  },
+  "sources": {
+    "report": "https://archive.org/download/dli.csl.963/963.pdf#page=265",
+    "midnight": "https://www.wilbourhall.org/pdfs/BSS_VOL_I.pdf#page=128",
+    "haridatta": "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf#page=24",
+    "parahita": "https://doi.org/10.1177/00218286251346592",
+    "drg": "https://archive.org/download/dli.ernet.496115/496115-Drgganita.pdf#page=21"
+  }
+}

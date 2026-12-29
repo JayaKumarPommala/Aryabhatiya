@@ -1,5 +1,5 @@
 // Register only reviewed findings. The original text is read from the same ranges as the verses.
-const commentPages=new Set(['commentaries','commentary-index','bhaskara','somesvara','commentary-issues','commentary-sky','commentary-phases','commentary-epoch','commentary-checks'])
+const commentPages=new Set(['commentaries','commentary-index','bhaskara','somesvara','commentary-issues','commentary-sky','commentary-history','commentary-phases','commentary-epoch','commentary-checks'])
 const writers=['Bhāskara I','Someśvara']
 const writer=r=>writers[Number(r.commentaryStart>=6407)]
 const studySource='https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_AryabhaTa-AryabhaTIya-comm.htm'
@@ -18,13 +18,19 @@ finding('Calculation','The weekday narrows the search','Monday requires three el
 finding('Discrepancy','Check of the eclipse-derived count','The eclipse count of 1,872,937 was withheld until the search finished. At that count Saturn differs from the input by −10.34° relative to the Sun. The result leaves the calendar evidence conditional.','1.3 1.5 3.22 3.23','sky epoch','commentary-epoch')
 finding('Calculation','Why recovering a generated position is circular','The search recovered synthetic day 12,345,678 even after rotating all seven longitudes by 37°. This tests the inverse calculation. Using the atlas’s own dated positions would put its stored epoch into the input.','1.3 1.4 1.5 3.17','sky checks','commentary-sky')
 function historyNote(title,summary,refs,label,url){
- finding('Historical evidence',title,summary,refs,'sky','commentary-sky')
+ finding('Historical evidence',title,summary,refs,'sky history','commentary-history')
  register[register.length-1].source={label,url}
 }
-const sarmaHistory='https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf#page=24'
-historyNote('Haridatta’s annual corrections','In the Parahita system, the Bhaṭa-saṃskāra adds a correction to the mean longitudes of Mars and Saturn and subtracts one from Jupiter for each year completed after Śaka 444. The Sun remains unchanged. These directions oppose the corresponding errors on 28 December 2026 at the eclipse-derived count, but corrections to mean positions cannot be applied directly to geocentric errors.','1.3 3.22 3.23','K. V. Sarma, chapter I, §8, p. 9 and Sanskrit note 1',sarmaHistory)
-historyNote('Parameśvara revised the positions at day zero','Parameśvara’s Dṛggaṇita revised Parahita to agree with observations. He changed the multipliers and divisors for calculating mean positions, the planetary positions assigned to Kali zero and the manda and śīghra tables. Assigning new positions to day zero leaves the question of its civil date open.','1.3 1.5 3.22 3.23 3.24','K. V. Sarma, chapter I, §9, pp. 9–10',sarmaHistory)
-historyNote('How Saha and Lahiri recovered the conventional date','A. K. Bhatnagar reports that Saha and Lahiri (1955, p. 254) recovered 17/18 February 3102 BCE by projecting the mean positions in the sunrise and midnight systems backward. Mean positions follow uniform motions. Our inverse test starts with independently tabulated geocentric positions, which require the additional longitude corrections. The earlier calculation does not resolve the six angular discrepancies.','1.3 1.5 3.22 3.23 3.24','A. K. Bhatnagar, IJHS (2015), p. 2 of review, note 1','https://insa.nic.in/writereaddata/UpLoadedFiles/IJHS/Vol50_2015_2_Art13.pdf#page=2')
+const historical=audit.history
+const sources1955=historical.sources
+historyNote('Haridatta’s annual corrections','Sarma’s reading of the Bhaṭa-saṃskāra leaves the Sun unchanged. The three outer planets improve at the December 2026 sample after the mean corrections pass through the longitude equations. Mercury and the Moon worsen.','1.3 1.4 3.22 3.23 3.24','K. V. Sarma, chapter I, p. 9 and Sanskrit note 1',sources1955.haridatta)
+historyNote('Parameśvara’s Kali-zero positions','Dṛggaṇita I.ii.1–6 assigns distinct starting values to nine tracks. The seven planetary means no longer coincide. These starting angles specify what to compute at Kali zero and leave its calendar date open.','1.3 1.4 1.5 3.17','Dṛggaṇita, ed. Sarma, pp. 5–6',sources1955.drg)
+historyNote('Correction to the Saha and Lahiri account','I previously described an independent discovery. The 1955 report starts with a dated Kali origin on p. 253 and counts forward to 499 CE on p. 254. Inverting that interval recovers its starting assumption. Both clocks reach the same noon.','1.3 1.5 3.10','Calendar Reform Committee, tables 25–26',sources1955.report)
+finding('Calculation','Replaying both tables of the 1955 report','All 45 calculated entries agree to the printed second using the published comparison longitudes. The dash before Saturn in table 25 is tested both ways. Only the positive input produces its printed output.','1.3 1.4 1.5 3.10','history','commentary-history')
+finding('Calculation','Eight solar counts across fifteen centuries','There are 93 common origins and 12 Friday choices at 75° E. Only 18 February 3102 BCE places all eight catalogue maxima between 06:00 and 18:00. The 04:00–20:00 test keeps two additional dates. Omitting day 1,647,156 also weakens uniqueness.','1.5 3.5 4.37 4.38','history epoch','commentary-history')
+finding('Commentary','Which night carries a lunar count?','Among the twelve Friday choices, only one places all five lunar maxima in the night ending at the labelled sunrise. It agrees with the solar daylight result. Each maximum remains one UT date earlier. This tests the proposed night convention without establishing the author’s intent.','1.5 3.5 4.37 4.38','history epoch','commentary-history')
+finding('Discrepancy','Jupiter in Dṛggaṇita I.ii.4','The Sanskrit says to subtract three degrees less one minute. This gives −2°59′ for Jupiter, or 357°01′ after wrapping. The printed numerical gloss gives 2°29″. The comparison follows the verse and preserves the disagreement.','1.3 1.5','history','commentary-history')
+finding('Commentary','Two solar correction traditions','Sarma’s text gives na bhānoḥ, excluding the Sun. The later Parahitakaraṇam table includes +10/85 arcminute a year for the Sun. The Haridatta comparison excludes this later term.','1.3 3.22','history','commentary-history')
 finding('Calculation','Backtracking the Kali day from 28 December 2026','Nīlakaṇṭha’s day 1,668,478 plus 204,459 days gives 1,872,937 elapsed days on Monday, 28 December 2026. Counting day zero as the first day gives 1,872,938. Friday plus three weekdays is Monday. The eight solar records agree with the elapsed count.','1.5 3.5 3.10 4.38','epoch','commentary-epoch')
 finding('Commentary','Three starting weekdays','Bhāskara distinguishes Thursday at the start of the kalpa, Wednesday at the start of the yuga and Friday at the start of Kali. The clock chosen for a day count determines which weekday to use.','1.4 1.5 3.5','epoch checks','epoch')
 finding('Commentary','Two offsets survive at Kali zero','Bhāskara gives three signs for the lunar apogee and six for the node when counting from Kali. In degrees these are 90° and 180°. Applying zero to both would erase information from the preceding three quarters.','1.4 1.5','epoch checks','wheel')
@@ -251,18 +257,75 @@ const studyNotes=r=>register.filter(f=>f.refs.includes(r.id))
 const noteMarkup=f=>`<div class="studyCard"><b>${f.kind}${f.basis?' · '+f.basis:''}</b><h3>${f.title}</h3><p>${f.summary}</p>${f.source?a(f.source.url,f.source.label):''}${phaseMarkup(f)}${reviewMarkup(f.review)}<div class="citations">${refsFor(f.refs)}${f.related?`<a href="#${f.related}">${routeName(f.related)} →</a>`:''}</div></div>`
 const labels={
  'commentaries':'All findings','commentary-index':'Verse-by-verse index',bhaskara:writers[0],somesvara:writers[1],
- 'commentary-sky':'Planetary backtracking','commentary-phases':'Eclipse phase audit','commentary-checks':'Mathematical checks','commentary-epoch':'Kali epoch evidence','commentary-issues':'Variants & open questions'
+ 'commentary-history':'Kali day zero and corrections','commentary-sky':'Planetary backtracking','commentary-phases':'Eclipse phase audit','commentary-checks':'Mathematical checks','commentary-epoch':'Kali epoch evidence','commentary-issues':'Variants & open questions'
 }
 const introCopy={
  'commentaries':`<div class="grid studyAuthors"><a href="#bhaskara" class="box"><b>I.1 – IV.5</b><h3>Bhāskara I</h3>76 verses · 75 passages →</a><a href="#somesvara" class="box"><b>IV.6 – IV.50</b><h3>Someśvara</h3>45 verses · 45 passages →</a></div><p>Choose a verse number to read its original Sanskrit commentary alongside the English explanation. The register separates commentary readings, calculations, historical evidence and open questions. <a href="#commentary-index">Browse all 121 verses →</a> · <a href="#commentary-issues">Review all 22 variants and questions →</a> · <a href="#commentary-phases">Three eclipse phases →</a> · <a href="#commentary-sky">Planetary backtracking →</a></p>`,
  'commentary-index':'<p>Use a verse number, subject or Sanskrit term to locate a passage. The 121 entries span 120 source ranges because II.32–33 share one explanation.</p>',
  bhaskara:`<p>From the opening invocation through the illumination of the spheres. Bhāskara I’s surviving exposition covers all of the first three chapters and the first five verses of Golapāda. <a href="#sources">Edition and attribution →</a></p>`,
  somesvara:`<p>Someśvara continues the composite edition from the description of the globe through the final verse. IV.50 preserves both closing texts. <a href="#sources">Edition and attribution →</a></p>`,
- 'commentary-sky':'',
+ 'commentary-history':'','commentary-sky':'',
  'commentary-phases':'',
  'commentary-issues':reviewIntro(),
  'commentary-epoch':'<p>Read the weekday argument alongside the historical comparison. The transmitted intervals and the external calendar test answer different questions. <a href="#commentary-sky">Compare the planetary search →</a></p>',
  'commentary-checks':'<p>Recompute selected identities with the unchanged constants. The station and archive results come from the embedded validation records.</p>'
+}
+function historyPanel(){
+ const {report:r,origin:o,drg,haridatta:h,sources:s}=historical
+ const name=n=>({MoonApsis:'Lunar apogee',MoonNode:'Lunar node'})[n]||n
+ const dms=(x,places=0)=>{
+  const t=Math.abs(x)
+  return (x<0?'−':'')+Math.floor(t/3600)+'°'+Math.floor(t/60%60)+'′'+(t%60).toFixed(places)+'″'
+ }
+ const degree=x=>(x>0?'+':'')+fx(x,3)+'°'
+ return `<div class="box"><h3>Friday, 18 February 3102 BCE · Julian</h3>
+ <p>Eight solar day counts select this civil date under a daylight assumption. Five lunar records also select it under an ending-night convention. Neither test requires a date in 499 CE. The seven planetary positions alone still give no common solution.</p>
+ <p>${a(repo+'docs/HISTORY.md','Read the method')} · ${a(repo+'validation/history.json','Full results')} · <a href="#commentary-sky">Planetary search →</a></p></div>
+ <div class="box"><h3>How sensitive is the date?</h3>
+ <p>Starting with ${fmt(o.solar_events)} solar eclipses in 1–1500 CE, subtract each transmitted count from every local date at 75° E. All eight lists share ${o.matches} origins. The Friday rule in ${passageLink('1.5','Bhāskara on I.5')} leaves ${o.friday.length}. Choose a test to see which remain.</p>
+ <label>Filter <select id="originMode"><option value="strict">Solar · 06:00–18:00</option><option value="broad">Solar · 04:00–20:00</option><option value="nights">Five lunar nights only after Friday</option><option value="all">All Friday candidates</option></select></label>
+ <div id="originRows" aria-live="polite"></div>
+ <p>The hours refer to global maximum in local mean time. This is a proxy for daylight. Actual visibility depends on the observer. The night test uses 18:00 to 06:00 ending on the numbered date. The ninth solar count matches every Friday candidate and adds no discrimination.</p>
+ <details><summary>Robustness and event IDs</summary>
+ <p>Both the strict daylight and the separate night test retain the same single answer at 73°, 75° and 77° E. Dropping day 1,647,156 admits three strict origins at 75° E. Each other single omission retains one. Every lunar maximum falls one UT date earlier than its label.</p>
+ ${table(['Elapsed day','Eclipse','Local maximum'],o.solar_pairs.map(([k,id,t])=>[fmt(k),id,new Date(t*1000).toISOString().slice(11,19)]))}
+ <a href="#commentary-epoch">Earlier 200-year search and sources →</a></details></div>
+ <div class="box"><h3>Saha and Lahiri · two clocks, one noon</h3>
+ <p>Correction to the earlier account. The committee counts forward from the traditional date. Reversing its calculation is a consistency check. The independent eclipse calculation above supplies a separate starting date.</p>
+ ${table(['System','Start','Days in 3,600 years','End at Ujjayinī'],[['Ārdharātrika','00:00','1,314,931.50','21 Mar 499 · noon'],['Audayika','06:00','1,314,931.25','21 Mar 499 · noon']])}
+ <p>${r.matched} of 45 calculated entries agree to the printed second. The report supplies the historical comparison longitudes in both tables.</p>
+ <details><summary>Table 25 · Kali beginning</summary><p>Add 49°32′39″ to each supplied tropical mean. The error is the assumed mean minus the rotated mean, wrapped to ±180°. A dash precedes Saturn’s 282° in the scan. A negative input yields ${dms(r.negative_saturn)} and fails the printed comparison.</p>
+ ${table(['Track','Tropical','499 frame','Assumed','Error'],r.rows.map(v=>[name(v.body),dms(v.tropical,2),dms(v.rotated),dms(v.initial),dms(v.error25)]))}</details>
+ <details><summary>Table 26 · 21 March 499 CE</summary><p>Add 1/1,200 of each revolution total to the initial phase. Mercury and Jupiter distinguish the two systems. The last column compares the sunrise system with the committee’s reference.</p>
+ ${table(['Track','Midnight system','Sunrise system','1955 reference','Error'],r.rows.map(v=>[name(v.body),dms(v.midnight),dms(v.sunrise),dms(v.reference),dms(v.error26)]))}</details>
+ ${a(s.report,'1955 report, pp. 253–254')} · ${a(s.midnight,'Midnight parameters')}</div>
+ <div class="box"><h3>Haridatta · one date, two predictions</h3>
+ <p>28 December 2026, 12:00 UTC. Apply 1,504 years of corrections to the mean tracks in a separate calculation, then run the same manda and śīghra equations. Errors below are relative to the Sun. The Jupiter–Saturn discrepancy falls from ${degree(h.pair[0])} to ${degree(h.pair[1])}.</p>
+ ${table(['Body','Original','With corrections','Absolute error'],h.order.map((n,i)=>[n,degree(h.before[i]),degree(h.after[i]),Math.abs(h.after[i])<Math.abs(h.before[i])?'Smaller':'Larger']))}
+ <details><summary>Mean corrections in arcminutes</summary>
+ ${table(['Track','Annual rate','Total'],drg.map(({body:n})=>[name(n),h.rates[n],h.minutes[n]]))}
+ <p>Mercury and Venus use śīghrocca. The node correction applies to the accumulated retrograde angle before subtraction. Sarma excludes the Sun. The later Malayalam manual gives a different solar prescription.</p>
+ ${a(s.haridatta,'Sarma, p. 9 n. 1')} · ${a(s.parahita,'Nambrath and Pai, 2025')}</details></div>
+ <div class="box"><h3>Parameśvara · mean positions at Kali zero</h3>
+ <p>The Dṛggaṇita assigns initial values (dhruvas). They are shown here without changing the engine. The node is the stated starting term before applying its retrograde convention.</p>
+ ${table(['Track','Āryabhaṭīya','Dṛggaṇita','Difference'],drg.map((v,i)=>[name(v.body),dms(r.rows[i].initial),dms(v.dhruva),dms(v.offset)]))}
+ <p>For Jupiter, <span lang="sa">एककलोनं भागत्रितयं</span> gives 3° less 1′. Subtracting 2°59′ gives 357°01′. The superscript gloss reads 2°29″.</p>
+ ${a(s.drg,'Sanskrit edition, I.ii.1–6')}</div>`
+}
+function initHistory(){
+ const {origin:o,report,haridatta,drg}=historical
+ function render(){
+  const mode=$('originMode').value
+  const rows=o.friday.filter(v=>mode==='all'||o[mode].includes(v.jdn))
+  $('originRows').innerHTML=table(['Julian day zero','JDN','06–18','04–20','Nights'],rows.map(v=>{
+   const [y,m,d]=v.julian
+   return [d+' '+['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m]+' '+(1-y)+' BCE',v.jdn,v.hits[0]+'/8',v.hits[1]+'/8',v.lunar_night_ending+'/5']
+  }))
+  log('commentary.originFilter',{mode,origins:rows.map(v=>v.jdn),east:o.east})
+ }
+ $('originMode').onchange=render
+ log('commentary.history',{source:'validation/history.json',verses:['1.3','1.5','3.10','3.22','3.23','3.24'],report,haridatta,drg})
+ render()
 }
 const skyProof=audit.sky
 function skyPanel(){
@@ -278,7 +341,7 @@ function skyPanel(){
  ${table(['Body','Longitude','Second table'],skyProof.names.map(b=>[b,fx(source.degrees[b],2)+'°',Math.floor(source.arcminutes[b]/60)+'° '+source.arcminutes[b]%60+'′']))}
  ${a(source.source,'Noviluna')} · ${a(source.crosscheck,'EsperOwl')} · ${a(repo+'evidence/sky_20261228.json','Input data')}</details></div>
  <div class="box"><h3>Did anyone try to correct the discrepancies?</h3>
- <p>Haridatta and Parameśvara changed the predictions to improve agreement with observations. Saha and Lahiri traced the conventional epoch using mean positions. None of these approaches demonstrates recovery from the seven independent inputs with the original rules unchanged. The historical findings below cite the later sources separately from the linked root passages. No later corrections enter this calculation.</p></div>
+ <p>Haridatta and Parameśvara changed the predictions to improve agreement with observations. The 1955 report starts from the traditional date and calculates forward. None of these approaches demonstrates recovery from the seven independent inputs with the original rules unchanged. The historical findings below cite the later sources separately from the linked root passages. No later corrections enter this calculation. <a href="#commentary-history">See the replay and the separate correction test →</a></p></div>
  <details class="box"><summary>How the search covers the full Kali quarter</summary>
  <p>I.3–5 give (1,582,237,500 − 4,320,000) / 4 = ${fmt(scan.quarter)} days. The relative search takes no civil epoch. It retains the 90° lunar apogee and 180° node at day zero. Mean and true longitudes differ.</p>
  <p>We subtract the Sun’s longitude in each frame. That removes a common zodiac offset. For each return of the mean Moon–Sun angle, the maximum solar and lunar corrections confine a possible match to within one day. Within each window, motion bounds rule out intervals where a body cannot get close enough. Remaining intervals are subdivided.</p>
@@ -454,7 +517,8 @@ function showCommentPage(id,passage){
  studyFilterPage=id
  $('commentHeading').innerHTML=`<b>Commentaries · Sanskrit sources</b><h2>${labels[id]}</h2>`
  $('commentKind').hidden=isIndex()
- $('commentIntro').innerHTML=introCopy[id]+(id==='commentary-sky'?skyPanel():id==='commentary-phases'?phaseIntro():id==='commentary-epoch'?epochPanel():id==='commentary-checks'?numberPanel():'')
+ $('commentIntro').innerHTML=introCopy[id]+(id==='commentary-history'?historyPanel():id==='commentary-sky'?skyPanel():id==='commentary-phases'?phaseIntro():id==='commentary-epoch'?epochPanel():id==='commentary-checks'?numberPanel():'')
+ if(id==='commentary-history')initHistory()
  if(id==='commentary-sky')initSky()
  if(id==='commentary-epoch')initBacktrack()
  if(id==='commentary-issues'){
@@ -474,7 +538,7 @@ for(const k of new Set(register.map(f=>f.kind)))$('commentKind').add(new Option(
 $('commentQuery').oninput=$('commentChapter').onchange=$('commentKind').onchange=renderIndex
 $('saveFindings').onclick=()=>{
  const refs=new Set(filteredEntries.flatMap(f=>f.refs||[f.verse]))
- save('commentaries',{edition:studySource,credit:'Danielle Feller after K. S. Shukla (1976), GRETIL',license:'https://creativecommons.org/licenses/by-nc-sa/4.0/',view:current,entries:filteredEntries,sky:current==='commentary-sky'?skyProof:undefined,backtrack:current==='commentary-epoch'?dayResult:undefined,
+ save('commentaries',{edition:studySource,credit:'Danielle Feller after K. S. Shukla (1976), GRETIL',license:'https://creativecommons.org/licenses/by-nc-sa/4.0/',view:current,entries:filteredEntries,history:current==='commentary-history'?historical:undefined,sky:current==='commentary-sky'?skyProof:undefined,backtrack:current==='commentary-epoch'?dayResult:undefined,
  ranges:catalog.filter(r=>refs.has(r.id)).map(r=>({verse:r.id,author:writer(r),start:r.commentaryStart,end:bh[r.commentaryStart]?.[0]}))})
  log('commentary.export',{view:current,count:filteredEntries.length})
 }

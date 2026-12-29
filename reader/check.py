@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===83')
-    assert page.locator('#commentRows .studyCard').count()==83
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===88')
+    assert page.locator('#commentRows .studyCard').count()==88
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -149,6 +149,20 @@ def run(browser,width):
     assert all(any(name in entry['title'] for entry in history) for name in ('Haridatta','Parameśvara','Saha and Lahiri'))
     sky=exported['sky']
     assert sky['scan']['days']==56354196 and sky['control_day']==sky['control']['elapsed']
+    go('commentary-history')
+    assert page.locator('#commentRows .studyCard').count()==8
+    assert '45 of 45' in page.locator('#commentIntro').inner_text()
+    for mode,count in [('all',12),('broad',3),('strict',1),('nights',1)]:
+        page.select_option('#originMode',mode)
+        assert page.locator('#originRows tbody tr').count()==count
+        assert '18 Feb 3102 BCE' in page.locator('#originRows').inner_text()
+    page.evaluate("all('#commentIntro details').forEach(n=>n.open=true)")
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    assert '357°1′0″' in page.locator('#commentIntro').inner_text()
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    report=json.loads(dl.value.path().read_text())['history']
+    assert report['report']['matched']==45 and report['origin']['strict']==[588466]
     go('commentary-epoch')
     assert page.locator('#commentIntro details tbody tr').count()==13
     assert page.evaluate("$('kaliDate').value===chicagoDate()")
@@ -170,6 +184,8 @@ def run(browser,width):
         page.click('#export')
     logged=json.loads(dl.value.path().read_text())['historyLog']
     assert all(row['utc'] and row['session'] for row in logged)
+    assert any(row['stage']=='commentary.history' for row in logged)
+    assert any(row['stage']=='commentary.originFilter' and row['data']['mode']=='nights' for row in logged)
     assert any(row['stage']=='commentary.skySearch' for row in logged)
     assert all(abs(row['data']['expected']-row['data']['maximum'])<1e-6
                for row in logged if row['stage']=='commentary.sky')

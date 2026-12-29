@@ -1,5 +1,7 @@
 # Does the evidence recover 3102 BCE?
 
+See the [expanded search over 1–1500 CE](HISTORY.md) for the sensitivity to date range, time windows and individual records.
+
 **Yes, conditionally, for the calendar origin.** A search that never reads the engine date recovers Friday, 18 February 3102 BCE in the proleptic Julian calendar. The evidence does not uniquely establish a physical conjunction, an observed sunrise instant or the date of a war. Five lunar records have a systematic one-day discrepancy.
 
 Run `python3 epoch_audit.py` offline to reproduce [the full results](../validation/epoch.json). The program imports neither the constants module nor the engine. The epoch enters the regression test as an expected result only. No mean motion, apsis, node, latitude or epoch constant was tuned.

@@ -1,0 +1,27 @@
+{
+  "sources": {
+    "report": "https://archive.org/download/dli.csl.963/963.pdf#page=265",
+    "midnight": "https://www.wilbourhall.org/pdfs/BSS_VOL_I.pdf#page=128",
+    "haridatta": "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf#page=24",
+    "parahita": "https://doi.org/10.1177/00218286251346592",
+    "drg": "https://archive.org/download/dli.ernet.496115/496115-Drgganita.pdf#page=21"
+  },
+  "order": ["Sun","Moon","MoonApsis","MoonNode","Mercury","Venus","Mars","Jupiter","Saturn"],
+  "report_25": {
+    "rotation_dms": "49 32 39",
+    "tropical_dms": ["301 40 09.22","305 38 13.81","44 25 27.66","147 20 15.05","268 24 01.65","334 44 50.25","290 02 54.67","318 39 45.74","282 24 15.07"],
+    "saturn_note": "A dash precedes 282 in the scan. Both signs are tested.",
+    "rotated_dms": ["351 12 48","355 10 53","93 58 07","196 52 54","317 56 41","24 17 29","339 35 34","8 12 25","331 56 54"],
+    "error_arcsec": [31632,17347,-14287,-60774,151399,-87449,73466,-29545,100986]
+  },
+  "report_26": {
+    "julian_noon": "0499-03-21",
+    "modern_dms": ["359 42 05","280 24 52","35 24 38","352 02 26","183 09 51","356 07 51","6 52 45","187 10 47","48 21 13"],
+    "midnight_dms": ["0 0 0","280 48 0","35 42 0","352 12 0","180 0 0","356 24 0","7 12 0","186 0 0","49 12 0"],
+    "sunrise_dms": ["0 0 0","280 48 0","35 42 0","352 12 0","186 0 0","356 24 0","7 12 0","187 12 0","49 12 0"],
+    "error_arcsec": [1075,1388,1042,574,10209,969,1155,73,3047]
+  },
+  "midnight_witness": {"days":1577917800,"Mercury":17937000,"Jupiter":364220},
+  "haridatta_arcmin_per_year": ["0","-9/85","-65/134","-13/32","420/235","-153/235","45/235","-47/235","20/235"],
+  "drg_terms_arcsec": [[1200,22],[10800,900,2],[324000,-14400,-900,-34],[648000,7200,2160],[-10800,-2640],[-14400],[180],[-10800,60],[14400,480]]
+}
