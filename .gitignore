@@ -7,3 +7,6 @@ __pycache__/
 bench_arya
 .venv/
 .aryabhatiya/logs/
+
+# Local Horizons responses (parsed reference vectors are kept in evidence/)
+.aryabhatiya/horizons/

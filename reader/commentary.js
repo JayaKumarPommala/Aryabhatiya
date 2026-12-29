@@ -1,5 +1,5 @@
 // Register only reviewed findings. The original text is read from the same ranges as the verses.
-const commentPages=new Set(['commentaries','commentary-index','bhaskara','somesvara','commentary-issues','commentary-sky','commentary-history','commentary-recent','commentary-phases','commentary-epoch','commentary-checks'])
+const commentPages=new Set(['commentaries','commentary-index','bhaskara','somesvara','commentary-issues','commentary-sky','commentary-history','commentary-recent','commentary-drift','commentary-phases','commentary-epoch','commentary-checks'])
 const writers=['Bhāskara I','Someśvara']
 const writer=r=>writers[Number(r.commentaryStart>=6407)]
 const studySource='https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_AryabhaTa-AryabhaTIya-comm.htm'
@@ -100,6 +100,65 @@ function initRecent(){
  $('recentFilter').onchange=$('recentYear').onchange=render
  log('commentary.recentScan',{source:'validation/recent.json',verses:['1.3','1.5','4.3','4.33','4.37','4.40','4.41'],scan:recent.scan,counts:recent.counts})
  render()
+}
+
+const accumulated=audit.drift
+const signed=(v,n=2)=>(v<0?'−':'+')+fx(Math.abs(v),n)
+const driftTitle=w=>w.year===-3101?'Kali · 3102 BCE':w.year<=0?`${1-w.year} BCE`:`${w.year} CE`
+finding('Calculation','Five millennia of independently checked states','531 DE441 vector epochs cover 29 sixteen-sample windows, all 49 modern phase clocks, and the ten eclipse cases. Each comparison uses the same elapsed day without resetting or aligning the epoch. Relative angles cancel the longitude origin; the ancient UT reference depends on modeled Earth rotation.','1.3 1.4 1.5 3.9 3.10','drift','commentary-drift')
+finding('Discrepancy','Solar mean drift and the longitude origin','The raw mean proxy difference changes from −13.227° to −24.081°. Its −10.854° change is distinct from an origin offset. The Moon’s absolute mean proxy changes only +0.015° between the two windows, subject to monthly scatter. The resulting native relative mean elongation changes from −9.000° to +1.869°. All constants remain unchanged.','1.3 1.4 1.5 3.17 3.22 3.23','drift','commentary-drift')
+finding('Calculation','A favorable 499 CE window','At the 499 CE window the mean elongation residual is −0.080°, the true elongation residual −0.128° and the node relative to the Sun −0.132°. This favorable comparison follows from the unaltered calculation. It does not prove the epoch or establish an observational derivation.','1.3 1.4 1.5 3.9 3.10','drift','commentary-drift')
+finding('Discrepancy','Mandocca and the periodic correction','Lunar apogee relative to the Sun changes from a window average of −11.25° to +13.04°, with modern osculating excursions of up to 28.37° about the mean. Solar apogee changes from +4.33° to −0.93°. The exact wrapped elongation decomposition closes below 2 × 10⁻¹³°. At today’s noon sample the lunar equation residual is −3.873°. The instantaneous reference element is not a fixed ancient mean.','1.3 1.9 1.10 1.11 1.12 3.17 3.22 3.23 3.24','drift','commentary-drift')
+finding('Discrepancy','Pāta and inclination dominate cross-track error','The sampled node relative to the Sun changes from −24.29° at Kali to +9.48° in 2026. The 4½° lunar latitude coefficient in I.8 is about 0.65° smaller than the reference inclination. At ten phase clocks, replacing the nodal argument alone changes signed latitude by 37–46′; replacing the projection formula changes it by less than 0.4′. The latter cannot resolve the eclipse errors.','1.3 1.8 4.2 4.3 4.34 4.38 4.41','drift','commentary-drift')
+finding('Discrepancy','Shadow and parallax bias persist across all windows','IV.38–39’s cone formulas reduce algebraically to W = Dearth − (Dsun−Dearth) × M/S, with numerical agreement at every window sample. The latest sampled solar/lunar distance ratio is 13.36 versus 389.23. The umbra radius residual averages −1.30′; differential solar parallax averages −8.35′. Nearly the same biases occur in the Kali window. These are structural geometry differences, not accumulating day-count errors.','1.7 3.25 4.33 4.34 4.38 4.39 4.40','drift','commentary-drift')
+finding('Calculation','Phase-time contribution at the 49 NASA clocks','Mean-elongation residuals at the phase clocks range from 1.55° to 2.20° in magnitude. Lunar equation residual reaches 1.04° and solar equation 0.251°. Together they explain the signs of early phases. The exact monthly timing cannot be recovered by an origin rotation.','1.3 1.5 3.17 3.22 3.23 4.38','drift','commentary-drift')
+finding('Discrepancy','Six incorrect existence results traced; constants remain frozen','A diagnostic substitution of reference centre separation alone, at the respective phase clocks, restores overlap for the four misses and removes both extras despite native radii. Substitution of radii alone cannot rescue all four misses and leaves both extras. Paired events still disagree in type. No reference substitution enters the prediction engine.','1.8 4.3 4.33 4.34 4.38 4.39 4.40 4.41 4.42 4.47','drift','commentary-drift')
+for(const r of accumulated.cases){
+ const q=r.clearance_terms, g=r.model_geometry, b=r.external_geometry
+ const terms=r.beta_steps.increments_min
+ finding('Discrepancy',`${r.date} · ${r.id} · error isolation`,
+  `Model phase gap ${signed(g.clearance,2)}′ versus geometric reference ${signed(b.clearance,2)}′. Difference ${signed(r.clearance_delta,2)}′ = centre separation ${signed(q.distance,2)}′ + disc and shadow terms ${signed(q.target+q.cover,2)}′ + parallax ${signed(q.parallax,2)}′. At the shared reference clock, the sequential nodal change is ${signed(terms[1],2)}′. Centre-only diagnostic gap ${signed(r.distance_only,2)}′; radii/parallax-only diagnostic ${signed(r.radii_only,2)}′. ${r.status==='paired'?'The phase overlap does not establish the correct eclipse type.':'The published discrepancy remains under the freeze.'}`,
+  r.body==='SE'?'1.3 1.7 1.8 4.3 4.33 4.34 4.38 4.47':'1.3 1.7 1.8 4.3 4.38 4.39 4.40 4.41 4.42',
+  'drift','commentary-drift')
+}
+function driftPanel(){
+ const d=accumulated, w=d.windows, last=w.at(-1)
+ const epochRows=w.map((r,i)=>[`<button class="link driftEpoch" data-i="${i}">${driftTitle(r)}</button>`,signed(r.sun_mean_change),signed(r.moon_mean_change),signed(r.mean.mean_elongation),signed(r.mean.moon_sun),signed(r.mean.sun_apsis_sun),signed(r.mean.moon_apsis_sun),signed(r.mean.node_sun),signed(r.mean.incl),signed(r.radius_mean.umbra),signed(r.radius_mean.parallax)])
+ const gaps=d.cases.map((r,i)=>[`<button class="link driftCase" data-i="${i}">${r.date} · ${r.id}</button>`,r.nasa_type||'None',r.model_kind||'None',signed(r.phase_error_min,1),signed(r.model_geometry.clearance),signed(r.external_geometry.clearance),signed(r.clearance_terms.distance),signed(r.clearance_terms.target+r.clearance_terms.cover),signed(r.clearance_terms.parallax)])
+ const cards=[['Sun mean change',signed(last.sun_mean_change,3)+'°'],['Moon–Sun mean',signed(last.mean.mean_elongation,3)+'°'],['Pāta relative to Sun',signed(last.mean.node_sun,3)+'°'],['Differential parallax',signed(last.radius_mean.parallax,2)+'′']]
+ return `<div class="box"><b>Frozen ABH_ROOT · NASA/JPL DE441 reference only</b><h3>Kali zero to 29 December 2026 · 12:00 UT</h3><p>${d.sample_count} unique vector epochs · ${d.epoch_window_count} windows · 49 phase clocks · 10 eclipse cases. Values below are model minus reference. The starting date is retained from the engine.</p><div class="grid">${cards.map(([label,value])=>`<div class="box"><small>${label}</small><h3>${value}</h3></div>`).join('')}</div>
+ <h3>Accumulated angular and geometric residuals</h3><p>Window averages of 16 samples in 24-day steps. Angular values in degrees; shadow and parallax in arcminutes. The solar and lunar changes use the Kali-window baseline for display only. Choose an epoch to inspect mean, spread and first sample.</p>
+ <div id="driftEpochs">${table(['Window','Sun mean change °','Moon mean change °','Mean elongation °','True elongation °','Solar apogee vs Sun °','Lunar apogee vs Sun °','Node vs Sun °','Inclination °','Umbra radius ′','Parallax ′'],epochRows)}</div>
+ <div id="driftEpochTrace" class="box" aria-live="polite"></div>
+ <h3>2025–2026 · Clearance decomposition</h3><p>Negative gap indicates overlap in the geometric phase screen. Centre + discs + parallax gives the difference between model and reference phase gaps. These are phase-clock proxies, separate from the refined eclipse search; solar type requires location geometry.</p>
+ <div id="driftCases">${table(['Event','NASA type','Native type','Phase Δ min','Native gap ′','Reference gap ′','Centre term ′','Disc term ′','Parallax term ′'],gaps)}</div>
+ <div id="driftCaseTrace" class="box" aria-live="polite"></div>
+ <details><summary>Reference frame, equations and limits</summary><p>Projected J2000 x-axis in the instantaneous Earth–Moon barycentre orbital plane. True elongation residual = mean elongation residual + lunar equation residual − solar equation residual. Osculating lunar elements fluctuate monthly. Ancient UT and Earth rotation remain uncertain. A difference of 16-sample window summaries is not a fitted correction.</p><p>Shadow length L = S × Dearth/(Dsun−Dearth). Width W = Dearth × (L−M)/L. Exact equivalent W = Dearth−(Dsun−Dearth)M/S. Geometric reference includes no atmospheric enlargement; a separate 1% radius sensitivity is recorded for lunar cases. The reference is never used for native predictions.</p><p>${a(repo+'docs/DRIFT.md','Method, Sanskrit passages and results')} · ${a(repo+'validation/drift.json','Full audit')} · ${a(repo+'evidence/de441_drift.json','DE441 vectors')} · ${a('https://ssd-api.jpl.nasa.gov/doc/horizons.html','Horizons documentation')} · ${a(recent.sources.SE,'NASA solar catalogue')} · ${a(recent.sources.LE,'NASA lunar catalogue')}</p></details></div>`
+}
+function initDrift(){
+ const desc={sun:'Sun true (raw origin)',sun_mean:'Sun mean proxy (raw origin)',moon_mean:'Moon mean proxy (raw origin)',mean_elongation:'Mean elongation',moon_eq:'Lunar equation',sun_eq:'Solar equation',moon_sun:'True elongation',sun_apsis_sun:'Solar apogee relative to Sun',moon_apsis_sun:'Lunar apogee relative to Sun',node_sun:'Node relative to Sun',beta:'Latitude',incl:'Inclination'}
+ function epochAt(i){
+  const w=accumulated.windows[i],e=w.first.errors
+  $('driftEpochTrace').innerHTML=`<h3>${driftTitle(w)} · angular errors</h3><p>First sample JDUT ${fx(w.jd,6)}; ${w.count} samples in this window.</p>${table(['Quantity','First sample °','Window mean °','Max |deviation| °'],Object.entries(desc).map(([k,label])=>[label,signed(e[k],3),signed(w.mean[k],3),fx(w.max_deviation[k],3)]))}
+  <h4>Geometry residuals (native − reference)</h4>${table(['Term','Mean','Sample range'],['sun','moon','umbra','parallax'].map(k=>[k,signed(w.radius_mean[k],3)+'′',w.radius_range[k].map(x=>signed(x,3)+'′').join(' to ')]))}
+  <p>Solar/lunar distance ratio ${fx(w.radius_mean.native_distance_ratio,3)} native; ${fx(w.radius_mean.reference_distance_ratio,3)} reference.</p>`
+  log('commentary.driftEpoch',{window:w})
+ }
+ function caseAt(i){
+  const r=accumulated.cases[i], q=r.same_clock, t=r.clearance_terms, b=r.beta_steps, g=r.model_geometry, h=r.external_geometry
+  $('driftCaseTrace').innerHTML=`<h3>${r.date} · ${r.id}</h3><p>Model phase ${utcLabel(r.model_phase)} UT; reference phase ${utcLabel(r.reference_phase)} UT. Refined native minimum gap ${signed(r.model_min_clearance,3)}′.</p>
+  ${table(['At respective phases','Native ′','Reference ′'],['x','y','distance','target','cover','parallax','clearance'].map(k=>[k,signed(g[k],3),signed(h[k],3)]))}
+  <p>Gap difference ${signed(r.clearance_delta,3)}′ = ${signed(t.distance,3)}′ centre + ${signed(t.target,3)}′ target + ${signed(t.cover,3)}′ cover + ${signed(t.parallax,3)}′ parallax.</p>
+  <h4>Same reference clock · longitude and nodal terms</h4>${table(['Residual','Degrees'],['mean_elongation','moon_eq','sun_eq','moon_sun','moon_apsis_sun','node_sun','incl'].map(k=>[desc[k],signed(q.errors[k],4)]))}
+  <h4>Ordered latitude sensitivity (reference inputs for diagnosis only)</h4>${table(['Step','Latitude ′','Change ′'],['Native','Reference elongation','Reference node','Exact projection','Reference inclination'].map((label,n)=>[label,signed(b.values_min[n],3),n?signed(b.increments_min[n-1],3):'—']))}
+  <p>Changing only centre separation gives ${signed(r.distance_only,3)}′. Changing only discs/parallax gives ${signed(r.radii_only,3)}′. The prediction itself stays frozen.</p>`
+  log('commentary.driftCase',{record:r})
+ }
+ all('.driftEpoch').forEach(b=>b.onclick=()=>{epochAt(+b.dataset.i);$('driftEpochTrace').scrollIntoView({block:'start'})})
+ all('.driftCase').forEach(b=>b.onclick=()=>{caseAt(+b.dataset.i);$('driftCaseTrace').scrollIntoView({block:'start'})})
+ epochAt(accumulated.windows.length-1)
+ caseAt(0)
+ log('commentary.driftAudit',{samples:accumulated.sample_count,windows:accumulated.epoch_window_count,max_closure:accumulated.max_angular_closure,max_beta_closure:accumulated.max_beta_closure_min,profile:'ABH_ROOT'})
 }
 
 function historyNote(title,summary,refs,label,url){
@@ -342,14 +401,14 @@ const studyNotes=r=>register.filter(f=>f.refs.includes(r.id))
 const noteMarkup=f=>`<div class="studyCard"><b>${f.kind}${f.basis?' · '+f.basis:''}</b><h3>${f.title}</h3><p>${f.summary}</p>${f.source?a(f.source.url,f.source.label):''}${phaseMarkup(f)}${reviewMarkup(f.review)}<div class="citations">${refsFor(f.refs)}${f.related?`<a href="#${f.related}">${routeName(f.related)} →</a>`:''}</div></div>`
 const labels={
  'commentaries':'All findings','commentary-index':'Verse-by-verse index',bhaskara:writers[0],somesvara:writers[1],
- 'commentary-recent':'NASA eclipses · 2025–2026','commentary-history':'Kali day zero and corrections','commentary-sky':'Planetary backtracking','commentary-phases':'Eclipse phase audit','commentary-checks':'Mathematical checks','commentary-epoch':'Kali epoch evidence','commentary-issues':'Variants & open questions'
+ 'commentary-drift':'Accumulated errors · Kali to today','commentary-recent':'NASA eclipses · 2025–2026','commentary-history':'Kali day zero and corrections','commentary-sky':'Planetary backtracking','commentary-phases':'Eclipse phase audit','commentary-checks':'Mathematical checks','commentary-epoch':'Kali epoch evidence','commentary-issues':'Variants & open questions'
 }
 const introCopy={
- 'commentaries':`<div class="grid studyAuthors"><a href="#bhaskara" class="box"><b>I.1 – IV.5</b><h3>Bhāskara I</h3>76 verses · 75 passages →</a><a href="#somesvara" class="box"><b>IV.6 – IV.50</b><h3>Someśvara</h3>45 verses · 45 passages →</a></div><p>Choose a verse number to read its original Sanskrit commentary alongside the English explanation. The register separates commentary readings, calculations, historical evidence and open questions. <a href="#commentary-index">Browse all 121 verses →</a> · <a href="#commentary-issues">Review all 22 variants and questions →</a> · <a href="#commentary-phases">Three eclipse phases →</a> · <a href="#commentary-sky">Planetary backtracking →</a></p>`,
+ 'commentaries':`<div class="grid studyAuthors"><a href="#bhaskara" class="box"><b>I.1 – IV.5</b><h3>Bhāskara I</h3>76 verses · 75 passages →</a><a href="#somesvara" class="box"><b>IV.6 – IV.50</b><h3>Someśvara</h3>45 verses · 45 passages →</a></div><p>Choose a verse number to read its original Sanskrit commentary alongside the English explanation. The register separates commentary readings, calculations, historical evidence and open questions. <a href="#commentary-index">Browse all 121 verses →</a> · <a href="#commentary-issues">Review all 22 variants and questions →</a> · <a href="#commentary-phases">Three eclipse phases →</a> · <a href="#commentary-sky">Planetary backtracking →</a> · <a href="#commentary-drift">Accumulated errors →</a></p>`,
  'commentary-index':'<p>Use a verse number, subject or Sanskrit term to locate a passage. The 121 entries span 120 source ranges because II.32–33 share one explanation.</p>',
  bhaskara:`<p>From the opening invocation through the illumination of the spheres. Bhāskara I’s surviving exposition covers all of the first three chapters and the first five verses of Golapāda. <a href="#sources">Edition and attribution →</a></p>`,
  somesvara:`<p>Someśvara continues the composite edition from the description of the globe through the final verse. IV.50 preserves both closing texts. <a href="#sources">Edition and attribution →</a></p>`,
- 'commentary-recent':'','commentary-history':'','commentary-sky':'',
+ 'commentary-drift':'','commentary-recent':'','commentary-history':'','commentary-sky':'',
  'commentary-phases':'',
  'commentary-issues':reviewIntro(),
  'commentary-epoch':'<p>Read the weekday argument alongside the historical comparison. The transmitted intervals and the external calendar test answer different questions. <a href="#commentary-sky">Compare the planetary search →</a></p>',
@@ -602,7 +661,8 @@ function showCommentPage(id,passage){
  studyFilterPage=id
  $('commentHeading').innerHTML=`<b>Commentaries · Sanskrit sources</b><h2>${labels[id]}</h2>`
  $('commentKind').hidden=isIndex()
- $('commentIntro').innerHTML=introCopy[id]+(id==='commentary-recent'?recentPanel():id==='commentary-history'?historyPanel():id==='commentary-sky'?skyPanel():id==='commentary-phases'?phaseIntro():id==='commentary-epoch'?epochPanel():id==='commentary-checks'?numberPanel():'')
+ $('commentIntro').innerHTML=introCopy[id]+(id==='commentary-drift'?driftPanel():id==='commentary-recent'?recentPanel():id==='commentary-history'?historyPanel():id==='commentary-sky'?skyPanel():id==='commentary-phases'?phaseIntro():id==='commentary-epoch'?epochPanel():id==='commentary-checks'?numberPanel():'')
+ if(id==='commentary-drift')initDrift()
  if(id==='commentary-recent')initRecent()
  if(id==='commentary-history')initHistory()
  if(id==='commentary-sky')initSky()
@@ -624,7 +684,7 @@ for(const k of new Set(register.map(f=>f.kind)))$('commentKind').add(new Option(
 $('commentQuery').oninput=$('commentChapter').onchange=$('commentKind').onchange=renderIndex
 $('saveFindings').onclick=()=>{
  const refs=new Set(filteredEntries.flatMap(f=>f.refs||[f.verse]))
- save('commentaries',{edition:studySource,credit:'Danielle Feller after K. S. Shukla (1976), GRETIL',license:'https://creativecommons.org/licenses/by-nc-sa/4.0/',view:current,entries:filteredEntries,recent:current==='commentary-recent'?recent:undefined,history:current==='commentary-history'?historical:undefined,sky:current==='commentary-sky'?skyProof:undefined,backtrack:current==='commentary-epoch'?dayResult:undefined,
+ save('commentaries',{edition:studySource,credit:'Danielle Feller after K. S. Shukla (1976), GRETIL',license:'https://creativecommons.org/licenses/by-nc-sa/4.0/',view:current,entries:filteredEntries,drift:current==='commentary-drift'?accumulated:undefined,recent:current==='commentary-recent'?recent:undefined,history:current==='commentary-history'?historical:undefined,sky:current==='commentary-sky'?skyProof:undefined,backtrack:current==='commentary-epoch'?dayResult:undefined,
  ranges:catalog.filter(r=>refs.has(r.id)).map(r=>({verse:r.id,author:writer(r),start:r.commentaryStart,end:bh[r.commentaryStart]?.[0]}))})
  log('commentary.export',{view:current,count:filteredEntries.length})
 }

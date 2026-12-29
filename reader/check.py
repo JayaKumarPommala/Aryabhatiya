@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===100')
-    assert page.locator('#commentRows .studyCard').count()==100
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===118')
+    assert page.locator('#commentRows .studyCard').count()==118
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -178,6 +178,23 @@ def run(browser,width):
         if ev['site'] or (ev['body']=='LE' and ev['kind']):
             kind=page.evaluate("""e=>eclipses(e.ahargana-.5,1,...(e.site||[0,0]))[0]?.kind""",ev)
             assert kind==ev['kind'],(ev['k'],kind)
+    go('commentary-drift')
+    assert page.locator('#commentRows .studyCard').count()==18
+    assert page.locator('.driftEpoch').count()==29
+    assert page.locator('.driftCase').count()==10
+    assert '2026 CE' in page.locator('#driftEpochTrace').inner_text()
+    page.locator('.driftEpoch').first.click()
+    assert '3102 BCE' in page.locator('#driftEpochTrace').inner_text()
+    page.locator('.driftCase').last.click()
+    assert 'extra-2026-09-11' in page.locator('#driftCaseTrace').inner_text()
+    assert 'Reference node' in page.locator('#driftCaseTrace').inner_text()
+    page.evaluate("all('#commentIntro details').forEach(n=>n.open=true)")
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    drift=json.loads(dl.value.path().read_text())['drift']
+    assert drift['sample_count']==531 and len(drift['cases'])==10
+    assert drift['max_angular_closure']<2e-12
     go('commentary-history')
     assert page.locator('#commentRows .studyCard').count()==8
     assert '45 of 45' in page.locator('#commentIntro').inner_text()
@@ -213,6 +230,9 @@ def run(browser,width):
         page.click('#export')
     logged=json.loads(dl.value.path().read_text())['historyLog']
     assert all(row['utc'] and row['session'] for row in logged)
+    assert any(row['stage']=='commentary.driftAudit' for row in logged)
+    assert any(row['stage']=='commentary.driftCase' for row in logged)
+    assert any(row['stage']=='commentary.driftEpoch' for row in logged)
     assert any(row['stage']=='commentary.recentScan' for row in logged)
     assert max(abs(row['data']['phase_residual_deg']) for row in logged if row['stage']=='commentary.recentCase')<1e-6
     assert any(row['stage']=='commentary.history' for row in logged)
