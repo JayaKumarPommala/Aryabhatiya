@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===138')
-    assert page.locator('#commentRows .studyCard').count()==138
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===161')
+    assert page.locator('#commentRows .studyCard').count()==161
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -213,6 +213,26 @@ def run(browser,width):
     assert report['pata']['phases']==49
     assert report['pata']['reference_stage_matches']['centre_only']==8
     assert report['pata']['reference_stage_matches']['centre_and_parallax']==10
+    go('commentary-combined')
+    assert page.locator('#commentRows .studyCard').count()==23
+    assert page.locator('#combinedMode option').count()==24
+    assert page.locator('.combinedCase').count()==10
+    page.select_option('#combinedMode','eccentric/first_pass/linear/separate')
+    assert 'REJECTED CONVERGENCE CONTROL' in page.locator('#combinedProfile').inner_text()
+    page.locator('.combinedCase').nth(5).click()
+    assert 'Expected Total; Total' in page.locator('#combinedTrace').inner_text()
+    page.select_option('#combinedMode','eccentric/refined/linear/separate')
+    assert 'Expected Total; Partial' in page.locator('#combinedTrace').inner_text()
+    page.locator('.combinedCase').last.click()
+    assert 'Native geographic witness' in page.locator('#combinedTrace').inner_text()
+    page.evaluate("all('#commentIntro details').forEach(n=>n.open=true)")
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    report=json.loads(dl.value.path().read_text())
+    assert len(report['entries'])==23
+    assert report['combined']['classifications']==1176
+    assert report['combined']['local_count']==48
     go('commentary-history')
     assert page.locator('#commentRows .studyCard').count()==8
     assert '45 of 45' in page.locator('#commentIntro').inner_text()
@@ -248,6 +268,8 @@ def run(browser,width):
         page.click('#export')
     logged=json.loads(dl.value.path().read_text())['historyLog']
     assert all(row['utc'] and row['session'] for row in logged)
+    for stage in ('commentary.combinedAudit','commentary.combinedCase','commentary.combinedMode'):
+        assert any(row['stage']==stage for row in logged)
     for stage in ('commentary.pataAudit','commentary.pataCase','commentary.pataMode'):
         assert any(row['stage']==stage for row in logged)
     assert any(row['stage']=='commentary.driftAudit' for row in logged)

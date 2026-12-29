@@ -1,5 +1,5 @@
 // Register only reviewed findings. The original text is read from the same ranges as the verses.
-const commentPages=new Set(['commentaries','commentary-index','bhaskara','somesvara','commentary-issues','commentary-sky','commentary-history','commentary-recent','commentary-drift','commentary-pata','commentary-phases','commentary-epoch','commentary-checks'])
+const commentPages=new Set(['commentaries','commentary-index','bhaskara','somesvara','commentary-issues','commentary-sky','commentary-history','commentary-recent','commentary-drift','commentary-pata','commentary-combined','commentary-phases','commentary-epoch','commentary-checks'])
 const writers=['Bhāskara I','Someśvara']
 const writer=r=>writers[Number(r.commentaryStart>=6407)]
 const studySource='https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_AryabhaTa-AryabhaTIya-comm.htm'
@@ -462,16 +462,74 @@ $('commentaries').addEventListener('toggle',e=>{
 },true)
 const studyNotes=r=>register.filter(f=>f.refs.includes(r.id))
 const noteMarkup=f=>`<div class="studyCard"><b>${f.kind}${f.basis?' · '+f.basis:''}</b><h3>${f.title}</h3><p>${f.summary}</p>${f.source?a(f.source.url,f.source.label):''}${phaseMarkup(f)}${reviewMarkup(f.review)}<div class="citations">${refsFor(f.refs)}${f.related?`<a href="#${f.related}">${routeName(f.related)} →</a>`:''}</div></div>`
+const combinedAudit=audit.combined
+const combinedLabel=k=>k.replace('eccentric_complement','Eccentric (complement)').replace(/^eccentric/,'Eccentric (literal)').replace(/^direct/,'Direct').replaceAll('/',' / ')
+finding('Calculation','Five-area combined loop with unchanged kernels','24 combinations regenerate all 49 phase roots: 1,176 classifications, followed by reference-only comparison. Twelve refined combinations all give 39 matches, four misses, two extras and four wrong types. The remaining twelve are convergence controls.','1.3 1.4 1.8 3.21 4.33 4.34 4.41 4.42 4.48','combined','commentary-combined')
+finding('Calculation','Independent rational pāta and node–Sun closure','Across 531 clocks the independently reduced node and node relative to mean Sun agree within 5.69 × 10⁻¹⁴° and 8.53 × 10⁻¹⁴°. No reset is warranted by the arithmetic.','1.3 1.4 1.5 4.2 4.3','combined','commentary-combined')
+finding('Discrepancy','Latitude RMS from Kali through the 499 CE window','Native latitude RMS errors are 65.064′ at Kali, 29.535′ in the 499 CE window and 42.736′ in 2026. The sampled node relative to the true Sun changes from −24.291° to +9.476°. Even after reference node and elongation are substituted diagnostically, roughly 28–29′ RMS remains because the fixed inclination differs.','1.4 1.5 1.8 4.2 4.3 4.34','combined','commentary-combined')
+finding('Calculation','Bhāskara’s explicit eccentric karṇa procedure','III.21 repeats the offset and hypotenuse until agreement, then divides R × bhujajyā by the refined karṇa. The independently implemented convergent iteration reproduces the existing karṇa at 531 clocks. Maximum closure is 2.60 × 10⁻¹¹ jyā units for Sun and 6.96 × 10⁻¹¹ for Moon.','1.10 3.17 3.18 3.19 3.21 3.25','combined','commentary-combined')
+finding('Discrepancy','Literal inverse bhujajyā near quadrature','The eccentric construction moves phase by up to 95.753 minutes with literal tabular inverse bhujajyā. Complementary inversion of the same triangle reduces the maximum phase difference to 3.412 minutes, avoiding the unstable inverse near the radius. Neither changes a classification. This is numerical equivalence, not another astronomy formula.','1.12 3.17 3.19 3.21','combined','commentary-combined')
+finding('Discrepancy','A tempting but invalid March 2026 improvement','Stopping the eccentric karṇa at its first pass makes the March 3 2026 partial eclipse total in four unrefined controls. Bhāskara requires repetition until agreement (yāvat aviśeṣaḥ); upon convergence the interior gap returns positive. The shortcut is explicitly rejected.','3.21 3.25 4.40 4.41 4.42','combined','commentary-combined')
+finding('Calculation','Distance ratio and shadow closure','I.6 and II.10 derive mean orbital radii in yojanas. IV.39–40 cone and algebraic shadow width agree within 2.28 × 10⁻¹³ yojanas over 531 clocks. Native Sun/Moon distance ratio in the final window is 12.112–15.041 versus reference 367.280–422.001. Changing the yojana unit cannot change this dimensionless ratio.','1.6 1.7 2.10 3.25 4.39 4.40','combined','commentary-combined')
+finding('Discrepancy','Bhujāntara is a clock conversion, not a Kali reset','Bhāskara III.25 describes the solar-equation time correction. At day zero it shifts mean sunrise by +8.404 minutes; full spherical sunrise is +7.674 minutes. Obliquity and the clock convention matter. The epoch stays frozen and the conversion is not applied twice.','1.4 3.25 4.23 4.24 4.25','combined','commentary-combined')
+finding('Calculation','Native daylight witnesses and iterative contacts','IV.33–34 and IV.38 specify signed lambana, nati and repeated timing. All 48 independently generated daylight witnesses confirm the native candidate type. 168 contact iterations converge with gaps below 1.52 × 10⁻⁷′; 24 nonexistent inner contacts produce imaginary chords. Both false positives have witness covered fractions above the one-eighth convention.','4.33 4.34 4.38 4.41 4.42 4.47','combined','commentary-combined')
+finding('Discrepancy','IV.48 half-duration inverse depends on middle clock','Synthetic continuously varying lunar contact times recover the correct quadrant when middle means true phase; each separate half gives a node error of about 0.84–0.96°. At the March 2026 closest-gap clock the half-order test selects another quadrant, yielding a ~169° error. The constant-speed synthetic chord identity still closes.','4.38 4.41 4.42 4.48','combined','commentary-combined')
+finding('Discrepancy','Meridian-shadow inverse is coordinate-sensitive','Someśvara IV.48 also gives a meridian declination-difference method. Synthetic native declinations at the 49 phases differ from ecliptic latitude by up to 19.548′ (RMS 9.211′). A meridian declination difference is not in general an exact ecliptic latitude.','4.3 4.32 4.48','combined','commentary-combined')
+finding('Discrepancy','The observational inverse does not supply a frozen forward correction','The March 2025 reference duration yields a negative native radicand. Of the three remaining proxy inversions, all 64 quadrant combinations have nonzero spread: minimum 0.720420° in their required constant node offsets. The procedure derives a count from observations; no modern offset or revolution count is adopted.','1.4 1.5 4.41 4.48','combined','commentary-combined')
+finding('Discrepancy','All ten outcomes persist across the converged source rules','The finite loop tests every listed combination, without fitting or selecting reference angles. The older reference-only centre and differential parallax sensitivity accounts for all ten, but it cannot be called a frozen prediction. All four numerical type disagreements and six occurrence disagreements remain.','1.4 1.7 1.8 3.21 4.33 4.34 4.39 4.40 4.41 4.42 4.48','combined','commentary-combined')
+for(const r of combinedAudit.cases){
+ finding('Discrepancy',r.date+' · '+r.id+' · combined case bounds',
+ 'Every refined profile gives '+pataKind(r.accepted_types[0])+'; expected '+pataKind(r.expected)+'. Exterior gaps '+signed(r.exterior_range[0],3)+'′ to '+signed(r.exterior_range[1],3)+'′; interior gaps '+signed(r.interior_range[0],3)+'′ to '+signed(r.interior_range[1],3)+'′. The finite numerical bounds do not cross the relevant classification threshold.',
+ r.body==='SE'?'1.4 1.7 1.8 3.21 4.3 4.33 4.34 4.41 4.42 4.47':'1.4 1.7 1.8 3.21 4.3 4.39 4.40 4.41 4.42 4.48','combined','commentary-combined')
+}
+function combinedPanel(){
+ const d=combinedAudit
+ const year=x=>x<1?(1-x)+' BCE':x+' CE'
+ return '<div class="box"><b>Frozen ABH_ROOT · full five-area loop</b><h3>Combined source-rule investigation</h3>'+
+ '<div class="grid"><div class="box"><small>Phase classifications</small><h3>'+fmt(d.classifications)+'</h3><p>'+d.native_profiles+' combinations × '+d.phases+' phases</p></div><div class="box"><small>Refined interpretations</small><h3>'+d.source_profiles+'</h3><p>All converge; 10 discrepancies remain</p></div><div class="box"><small>Native daylight witnesses</small><h3>'+d.local_count+'</h3><p>Signed lambana and avanati</p></div><div class="box"><small>Historical reference clocks</small><h3>'+d.reference_samples+'</h3><p>Used only after native calculations</p></div></div>'+
+ '<h3>Five areas</h3>'+table(['Area','Result'],[['Vikṣepa','4½°; inverse and direct forms checked'],['Pāta–Sun','Independent rational closure; historical relative drift retained'],['Manda-karṇa','Refine III.21 until no difference; first-pass shortcut rejected'],['Local parallax','48 witnesses; iterative phase and chord contacts'],['IV.48','Observed durations or shadows derive node; no independent frozen forward correction']])+
+ '<h3>Profile comparison</h3><div class="tools"><label>Interpretation <select id="combinedMode">'+Object.entries(d.profiles).map(([k,v])=>'<option value="'+k+'">'+combinedLabel(k)+(v.accepted?'':' (control)')+'</option>').join('')+'</select></label></div><div id="combinedProfile"></div><div id="combinedCases"></div><div id="combinedTrace" class="box" aria-live="polite"></div>'+
+ '<details class="box"><summary>Historical latitude residuals · 29 windows</summary>'+table(['Epoch','Node–Sun °','Latitude RMS ′','After reference elongation ′','After reference node too ′'],d.windows.map(r=>[year(r.year),signed(r.node_sun,3),fx(r.beta_rms_arcmin,3),fx(r.beta_after_phase_rms_arcmin,3),fx(r.beta_after_node_rms_arcmin,3)]))+
+ '<p>Ordered diagnostic sensitivities only, not values inserted into a profile.</p></details>'+
+ '<details class="box"><summary>IV.48 · observational constraints</summary><p>Signed observations plus both half-durations choose the quadrant. The fixed-count propagation requires identical offsets across epochs; 64 combinations have a minimum spread of '+fx(d.reference_inverse.min_triple_offset_spread_deg,6)+'°. No unique reset is established.</p>'+
+ table(['Reference case','Radicand ′²','Possible offsets °'],d.reference_inverse.constraints.map(r=>[r.id,signed(r.radicand,3),r.choices.length?r.choices.map(x=>signed(x.offset_deg,3)).join(', '):'No real solution']))+
+ '<p>The synthetic meridian difference is not exactly ecliptic latitude; its maximum error is '+fx(d.noon_inverse.max_deviation_arcmin,3)+'′. Reference durations are diagnostic only.</p></details>'+
+ '<details class="box"><summary>Original rules, audit and limitations</summary><p>'+refsFor(['1.3','1.4','1.5','1.6','1.7','1.8','1.10','1.12','2.10','3.21','3.25','4.3','4.33','4.34','4.38','4.39','4.40','4.41','4.42','4.47','4.48'])+'</p>'+
+ '<p lang="sa-Latn">yāvat aviśeṣaḥ</p><p>Bhāskara III.21 calls for repetition until agreement. Someśvara IV.34 similarly iterates contact times. Inverse jyā of complementary sides evaluates the same eccentric triangle; the unrefined control is not a forecast.</p>'+
+ '<p>'+a(repo+'docs/COMBINED.md','Full five-area report')+' · '+a(repo+'combined_audit.py','Executable loop')+' · '+a(repo+'validation/combined.json','All reviewed results')+' · '+a(recent.sources.LE,'NASA lunar catalogue')+' · '+a(recent.sources.SE,'NASA solar catalogue')+'</p>'+
+ '<p>No exhaustive manuscript collation or full eclipse-path calculation is claimed. No modern angles, constants, fitted rates or epoch adjustments entered the prediction path.</p></details></div>'
+}
+function initCombined(){
+ const d=combinedAudit
+ let i=0
+ function trace(){
+  const mode=$('combinedMode').value,r=d.cases[i],v=r.profiles[mode],w=d.local.find(x=>x.k===r.k&&x.mode===mode)
+  $('combinedTrace').innerHTML='<h3>'+r.date+' · '+r.id+'</h3><p>Expected '+pataKind(r.expected)+'; '+pataKind(v.kind)+' in selected interpretation. Refined profile range: '+signed(r.exterior_range[0],3)+'′ to '+signed(r.exterior_range[1],3)+'′ exterior, '+signed(r.interior_range[0],3)+'′ to '+signed(r.interior_range[1],3)+'′ interior.</p>'+
+  table(['Native calculation','Value'],[['Phase UT',utcLabel(v.phase_ut)],['Exterior gap',signed(v.outer_gap,6)+'′'],['Interior gap',signed(v.inner_gap,6)+'′'],['Interpretation',combinedLabel(mode)]])+
+  (w?'<h4>Native geographic witness</h4><p>Latitude '+fx(w.native_site[0],5)+'°, east '+fx(w.native_site[1],5)+'°; daylight; covered fraction '+fx(w.witness_covered_fraction,4)+'. Phase iteration '+w.phase_status+' after '+w.phase_steps+' steps.</p>'+table(['Contact','Status','Iterations','Chord gap ′'],Object.entries(w.contacts).map(([k,x])=>[k,x.status,x.iterations,x.gap_arcmin==null?'—':signed(x.gap_arcmin,8)])):'')
+  log('commentary.combinedCase',{mode,record:r,witness:w||null})
+ }
+ function draw(){
+  const mode=$('combinedMode').value,v=d.profiles[mode]
+  $('combinedProfile').innerHTML='<p><b>'+(v.accepted?'Refined source-rule evaluation':'Rejected convergence control')+'</b> · maximum phase shift '+fx(v.max_phase_shift_min,3)+' min</p>'+table(['Match','Miss','Extra','Wrong type','Uncertain'],[[v.counts.match,v.counts.miss,v.counts.extra,v.counts.type,v.counts.uncertain]])
+  $('combinedCases').innerHTML=table(['Case','Expected','Selected kind','Exterior gap ′','Interior gap ′'],d.cases.map((r,i)=>['<button class="link combinedCase" data-i="'+i+'">'+r.date+' · '+r.id+'</button>',pataKind(r.expected),pataKind(r.profiles[mode].kind),signed(r.profiles[mode].outer_gap,3),signed(r.profiles[mode].inner_gap,3)]))
+  all('.combinedCase').forEach(b=>b.onclick=()=>{i=+b.dataset.i;trace();$('combinedTrace').scrollIntoView({block:'start'})})
+  trace();log('commentary.combinedMode',{mode,counts:v.counts,accepted:v.accepted})
+ }
+ $('combinedMode').onchange=draw;draw()
+ log('commentary.combinedAudit',{profiles:d.native_profiles,classifications:d.classifications,local:d.local_count,bestNativeMatches:d.best_native_matches})
+}
+
 const labels={
  'commentaries':'All findings','commentary-index':'Verse-by-verse index',bhaskara:writers[0],somesvara:writers[1],
- 'commentary-pata':'Pāta & vikṣepa · eclipse diagnosis','commentary-drift':'Accumulated errors · Kali to today','commentary-recent':'NASA eclipses · 2025–2026','commentary-history':'Kali day zero and corrections','commentary-sky':'Planetary backtracking','commentary-phases':'Eclipse phase audit','commentary-checks':'Mathematical checks','commentary-epoch':'Kali epoch evidence','commentary-issues':'Variants & open questions'
+ 'commentary-combined':'Five-area eclipse investigation','commentary-pata':'Pāta & vikṣepa · eclipse diagnosis','commentary-drift':'Accumulated errors · Kali to today','commentary-recent':'NASA eclipses · 2025–2026','commentary-history':'Kali day zero and corrections','commentary-sky':'Planetary backtracking','commentary-phases':'Eclipse phase audit','commentary-checks':'Mathematical checks','commentary-epoch':'Kali epoch evidence','commentary-issues':'Variants & open questions'
 }
 const introCopy={
  'commentaries':`<div class="grid studyAuthors"><a href="#bhaskara" class="box"><b>I.1 – IV.5</b><h3>Bhāskara I</h3>76 verses · 75 passages →</a><a href="#somesvara" class="box"><b>IV.6 – IV.50</b><h3>Someśvara</h3>45 verses · 45 passages →</a></div><p>Choose a verse number to read its original Sanskrit commentary alongside the English explanation. The register separates commentary readings, calculations, historical evidence and open questions. <a href="#commentary-index">Browse all 121 verses →</a> · <a href="#commentary-issues">Review all 22 variants and questions →</a> · <a href="#commentary-phases">Three eclipse phases →</a> · <a href="#commentary-sky">Planetary backtracking →</a> · <a href="#commentary-drift">Accumulated errors →</a> · <a href="#commentary-pata">Pāta and vikṣepa →</a></p>`,
  'commentary-index':'<p>Use a verse number, subject or Sanskrit term to locate a passage. The 121 entries span 120 source ranges because II.32–33 share one explanation.</p>',
  bhaskara:`<p>From the opening invocation through the illumination of the spheres. Bhāskara I’s surviving exposition covers all of the first three chapters and the first five verses of Golapāda. <a href="#sources">Edition and attribution →</a></p>`,
  somesvara:`<p>Someśvara continues the composite edition from the description of the globe through the final verse. IV.50 preserves both closing texts. <a href="#sources">Edition and attribution →</a></p>`,
- 'commentary-pata':'','commentary-drift':'','commentary-recent':'','commentary-history':'','commentary-sky':'',
+ 'commentary-combined':'','commentary-pata':'','commentary-drift':'','commentary-recent':'','commentary-history':'','commentary-sky':'',
  'commentary-phases':'',
  'commentary-issues':reviewIntro(),
  'commentary-epoch':'<p>Read the weekday argument alongside the historical comparison. The transmitted intervals and the external calendar test answer different questions. <a href="#commentary-sky">Compare the planetary search →</a></p>',
@@ -724,7 +782,8 @@ function showCommentPage(id,passage){
  studyFilterPage=id
  $('commentHeading').innerHTML=`<b>Commentaries · Sanskrit sources</b><h2>${labels[id]}</h2>`
  $('commentKind').hidden=isIndex()
- $('commentIntro').innerHTML=introCopy[id]+(id==='commentary-pata'?pataPanel():id==='commentary-drift'?driftPanel():id==='commentary-recent'?recentPanel():id==='commentary-history'?historyPanel():id==='commentary-sky'?skyPanel():id==='commentary-phases'?phaseIntro():id==='commentary-epoch'?epochPanel():id==='commentary-checks'?numberPanel():'')
+ $('commentIntro').innerHTML=introCopy[id]+(id==='commentary-combined'?combinedPanel():id==='commentary-pata'?pataPanel():id==='commentary-drift'?driftPanel():id==='commentary-recent'?recentPanel():id==='commentary-history'?historyPanel():id==='commentary-sky'?skyPanel():id==='commentary-phases'?phaseIntro():id==='commentary-epoch'?epochPanel():id==='commentary-checks'?numberPanel():'')
+ if(id==='commentary-combined')initCombined()
  if(id==='commentary-pata')initPata()
  if(id==='commentary-drift')initDrift()
  if(id==='commentary-recent')initRecent()
@@ -748,7 +807,7 @@ for(const k of new Set(register.map(f=>f.kind)))$('commentKind').add(new Option(
 $('commentQuery').oninput=$('commentChapter').onchange=$('commentKind').onchange=renderIndex
 $('saveFindings').onclick=()=>{
  const refs=new Set(filteredEntries.flatMap(f=>f.refs||[f.verse]))
- save('commentaries',{edition:studySource,credit:'Danielle Feller after K. S. Shukla (1976), GRETIL',license:'https://creativecommons.org/licenses/by-nc-sa/4.0/',view:current,entries:filteredEntries,pata:current==='commentary-pata'?pataAudit:undefined,drift:current==='commentary-drift'?accumulated:undefined,recent:current==='commentary-recent'?recent:undefined,history:current==='commentary-history'?historical:undefined,sky:current==='commentary-sky'?skyProof:undefined,backtrack:current==='commentary-epoch'?dayResult:undefined,
+ save('commentaries',{edition:studySource,credit:'Danielle Feller after K. S. Shukla (1976), GRETIL',license:'https://creativecommons.org/licenses/by-nc-sa/4.0/',view:current,entries:filteredEntries,combined:current==='commentary-combined'?combinedAudit:undefined,pata:current==='commentary-pata'?pataAudit:undefined,drift:current==='commentary-drift'?accumulated:undefined,recent:current==='commentary-recent'?recent:undefined,history:current==='commentary-history'?historical:undefined,sky:current==='commentary-sky'?skyProof:undefined,backtrack:current==='commentary-epoch'?dayResult:undefined,
  ranges:catalog.filter(r=>refs.has(r.id)).map(r=>({verse:r.id,author:writer(r),start:r.commentaryStart,end:bh[r.commentaryStart]?.[0]}))})
  log('commentary.export',{view:current,count:filteredEntries.length})
 }
