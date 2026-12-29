@@ -1,5 +1,5 @@
 // Register only reviewed findings. The original text is read from the same ranges as the verses.
-const commentPages=new Set(['commentaries','commentary-index','bhaskara','somesvara','commentary-issues','commentary-sky','commentary-history','commentary-recent','commentary-drift','commentary-pata','commentary-combined','commentary-phases','commentary-epoch','commentary-checks'])
+const commentPages=new Set(['commentaries','commentary-index','bhaskara','somesvara','commentary-issues','commentary-sky','commentary-history','commentary-recent','commentary-drift','commentary-pata','commentary-combined','commentary-intersection','commentary-phases','commentary-epoch','commentary-checks'])
 const writers=['Bhāskara I','Someśvara']
 const writer=r=>writers[Number(r.commentaryStart>=6407)]
 const studySource='https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_AryabhaTa-AryabhaTIya-comm.htm'
@@ -520,16 +520,65 @@ function initCombined(){
  log('commentary.combinedAudit',{profiles:d.native_profiles,classifications:d.classifications,local:d.local_count,bestNativeMatches:d.best_native_matches})
 }
 
+const intersectionAudit=audit.intersection
+const intervalText=b=>b.length?b.map(x=>'['+signed(x[0],6)+'°, '+signed(x[1],6)+'°]').join(' or '):'No interval'
+finding('Calculation','Three independent alignments, not one observed contact','IV.37–38 separates obscuration and the middle of an eclipse. Solve true Sun–Moon conjunction/opposition, the Moon crossing the nearest pāta, and the solar (or antisolar) axis crossing the same moving pāta independently. All 49 native phases and all 98 node crossings close numerically.','1.3 1.4 4.2 4.3 4.37 4.38','intersection','commentary-intersection')
+finding('Calculation','Shadow cone–sphere intersection without surface observation','IV.39–44 supplies the similar-triangle shadow construction and exterior/interior contact chords. Extend its straight cone geometry to both obscuring bodies, testing solid cones against spheres rather than local observers. The solar use is a geometric derivation, not another transmitted solar rule.','1.6 1.7 4.37 4.39 4.40 4.41 4.42 4.43 4.44','intersection','commentary-intersection')
+finding('Discrepancy','All ten discrepancies survive removal of observer geometry','Both latitude readings independently reproduce the same 49 outcomes: 39 matches, four missed eclipses, two extra eclipses and four wrong types. No local parallax correction, coordinates, horizon, daylight, or native constant is used to change an outcome.','1.4 1.8 4.3 4.34 4.37 4.39 4.40 4.41 4.42','intersection','commentary-intersection')
+finding('Calculation','Reverse the latitude and node constraints','Someśvara IV.34 gives the direct 4½ × jyā/R reading; IV.48 inverses the same latitude relation. Solving the tangent boundaries at exact native syzygy identifies both allowed node branches, with native distances held fixed. Tangencies are limiting values only.','1.8 4.3 4.34 4.41 4.42 4.48','intersection','commentary-intersection')
+finding('Discrepancy','Ten classification constraints share a westward interval','Inverse-jyā reading: '+intervalText(intersectionAudit.common_shift_constraints.inverse.ten_cases)+'. Direct: '+intervalText(intersectionAudit.common_shift_constraints.linear.ten_cases)+'. These are inverse requirements, NOT applied offsets. No interval includes the frozen zero; no source establishes a reset.','1.3 1.4 4.3 4.34 4.48','intersection','commentary-intersection')
+finding('Discrepancy','The independent 39 no-eclipse controls tighten the band','At exact native phase the 49 classification inequalities narrow inverse-jyā to '+intervalText(intersectionAudit.common_shift_constraints.inverse.all_phases)+' and direct to '+intervalText(intersectionAudit.common_shift_constraints.linear.all_phases)+'. The limiting intervals do not overlap across the two readings. They constrain types only, not dates or durations; never adopt a fitted offset.','1.3 1.4 1.8 4.3 4.34 4.48','intersection','commentary-intersection')
+finding('Discrepancy','Reverse manda at the reference phase clock','Keep the native Sun and enforce conjunction/opposition algebraically for a diagnostic. Four clocks require a lunar manda outside the frozen 5.019392° maximum. The other six admit two anomalies each, neither at the native mandocca. Only one of the twelve candidate geometries has the expected eclipse type with frozen pāta.','1.10 1.12 3.17 3.21 3.25 4.38 4.48','intersection','commentary-intersection')
+finding('Discrepancy','March 2026 nearly touches the totality boundary','LE09708 misses full umbral containment by only 0.896 yojana at closest approach. Its exact phase is outside the required latitude band; changing the clock or forcing another apsis would be a counterfactual, not a validated native prediction.','1.7 1.8 3.21 4.38 4.39 4.40 4.41 4.42','intersection','commentary-intersection')
+for(const r of intersectionAudit.cases){
+ const v=r.models.inverse, n=r.nodes, z=r.reverse.inverse
+ finding('Discrepancy',r.date+' · '+r.id+' · intersection constraints',
+ 'Expected '+pataKind(r.expected)+'; native '+pataKind(v.refined.kind)+'. Nearest pāta '+signed(n.offset,4)+'°, lunar latitude '+signed(v.at_phase.beta*60,2)+'′. Moon crosses the same pāta '+signed(n.lunar_crossing.hours_from_phase,2)+' h from phase; solar axis '+signed(n.solar_axis_crossing.hours_from_phase/24,2)+' d. Required node displacement set: '+intervalText(z.allowed_shifts_deg)+'. Nothing is substituted into the forward engine.',
+ r.body==='SE'?'1.4 1.6 1.7 1.8 4.3 4.34 4.37 4.39 4.41 4.42 4.48':'1.4 1.6 1.7 1.8 3.21 4.3 4.38 4.39 4.40 4.41 4.42 4.48','intersection','commentary-intersection')
+}
+function intersectionPanel(){
+ const d=intersectionAudit
+ return '<div class="box"><b>ABH_ROOT · observer-free reverse audit</b><h3>Sun–Moon–pāta intersections</h3><p>No Earth observer, local parallax, horizon or visibility. Solar shadow intersection uses only the geometric Earth sphere; the Earth-centre disc result is separately reported. Lunar intersection uses the Earth shadow and Moon sphere.</p>'+
+ '<div class="grid"><div class="box"><small>Native phases</small><h3>49</h3><p>98 independent node crossing roots</p></div><div class="box"><small>Classification tests</small><h3>98</h3><p>Two latitude readings</p></div><div class="box"><small>Discrepancies</small><h3>10</h3><p>Zero constants changed</p></div></div>'+
+ '<h3>Inverse constraints, never applied</h3>'+table(['Latitude reading','10 cases · required shift','All 49 phases · required shift'],Object.entries(d.common_shift_constraints).map(([k,x])=>[k,intervalText(x.ten_cases),intervalText(x.all_phases)]))+
+ '<p>Intervals at exact native syzygy with frozen distances; endpoints are limiting tangencies. The 49-phase intervals are disjoint for the two readings. This is not a correction, epoch fit, or prediction of the reference dates.</p>'+
+ '<div class="tools"><label>Latitude reading <select id="intersectionMode"><option value="inverse">Inverse jyā</option><option value="linear">Direct jyā (Someśvara)</option></select></label></div><div id="intersectionCases"></div><div id="intersectionTrace" class="box" aria-live="polite"></div>'+
+ '<details class="box"><summary>All 49 phases · control set</summary>'+table(['Native phase UT','Body','Expected','Native cone (inverse / direct)','Centre discs (inverse / direct)'],d.rows.map(r=>[utcLabel(r.phase_ut),r.body,pataKind(r.expected),pataKind(r.types.inverse)+' / '+pataKind(r.types.linear),pataKind(r.central_discs.inverse)+' / '+pataKind(r.central_discs.linear)]))+'</details>'+
+ '<details class="box"><summary>Original Sanskrit rules, derivations and audit</summary><p>'+refsFor(['1.3','1.4','1.6','1.7','1.8','1.10','1.12','2.10','3.21','3.25','4.2','4.3','4.34','4.37','4.38','4.39','4.40','4.41','4.42','4.43','4.44','4.48'])+'</p><p>IV.39–40: straight shadow triangle; IV.41–42: contact boundaries; IV.48: inverse jyā. Read the actual original and commentary in the linked passages. The solar cone is a labelled geometric extension; not a newly attributed historical rule. The classification reference enters only after 49 native computations. “Both” means intersections with umbra and antumbra, not a computed hybrid track.</p><p>'+a(repo+'docs/INTERSECTIONS.md','Full calculation and source decisions')+' · '+a(repo+'intersection_audit.py','Reproducible audit')+' · '+a(repo+'validation/intersection.json','Reviewed data')+' · '+a(recent.sources.SE,'NASA solar catalogue')+' · '+a(recent.sources.LE,'NASA lunar catalogue')+'</p></details></div>'
+}
+function initIntersection(){
+ const d=intersectionAudit;let i=0
+ function trace(){
+  const mode=$('intersectionMode').value,r=d.cases[i],v=r.models[mode],n=r.nodes,p=v.at_phase,z=r.reverse[mode],f=r.reference_clock_inverse[mode]
+  $('intersectionTrace').innerHTML='<h3>'+r.date+' · '+r.id+'</h3><p>Expected '+pataKind(r.expected)+'; native '+pataKind(v.refined.kind)+'.</p>'+
+  table(['Native quantity','Value'],[['True phase UT',utcLabel(r.phase_ut)],['True Sun / Moon / pāta',fx(p.sun,6)+'° / '+fx(p.moon,6)+'° / '+fx(p.node,6)+'°'],['Node branch / signed offset',n.branch+' / '+signed(n.offset,6)+'°'],['Lunar latitude',signed(p.beta*60,4)+'′'],['Moon crosses node',utcLabel(n.lunar_crossing.ut)+' ('+signed(n.lunar_crossing.hours_from_phase,2)+' h)'],['Solar axis crosses same node',utcLabel(n.solar_axis_crossing.ut)+' ('+signed(n.solar_axis_crossing.hours_from_phase/24,2)+' d)'],['Sun / Moon distance ratio',fx(p.distance_ratio,6)],['Disc classification at Earth centre',pataKind(p.centre_disc_kind)]])+
+  '<h4>Closest cone margins (yojanas)</h4>'+table(['Boundary','Gap','Minimum UT'],Object.entries(v.refined.minima).map(([k,x])=>[k,signed(x.gap,6),utcLabel(x.ut)]))+
+  '<h4>Reverse latitude bands at exact phase</h4>'+table(['Type','Absolute latitude ′','Absolute node arc °'],v.bands.intervals.map(x=>[pataKind(x.kind),fx(x.beta_min_arcmin,4)+' – '+fx(x.beta_max_arcmin,4),fx(x.arg_min_deg,4)+' – '+fx(x.arg_max_deg,4)]))+
+  '<p><b>Required node displacement set:</b> '+intervalText(z.allowed_shifts_deg)+'. No offset is applied.</p>'+
+  '<h4>Reference clock only · inverse manda</h4><p>Reference phase '+utcLabel(r.reference_phase)+' UT; native clock error '+signed(r.phase_error_minutes,2)+' min. Required correction '+signed(f.required_manda_deg,6)+'° versus native '+signed(f.actual_manda_deg,6)+'°; maximum ±'+fx(f.manda_limit_deg,6)+'°.</p>'+
+  (f.candidates.length?table(['Required anomaly °','Required apsis °','Apsis difference °','Moon distance (yoj.)','Type at frozen pāta'],f.candidates.map(x=>[fx(x.anomaly_deg,6),fx(x.required_apsis_deg,6),signed(x.apsis_difference_deg,6),fx(x.moon_distance,3),pataKind(x.kind)])):'<p><b>No real manda solution with the native epicycle.</b></p>')+'<p>These counterfactual inversions are never fed back into the engine.</p>'
+  log('commentary.intersectionCase',{mode,record:r})
+ }
+ function draw(){
+  const mode=$('intersectionMode').value
+  $('intersectionCases').innerHTML=table(['Case','Expected','Native','Node arc °','Latitude ′'],d.cases.map((r,i)=>['<button class="link intersectionCase" data-i="'+i+'">'+r.date+' · '+r.id+'</button>',pataKind(r.expected),pataKind(r.models[mode].refined.kind),signed(r.nodes.offset,4),signed(r.models[mode].at_phase.beta*60,2)]))
+  all('.intersectionCase').forEach(b=>b.onclick=()=>{i=+b.dataset.i;trace();$('intersectionTrace').scrollIntoView({block:'start'})})
+  trace();log('commentary.intersectionMode',{mode,counts:d.counts[mode],constraints:d.common_shift_constraints[mode]})
+ }
+ $('intersectionMode').onchange=draw;draw()
+ log('commentary.intersectionAudit',{phaseCount:d.phase_count,caseCount:d.case_count,noObserver:d.no_observer,freeze:d.freeze})
+}
+
 const labels={
  'commentaries':'All findings','commentary-index':'Verse-by-verse index',bhaskara:writers[0],somesvara:writers[1],
- 'commentary-combined':'Five-area eclipse investigation','commentary-pata':'Pāta & vikṣepa · eclipse diagnosis','commentary-drift':'Accumulated errors · Kali to today','commentary-recent':'NASA eclipses · 2025–2026','commentary-history':'Kali day zero and corrections','commentary-sky':'Planetary backtracking','commentary-phases':'Eclipse phase audit','commentary-checks':'Mathematical checks','commentary-epoch':'Kali epoch evidence','commentary-issues':'Variants & open questions'
+ 'commentary-intersection':'Sun–Moon–pāta intersections','commentary-combined':'Five-area eclipse investigation','commentary-pata':'Pāta & vikṣepa · eclipse diagnosis','commentary-drift':'Accumulated errors · Kali to today','commentary-recent':'NASA eclipses · 2025–2026','commentary-history':'Kali day zero and corrections','commentary-sky':'Planetary backtracking','commentary-phases':'Eclipse phase audit','commentary-checks':'Mathematical checks','commentary-epoch':'Kali epoch evidence','commentary-issues':'Variants & open questions'
 }
 const introCopy={
- 'commentaries':`<div class="grid studyAuthors"><a href="#bhaskara" class="box"><b>I.1 – IV.5</b><h3>Bhāskara I</h3>76 verses · 75 passages →</a><a href="#somesvara" class="box"><b>IV.6 – IV.50</b><h3>Someśvara</h3>45 verses · 45 passages →</a></div><p>Choose a verse number to read its original Sanskrit commentary alongside the English explanation. The register separates commentary readings, calculations, historical evidence and open questions. <a href="#commentary-index">Browse all 121 verses →</a> · <a href="#commentary-issues">Review all 22 variants and questions →</a> · <a href="#commentary-phases">Three eclipse phases →</a> · <a href="#commentary-sky">Planetary backtracking →</a> · <a href="#commentary-drift">Accumulated errors →</a> · <a href="#commentary-pata">Pāta and vikṣepa →</a></p>`,
+ 'commentaries':`<div class="grid studyAuthors"><a href="#bhaskara" class="box"><b>I.1 – IV.5</b><h3>Bhāskara I</h3>76 verses · 75 passages →</a><a href="#somesvara" class="box"><b>IV.6 – IV.50</b><h3>Someśvara</h3>45 verses · 45 passages →</a></div><p>Choose a verse number to read its original Sanskrit commentary alongside the English explanation. The register separates commentary readings, calculations, historical evidence and open questions. <a href="#commentary-index">Browse all 121 verses →</a> · <a href="#commentary-issues">Review all 22 variants and questions →</a> · <a href="#commentary-phases">Three eclipse phases →</a> · <a href="#commentary-sky">Planetary backtracking →</a> · <a href="#commentary-drift">Accumulated errors →</a> · <a href="#commentary-pata">Pāta and vikṣepa →</a> · <a href="#commentary-intersection">Sun–Moon–pāta intersections →</a></p>`,
  'commentary-index':'<p>Use a verse number, subject or Sanskrit term to locate a passage. The 121 entries span 120 source ranges because II.32–33 share one explanation.</p>',
  bhaskara:`<p>From the opening invocation through the illumination of the spheres. Bhāskara I’s surviving exposition covers all of the first three chapters and the first five verses of Golapāda. <a href="#sources">Edition and attribution →</a></p>`,
  somesvara:`<p>Someśvara continues the composite edition from the description of the globe through the final verse. IV.50 preserves both closing texts. <a href="#sources">Edition and attribution →</a></p>`,
- 'commentary-combined':'','commentary-pata':'','commentary-drift':'','commentary-recent':'','commentary-history':'','commentary-sky':'',
+ 'commentary-intersection':'','commentary-combined':'','commentary-pata':'','commentary-drift':'','commentary-recent':'','commentary-history':'','commentary-sky':'',
  'commentary-phases':'',
  'commentary-issues':reviewIntro(),
  'commentary-epoch':'<p>Read the weekday argument alongside the historical comparison. The transmitted intervals and the external calendar test answer different questions. <a href="#commentary-sky">Compare the planetary search →</a></p>',
@@ -782,7 +831,8 @@ function showCommentPage(id,passage){
  studyFilterPage=id
  $('commentHeading').innerHTML=`<b>Commentaries · Sanskrit sources</b><h2>${labels[id]}</h2>`
  $('commentKind').hidden=isIndex()
- $('commentIntro').innerHTML=introCopy[id]+(id==='commentary-combined'?combinedPanel():id==='commentary-pata'?pataPanel():id==='commentary-drift'?driftPanel():id==='commentary-recent'?recentPanel():id==='commentary-history'?historyPanel():id==='commentary-sky'?skyPanel():id==='commentary-phases'?phaseIntro():id==='commentary-epoch'?epochPanel():id==='commentary-checks'?numberPanel():'')
+ $('commentIntro').innerHTML=introCopy[id]+(id==='commentary-intersection'?intersectionPanel():id==='commentary-combined'?combinedPanel():id==='commentary-pata'?pataPanel():id==='commentary-drift'?driftPanel():id==='commentary-recent'?recentPanel():id==='commentary-history'?historyPanel():id==='commentary-sky'?skyPanel():id==='commentary-phases'?phaseIntro():id==='commentary-epoch'?epochPanel():id==='commentary-checks'?numberPanel():'')
+ if(id==='commentary-intersection')initIntersection()
  if(id==='commentary-combined')initCombined()
  if(id==='commentary-pata')initPata()
  if(id==='commentary-drift')initDrift()
@@ -807,7 +857,7 @@ for(const k of new Set(register.map(f=>f.kind)))$('commentKind').add(new Option(
 $('commentQuery').oninput=$('commentChapter').onchange=$('commentKind').onchange=renderIndex
 $('saveFindings').onclick=()=>{
  const refs=new Set(filteredEntries.flatMap(f=>f.refs||[f.verse]))
- save('commentaries',{edition:studySource,credit:'Danielle Feller after K. S. Shukla (1976), GRETIL',license:'https://creativecommons.org/licenses/by-nc-sa/4.0/',view:current,entries:filteredEntries,combined:current==='commentary-combined'?combinedAudit:undefined,pata:current==='commentary-pata'?pataAudit:undefined,drift:current==='commentary-drift'?accumulated:undefined,recent:current==='commentary-recent'?recent:undefined,history:current==='commentary-history'?historical:undefined,sky:current==='commentary-sky'?skyProof:undefined,backtrack:current==='commentary-epoch'?dayResult:undefined,
+ save('commentaries',{edition:studySource,credit:'Danielle Feller after K. S. Shukla (1976), GRETIL',license:'https://creativecommons.org/licenses/by-nc-sa/4.0/',view:current,entries:filteredEntries,intersection:current==='commentary-intersection'?intersectionAudit:undefined,combined:current==='commentary-combined'?combinedAudit:undefined,pata:current==='commentary-pata'?pataAudit:undefined,drift:current==='commentary-drift'?accumulated:undefined,recent:current==='commentary-recent'?recent:undefined,history:current==='commentary-history'?historical:undefined,sky:current==='commentary-sky'?skyProof:undefined,backtrack:current==='commentary-epoch'?dayResult:undefined,
  ranges:catalog.filter(r=>refs.has(r.id)).map(r=>({verse:r.id,author:writer(r),start:r.commentaryStart,end:bh[r.commentaryStart]?.[0]}))})
  log('commentary.export',{view:current,count:filteredEntries.length})
 }

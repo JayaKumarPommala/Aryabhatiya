@@ -1,0 +1,5597 @@
+{
+  "profile": "ABH_ROOT frozen; inverse constraints only",
+  "models": [
+    "inverse",
+    "linear"
+  ],
+  "phase_count": 49,
+  "case_count": 10,
+  "freeze": {
+    "canon.py": "adc28511915943d1f5e75ac0a21858ff375daefdfc6b012c6bb88b6f57b642db",
+    "aryabhatiya.py": "69ca4d508210a7d54db21ab1d58262efb2eca548bc9eb80ae678de9c5b053a04",
+    "gola.py": "cfab9c94f87772aed866d96ac8606daa7ad4a3b2c85b42295844435efcc4097e",
+    "native/canon.h": "8145e63f05269b4445010f00b4d2c7a99687dc85874e564b3d8bf279419c2f4f",
+    "native/arya.c": "719226ce8b2a45413ec014a080e8e22c1d11920ddd98504069633df76accdb27"
+  },
+  "counts": {
+    "inverse": {
+      "match": 39,
+      "miss": 4,
+      "extra": 2,
+      "type": 4
+    },
+    "linear": {
+      "match": 39,
+      "miss": 4,
+      "extra": 2,
+      "type": 4
+    }
+  },
+  "no_observer": true,
+  "common_shift_constraints": {
+    "inverse": {
+      "ten_cases": [
+        [
+          -10.479412966896039,
+          -9.725091785626814
+        ]
+      ],
+      "all_phases": [
+        [
+          -9.732760600954197,
+          -9.725091785626814
+        ]
+      ]
+    },
+    "linear": {
+      "ten_cases": [
+        [
+          -10.475533325355716,
+          -9.732848488851936
+        ]
+      ],
+      "all_phases": [
+        [
+          -9.746628163082185,
+          -9.732848488851936
+        ]
+      ]
+    }
+  },
+  "independent_node_closure_deg": 5.684341886080802e-14,
+  "node_crossing_closure_deg": 6.368338745232904e-09,
+  "cases": [
+    {
+      "k": 126803,
+      "body": "LE",
+      "day": 1872283.0250998354,
+      "phase_ut": "2025-03-14T01:33:17",
+      "nodes": {
+        "branch": "descending",
+        "branch_deg": 180,
+        "offset": -13.0252939988452,
+        "alignment_offset": -13.025294003683598,
+        "node_exact_error": 0.0,
+        "phase_residual_deg": 4.838398126594257e-09,
+        "lunar_crossing": {
+          "day": 1872284.0738963573,
+          "ut": "2025-03-15T02:43:33",
+          "hours_from_phase": 25.171116527169943,
+          "residual_deg": 4.3314685171935707e-10,
+          "syzygy_residual_deg": 11.92241938413116,
+          "moon_minus_node": -179.99999999956685,
+          "alignment_minus_node": 168.077580616302
+        },
+        "solar_axis_crossing": {
+          "day": 1872295.4566868544,
+          "ut": "2025-03-26T11:54:46",
+          "hours_from_phase": 298.35808845609426,
+          "residual_deg": 2.8131807994213887e-10,
+          "syzygy_residual_deg": 142.8161056574449,
+          "moon_minus_node": -37.18389434227373,
+          "alignment_minus_node": -179.99999999971868
+        }
+      },
+      "models": {
+        "inverse": {
+          "at_phase": {
+            "day": 1872283.0250998354,
+            "sun": 329.51526767943875,
+            "moon": 149.51526768427715,
+            "node": 342.54056168312235,
+            "elongation": -179.9999999951616,
+            "arg": 166.9747060011548,
+            "beta": 1.013224259937389,
+            "sun_distance": 453719.4378246725,
+            "moon_distance": 36432.58408674585,
+            "distance_ratio": 12.45367160189264,
+            "centre_angular_gap": 9.118590094344832,
+            "centre_angular_inner": 38.843904044666125,
+            "centre_disc_kind": "none",
+            "cone_kind": "none",
+            "axis_x": 36426.88750207578,
+            "axis_offset": 644.243858272665,
+            "apex": 141787.32432021017,
+            "apex_from_target_plane": 105360.43681813439,
+            "signed_umbra_radius": 390.121116924386,
+            "central_axis_gap": 486.74385827266497,
+            "gaps": {
+              "outer": 96.62099932937659,
+              "inner": 411.6209993293766
+            },
+            "target_radius": 157.5,
+            "occulter_radius": 525.0,
+            "cone_slope": 0.00370272873486454
+          },
+          "refined": {
+            "kind": "none",
+            "minima": {
+              "outer": {
+                "gap": 94.45789398977442,
+                "day": 1872283.0323208137,
+                "ut": "2025-03-14T01:43:41",
+                "axis_offset": 642.0698054004445,
+                "latitude": 1.00633000074994,
+                "arg": 167.06496488046082
+              },
+              "inner": {
+                "gap": 409.45789398977445,
+                "day": 1872283.0323208137,
+                "ut": "2025-03-14T01:43:41",
+                "axis_offset": 642.0698054004445,
+                "latitude": 1.00633000074994,
+                "arg": 167.06496488046082
+              }
+            }
+          },
+          "bands": {
+            "intervals": [
+              {
+                "kind": "total",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 21.948241489590146,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 4.665426000154562
+              },
+              {
+                "kind": "partial",
+                "beta_min_arcmin": 21.948241489590146,
+                "beta_max_arcmin": 51.674545155256055,
+                "arg_min_deg": 4.665426000154562,
+                "arg_max_deg": 11.038462314663159
+              },
+              {
+                "kind": "none",
+                "beta_min_arcmin": 51.674545155256055,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 11.038462314663159,
+                "arg_max_deg": 90.0
+              }
+            ],
+            "roots": [
+              {
+                "beta_arcmin": 51.674545155256055,
+                "boundary": "outer",
+                "gap": -6.576328814844601e-09
+              },
+              {
+                "beta_arcmin": 21.948241489590146,
+                "boundary": "inner",
+                "gap": -4.577015033646603e-08
+              }
+            ],
+            "central_kind": "total",
+            "max_latitude_kind": "none"
+          }
+        },
+        "linear": {
+          "at_phase": {
+            "day": 1872283.0250998354,
+            "sun": 329.51526767943875,
+            "moon": 149.51526768427715,
+            "node": 342.54056168312235,
+            "elongation": -179.9999999951616,
+            "arg": 166.9747060011548,
+            "beta": 1.0139753527913085,
+            "sun_distance": 453719.4378246725,
+            "moon_distance": 36432.58408674585,
+            "distance_ratio": 12.45367160189264,
+            "centre_angular_gap": 9.163655665579988,
+            "centre_angular_inner": 38.88896961590128,
+            "centre_disc_kind": "none",
+            "cone_kind": "none",
+            "axis_x": 36426.87905352523,
+            "axis_offset": 644.7213798624474,
+            "apex": 141787.32432021017,
+            "apex_from_target_plane": 105360.44526668495,
+            "signed_umbra_radius": 390.1211482070769,
+            "central_axis_gap": 487.2213798624474,
+            "gaps": {
+              "outer": 97.09848636325796,
+              "inner": 412.098486363258
+            },
+            "target_radius": 157.5,
+            "occulter_radius": 525.0,
+            "cone_slope": 0.00370272873486454
+          },
+          "refined": {
+            "kind": "none",
+            "minima": {
+              "outer": {
+                "gap": 94.9305769776766,
+                "day": 1872283.032331462,
+                "ut": "2025-03-14T01:43:41",
+                "axis_offset": 642.5425063204792,
+                "latitude": 1.0070658089367361,
+                "arg": 167.06509797897832
+              },
+              "inner": {
+                "gap": 409.93057697767654,
+                "day": 1872283.032331462,
+                "ut": "2025-03-14T01:43:41",
+                "axis_offset": 642.5425063204792,
+                "latitude": 1.0070658089367361,
+                "arg": 167.06509797897832
+              }
+            }
+          },
+          "bands": {
+            "intervals": [
+              {
+                "kind": "total",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 21.948241489590146,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 4.661957728249686
+              },
+              {
+                "kind": "partial",
+                "beta_min_arcmin": 21.948241489590146,
+                "beta_max_arcmin": 51.674545155256055,
+                "arg_min_deg": 4.661957728249686,
+                "arg_max_deg": 11.030223113348994
+              },
+              {
+                "kind": "none",
+                "beta_min_arcmin": 51.674545155256055,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 11.030223113348994,
+                "arg_max_deg": 90.0
+              }
+            ],
+            "roots": [
+              {
+                "beta_arcmin": 51.674545155256055,
+                "boundary": "outer",
+                "gap": -6.576328814844601e-09
+              },
+              {
+                "beta_arcmin": 21.948241489590146,
+                "boundary": "inner",
+                "gap": -4.577015033646603e-08
+              }
+            ],
+            "central_kind": "total",
+            "max_latitude_kind": "none"
+          }
+        }
+      },
+      "id": "LE09706",
+      "date": "2025-03-14",
+      "expected": "total",
+      "native_prior": "none",
+      "reference_phase": "2025-03-14T06:55:00",
+      "phase_error_minutes": -321.7229039222002,
+      "reverse": {
+        "inverse": {
+          "feasible": true,
+          "abs_arc_limit_deg": 4.665426000154562,
+          "change_abs_arc_deg": -8.359867998690639,
+          "limiting_node_shift_deg": -8.359867998690639,
+          "same_branch_offset_deg": -13.0252939988452,
+          "interval": {
+            "kind": "total",
+            "beta_min_arcmin": 0.0,
+            "beta_max_arcmin": 21.948241489590146,
+            "arg_min_deg": 0.0,
+            "arg_max_deg": 4.665426000154562
+          },
+          "allowed_shifts_deg": [
+            [
+              -17.69071999899976,
+              -8.359867998690639
+            ]
+          ]
+        },
+        "linear": {
+          "feasible": true,
+          "abs_arc_limit_deg": 4.661957728249686,
+          "change_abs_arc_deg": -8.363336270595514,
+          "limiting_node_shift_deg": -8.363336270595514,
+          "same_branch_offset_deg": -13.0252939988452,
+          "interval": {
+            "kind": "total",
+            "beta_min_arcmin": 0.0,
+            "beta_max_arcmin": 21.948241489590146,
+            "arg_min_deg": 0.0,
+            "arg_max_deg": 4.661957728249686
+          },
+          "allowed_shifts_deg": [
+            [
+              -17.687251727094885,
+              -8.363336270595514
+            ]
+          ]
+        }
+      },
+      "reference_clock_inverse": {
+        "inverse": {
+          "day": 1872283.2485185186,
+          "ut": "2025-03-14T06:55:00",
+          "native_phase_residual_deg": 2.55750451441628,
+          "actual_manda_deg": 3.7672654057297734,
+          "required_manda_deg": 1.2097608913134934,
+          "required_minus_actual_deg": -2.55750451441628,
+          "manda_limit_deg": 5.019391741071429,
+          "node": 342.528724495328,
+          "target_longitude": 149.7383691000959,
+          "native_node_offset_deg": -12.790355395232098,
+          "forced_beta_arcmin": 59.716734299302914,
+          "native_distance_constraint": {
+            "moon_distance": 36569.689517807485,
+            "kind": "none",
+            "gaps": {
+              "outer": 88.0813648600558,
+              "inner": 403.0813648600558
+            },
+            "required": {
+              "feasible": true,
+              "abs_arc_limit_deg": 4.638099690341451,
+              "change_abs_arc_deg": -8.152255704890646,
+              "limiting_node_shift_deg": -8.152255704890646,
+              "same_branch_offset_deg": -12.790355395232098,
+              "interval": {
+                "kind": "total",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 21.820146007812582,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 4.638099690341451
+              },
+              "allowed_shifts_deg": [
+                [
+                  -17.42845508557355,
+                  -8.152255704890646
+                ]
+              ]
+            }
+          },
+          "candidates": [
+            {
+              "anomaly_deg": 346.03509716657345,
+              "required_apsis_deg": 162.49351104220895,
+              "frozen_apsis_deg": 197.2351444524535,
+              "apsis_difference_deg": -34.74163341024456,
+              "karna": 3756.5116353789094,
+              "closure_deg": 0.0,
+              "moon_distance": 37562.261621905825,
+              "kind": "none",
+              "gaps": {
+                "outer": 108.99633585657915,
+                "inner": 423.9963358565792
+              },
+              "required": {
+                "feasible": true,
+                "abs_arc_limit_deg": 4.443346505061686,
+                "change_abs_arc_deg": -8.347008890170411,
+                "limiting_node_shift_deg": -8.347008890170411,
+                "same_branch_offset_deg": -12.790355395232098,
+                "interval": {
+                  "kind": "total",
+                  "beta_min_arcmin": 0.0,
+                  "beta_max_arcmin": 20.907216187915765,
+                  "arg_min_deg": 0.0,
+                  "arg_max_deg": 4.443346505061686
+                },
+                "allowed_shifts_deg": [
+                  [
+                    -17.233701900293784,
+                    -8.347008890170411
+                  ]
+                ]
+              }
+            },
+            {
+              "anomaly_deg": 193.96490283342655,
+              "required_apsis_deg": 314.5637053753559,
+              "frozen_apsis_deg": 197.2351444524535,
+              "apsis_difference_deg": 117.3285609229024,
+              "karna": 3168.3701458432897,
+              "closure_deg": 0.0,
+              "moon_distance": 31681.293680113202,
+              "kind": "partial",
+              "gaps": {
+                "outer": -14.924408466385046,
+                "inner": 300.07559153361495
+              },
+              "required": {
+                "feasible": true,
+                "abs_arc_limit_deg": 5.775312709426243,
+                "change_abs_arc_deg": -7.015042685805855,
+                "limiting_node_shift_deg": -7.015042685805855,
+                "same_branch_offset_deg": -12.790355395232098,
+                "interval": {
+                  "kind": "total",
+                  "beta_min_arcmin": 0.0,
+                  "beta_max_arcmin": 27.15097371779848,
+                  "arg_min_deg": 0.0,
+                  "arg_max_deg": 5.775312709426243
+                },
+                "allowed_shifts_deg": [
+                  [
+                    -18.56566810465834,
+                    -7.015042685805855
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "linear": {
+          "day": 1872283.2485185186,
+          "ut": "2025-03-14T06:55:00",
+          "native_phase_residual_deg": 2.55750451441628,
+          "actual_manda_deg": 3.7672654057297734,
+          "required_manda_deg": 1.2097608913134934,
+          "required_minus_actual_deg": -2.55750451441628,
+          "manda_limit_deg": 5.019391741071429,
+          "node": 342.528724495328,
+          "target_longitude": 149.7383691000959,
+          "native_node_offset_deg": -12.790355395232098,
+          "forced_beta_arcmin": 59.76100170797548,
+          "native_distance_constraint": {
+            "moon_distance": 36569.689517807485,
+            "kind": "none",
+            "gaps": {
+              "outer": 88.55216327815597,
+              "inner": 403.55216327815606
+            },
+            "required": {
+              "feasible": true,
+              "abs_arc_limit_deg": 4.634651660147548,
+              "change_abs_arc_deg": -8.15570373508455,
+              "limiting_node_shift_deg": -8.15570373508455,
+              "same_branch_offset_deg": -12.790355395232098,
+              "interval": {
+                "kind": "total",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 21.820146007812582,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 4.634651660147548
+              },
+              "allowed_shifts_deg": [
+                [
+                  -17.425007055379645,
+                  -8.15570373508455
+                ]
+              ]
+            }
+          },
+          "candidates": [
+            {
+              "anomaly_deg": 346.03509716657345,
+              "required_apsis_deg": 162.49351104220895,
+              "frozen_apsis_deg": 197.2351444524535,
+              "apsis_difference_deg": -34.74163341024456,
+              "karna": 3756.5116353789094,
+              "closure_deg": 0.0,
+              "moon_distance": 37562.261621905825,
+              "kind": "none",
+              "gaps": {
+                "outer": 109.47991265433285,
+                "inner": 424.47991265433285
+              },
+              "required": {
+                "feasible": true,
+                "abs_arc_limit_deg": 4.440042736486507,
+                "change_abs_arc_deg": -8.35031265874559,
+                "limiting_node_shift_deg": -8.35031265874559,
+                "same_branch_offset_deg": -12.790355395232098,
+                "interval": {
+                  "kind": "total",
+                  "beta_min_arcmin": 0.0,
+                  "beta_max_arcmin": 20.907216187915765,
+                  "arg_min_deg": 0.0,
+                  "arg_max_deg": 4.440042736486507
+                },
+                "allowed_shifts_deg": [
+                  [
+                    -17.230398131718605,
+                    -8.35031265874559
+                  ]
+                ]
+              }
+            },
+            {
+              "anomaly_deg": 193.96490283342655,
+              "required_apsis_deg": 314.5637053753559,
+              "frozen_apsis_deg": 197.2351444524535,
+              "apsis_difference_deg": 117.3285609229024,
+              "karna": 3168.3701458432897,
+              "closure_deg": 0.0,
+              "moon_distance": 31681.293680113202,
+              "kind": "partial",
+              "gaps": {
+                "outer": -14.516543287745634,
+                "inner": 300.4834567122544
+              },
+              "required": {
+                "feasible": true,
+                "abs_arc_limit_deg": 5.7710222992182025,
+                "change_abs_arc_deg": -7.019333096013895,
+                "limiting_node_shift_deg": -7.019333096013895,
+                "same_branch_offset_deg": -12.790355395232098,
+                "interval": {
+                  "kind": "total",
+                  "beta_min_arcmin": 0.0,
+                  "beta_max_arcmin": 27.15097371779848,
+                  "arg_min_deg": 0.0,
+                  "arg_max_deg": 5.7710222992182025
+                },
+                "allowed_shifts_deg": [
+                  [
+                    -18.5613776944503,
+                    -7.019333096013895
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "reference_geometry": {
+        "relative_reference_node": 3.438577789450676,
+        "relative_native_node": 12.790355395721804,
+        "relative_node_error": 9.351777606271128,
+        "reference_signed_beta_arcmin": 19.106835729041034,
+        "reference_elongation_deg": 179.9971340635168,
+        "reference_distance_ratio": 370.4339943293841
+      }
+    },
+    {
+      "k": 126804,
+      "body": "SE",
+      "day": 1872298.3383047038,
+      "phase_ut": "2025-03-29T09:04:18",
+      "nodes": {
+        "branch": "ascending",
+        "branch_deg": 0,
+        "offset": 3.005079038094493,
+        "alignment_offset": 3.005079043834087,
+        "node_exact_error": -5.684341886080802e-14,
+        "phase_residual_deg": -5.739593689213507e-09,
+        "lunar_crossing": {
+          "day": 1872298.1265499524,
+          "ut": "2025-03-29T03:59:22",
+          "hours_from_phase": -5.082114033401012,
+          "residual_deg": -2.1174173525650986e-10,
+          "syzygy_residual_deg": -2.7843884915539547,
+          "moon_minus_node": -2.1174173525650986e-10,
+          "alignment_minus_node": 2.784388491342213
+        },
+        "solar_axis_crossing": {
+          "day": 1872295.4566868544,
+          "ut": "2025-03-26T11:54:46",
+          "hours_from_phase": -69.15882838703692,
+          "residual_deg": 2.8137492336099967e-10,
+          "syzygy_residual_deg": -37.18389434255511,
+          "moon_minus_node": -37.18389434227373,
+          "alignment_minus_node": 2.8137492336099967e-10
+        }
+      },
+      "models": {
+        "inverse": {
+          "at_phase": {
+            "day": 1872298.3383047038,
+            "sun": 344.73431519633635,
+            "moon": 344.73431519059676,
+            "node": 341.72923615250227,
+            "elongation": -5.739593689213507e-09,
+            "arg": 3.005079038094493,
+            "beta": 0.23582615604359927,
+            "sun_distance": 458096.96374233504,
+            "moon_distance": 32010.61829512106,
+            "distance_ratio": 14.310781488783565,
+            "centre_angular_gap": -19.314663600684206,
+            "centre_angular_inner": 13.782215881206241,
+            "centre_disc_kind": "partial",
+            "cone_kind": "total",
+            "axis_x": 32010.304878936946,
+            "axis_offset": 141.65166234392115,
+            "apex": 32775.8951509847,
+            "apex_from_target_plane": 765.590272047757,
+            "signed_umbra_radius": 3.678937441435494,
+            "penumbral_radius": 334.9858414137283,
+            "central_axis_gap": -383.34833765607885,
+            "sun_moon_distance": 426086.63696280116,
+            "gaps": {
+              "penumbra": -525.0,
+              "umbra": -387.0288680679566,
+              "antumbra": 253.58439369085409
+            },
+            "target_radius": 525.0,
+            "occulter_radius": 157.5,
+            "cone_slope": 0.004805360746806884
+          },
+          "refined": {
+            "kind": "total",
+            "minima": {
+              "penumbra": {
+                "gap": -525.0,
+                "day": 1872298.375106073,
+                "ut": "2025-03-29T09:57:17",
+                "axis_offset": 334.9164893600963,
+                "latitude": 0.2768353728473169,
+                "arg": 3.5276501551114734
+              },
+              "umbra": {
+                "gap": -387.52965654811226,
+                "day": 1872298.3368042875,
+                "ut": "2025-03-29T09:02:08",
+                "axis_offset": 141.1484428023436,
+                "latitude": 0.2341541829804548,
+                "arg": 2.9837734658517547
+              },
+              "antumbra": {
+                "gap": 252.31586851777604,
+                "day": 1872298.3327152347,
+                "ut": "2025-03-29T08:56:15",
+                "axis_offset": 144.82059601454398,
+                "latitude": 0.22959759021884285,
+                "arg": 2.9257098412616074
+              }
+            }
+          },
+          "bands": {
+            "intervals": [
+              {
+                "kind": "total",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 52.81476503179874,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 11.284358414866166
+              },
+              {
+                "kind": "partial",
+                "beta_min_arcmin": 52.81476503179874,
+                "beta_max_arcmin": 85.90884614561219,
+                "arg_min_deg": 11.284358414866166,
+                "arg_max_deg": 18.570643179828387
+              },
+              {
+                "kind": "none",
+                "beta_min_arcmin": 85.90884614561219,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 18.570643179828387,
+                "arg_max_deg": 90.0
+              }
+            ],
+            "roots": [
+              {
+                "beta_arcmin": 85.90884614561219,
+                "boundary": "penumbra",
+                "gap": -1.2296652585064294e-07
+              },
+              {
+                "beta_arcmin": 52.81476503179874,
+                "boundary": "umbra",
+                "gap": 2.014871824940201e-09
+              }
+            ],
+            "central_kind": "total",
+            "max_latitude_kind": "none"
+          }
+        },
+        "linear": {
+          "at_phase": {
+            "day": 1872298.3383047038,
+            "sun": 344.73431519633635,
+            "moon": 344.73431519059676,
+            "node": 341.72923615250227,
+            "elongation": -5.739593689213507e-09,
+            "arg": 3.005079038094493,
+            "beta": 0.23600097157810157,
+            "sun_distance": 458096.96374233504,
+            "moon_distance": 32010.61829512106,
+            "distance_ratio": 14.310781488783565,
+            "centre_angular_gap": -19.304174668614067,
+            "centre_angular_inner": 13.792704813276378,
+            "centre_disc_kind": "partial",
+            "cone_kind": "total",
+            "axis_x": 32010.30441410124,
+            "axis_offset": 141.75666654518454,
+            "apex": 32775.89518424274,
+            "apex_from_target_plane": 765.5907701415017,
+            "signed_umbra_radius": 3.6789398312225785,
+            "penumbral_radius": 334.98583865628166,
+            "central_axis_gap": -383.24333345481546,
+            "sun_moon_distance": 426086.6373951557,
+            "gaps": {
+              "penumbra": -525.0,
+              "umbra": -386.92386746878026,
+              "antumbra": 253.60399423317904
+            },
+            "target_radius": 525.0,
+            "occulter_radius": 157.5,
+            "cone_slope": 0.004805360741930835
+          },
+          "refined": {
+            "kind": "total",
+            "minima": {
+              "penumbra": {
+                "gap": -525.0,
+                "day": 1872298.375097563,
+                "ut": "2025-03-29T09:57:16",
+                "axis_offset": 334.91650023886643,
+                "latitude": 0.27703109808410603,
+                "arg": 3.5275293156042835
+              },
+              "umbra": {
+                "gap": -387.4257682581248,
+                "day": 1872298.336802072,
+                "ut": "2025-03-29T09:02:08",
+                "axis_offset": 141.2523310679411,
+                "latitude": 0.234325288319372,
+                "arg": 2.9837420046000034
+              },
+              "antumbra": {
+                "gap": 252.33447836335677,
+                "day": 1872298.332713026,
+                "ut": "2025-03-29T08:56:14",
+                "axis_offset": 144.92187940746396,
+                "latitude": 0.22976532559115667,
+                "arg": 2.9256784791940618
+              }
+            }
+          },
+          "bands": {
+            "intervals": [
+              {
+                "kind": "total",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 52.81476503179874,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 11.275822056020047
+              },
+              {
+                "kind": "partial",
+                "beta_min_arcmin": 52.81476503179874,
+                "beta_max_arcmin": 85.90884614561219,
+                "arg_min_deg": 11.275822056020047,
+                "arg_max_deg": 18.556499550944103
+              },
+              {
+                "kind": "none",
+                "beta_min_arcmin": 85.90884614561219,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 18.556499550944103,
+                "arg_max_deg": 90.0
+              }
+            ],
+            "roots": [
+              {
+                "beta_arcmin": 85.90884614561219,
+                "boundary": "penumbra",
+                "gap": -1.2296652585064294e-07
+              },
+              {
+                "beta_arcmin": 52.81476503179874,
+                "boundary": "umbra",
+                "gap": 2.014871824940201e-09
+              }
+            ],
+            "central_kind": "total",
+            "max_latitude_kind": "none"
+          }
+        }
+      },
+      "id": "SE09563",
+      "date": "2025-03-29",
+      "expected": "partial",
+      "native_prior": "total",
+      "reference_phase": "2025-03-29T10:58:00",
+      "phase_error_minutes": -113.70789293199778,
+      "reverse": {
+        "inverse": {
+          "feasible": true,
+          "abs_arc_limit_deg": 11.284358414866166,
+          "change_abs_arc_deg": 8.279279376771672,
+          "limiting_node_shift_deg": -8.279279376771672,
+          "same_branch_offset_deg": 3.005079038094493,
+          "interval": {
+            "kind": "partial",
+            "beta_min_arcmin": 52.81476503179874,
+            "beta_max_arcmin": 85.90884614561219,
+            "arg_min_deg": 11.284358414866166,
+            "arg_max_deg": 18.570643179828387
+          },
+          "allowed_shifts_deg": [
+            [
+              -15.565564141733894,
+              -8.279279376771672
+            ],
+            [
+              14.289437452960659,
+              21.57572221792288
+            ]
+          ]
+        },
+        "linear": {
+          "feasible": true,
+          "abs_arc_limit_deg": 11.275822056020047,
+          "change_abs_arc_deg": 8.270743017925554,
+          "limiting_node_shift_deg": -8.270743017925554,
+          "same_branch_offset_deg": 3.005079038094493,
+          "interval": {
+            "kind": "partial",
+            "beta_min_arcmin": 52.81476503179874,
+            "beta_max_arcmin": 85.90884614561219,
+            "arg_min_deg": 11.275822056020047,
+            "arg_max_deg": 18.556499550944103
+          },
+          "allowed_shifts_deg": [
+            [
+              -15.55142051284961,
+              -8.270743017925554
+            ],
+            [
+              14.28090109411454,
+              21.561578589038596
+            ]
+          ]
+        }
+      },
+      "reference_clock_inverse": {
+        "inverse": {
+          "day": 1872298.4172685184,
+          "ut": "2025-03-29T10:58:00",
+          "native_phase_residual_deg": 1.0389723032285474,
+          "actual_manda_deg": -2.546041547644279,
+          "required_manda_deg": -3.5850138508728264,
+          "required_minus_actual_deg": -1.0389723032285474,
+          "manda_limit_deg": 5.019391741071429,
+          "node": 341.72505248492394,
+          "target_longitude": 344.8124275232626,
+          "native_node_offset_deg": 3.0873750383386778,
+          "forced_beta_arcmin": 14.537064316645292,
+          "native_distance_constraint": {
+            "moon_distance": 31993.506602141635,
+            "kind": "total",
+            "gaps": {
+              "penumbra": -525.0,
+              "umbra": -383.3318026139053,
+              "antumbra": 274.37179224080046
+            },
+            "required": {
+              "feasible": true,
+              "abs_arc_limit_deg": 11.293166894164237,
+              "change_abs_arc_deg": 8.20579185582556,
+              "limiting_node_shift_deg": -8.20579185582556,
+              "same_branch_offset_deg": 3.0873750383386778,
+              "interval": {
+                "kind": "partial",
+                "beta_min_arcmin": 52.855134205310605,
+                "beta_max_arcmin": 85.94734501268249,
+                "arg_min_deg": 11.293166894164237,
+                "arg_max_deg": 18.579199847880584
+              },
+              "allowed_shifts_deg": [
+                [
+                  -15.491824809541907,
+                  -8.20579185582556
+                ],
+                [
+                  14.380541932502915,
+                  21.666574886219262
+                ]
+              ]
+            }
+          },
+          "candidates": [
+            {
+              "anomaly_deg": 45.66465613702308,
+              "required_apsis_deg": 302.73278523711235,
+              "frozen_apsis_deg": 198.92473969694564,
+              "apsis_difference_deg": 103.80804554016675,
+              "karna": 3668.448948328132,
+              "closure_deg": 0.0,
+              "moon_distance": 36681.7016739541,
+              "kind": "annular",
+              "gaps": {
+                "penumbra": -525.0,
+                "umbra": 3741.0699489624903,
+                "antumbra": -377.0967190672483
+              },
+              "required": {
+                "feasible": true,
+                "abs_arc_limit_deg": 10.042762695704205,
+                "change_abs_arc_deg": 6.955387657365527,
+                "limiting_node_shift_deg": -6.955387657365527,
+                "same_branch_offset_deg": 3.0873750383386778,
+                "interval": {
+                  "kind": "partial",
+                  "beta_min_arcmin": 47.048752942937426,
+                  "beta_max_arcmin": 76.57266187306959,
+                  "arg_min_deg": 10.042762695704205,
+                  "arg_max_deg": 16.495604723542844
+                },
+                "allowed_shifts_deg": [
+                  [
+                    -13.408229685204166,
+                    -6.955387657365527
+                  ],
+                  [
+                    13.130137734042883,
+                    19.58297976188152
+                  ]
+                ]
+              }
+            },
+            {
+              "anomaly_deg": 134.3353438629769,
+              "required_apsis_deg": 214.06209751115853,
+              "frozen_apsis_deg": 198.92473969694564,
+              "apsis_difference_deg": 15.13735781421289,
+              "karna": 3244.8677396680273,
+              "closure_deg": 0.0,
+              "moon_distance": 32446.211484607444,
+              "kind": "both",
+              "gaps": {
+                "penumbra": -525.0,
+                "umbra": -378.77597536706685,
+                "antumbra": -191.9690530005912
+              },
+              "required": {
+                "feasible": true,
+                "abs_arc_limit_deg": 11.07228867017944,
+                "change_abs_arc_deg": 7.984913631840762,
+                "limiting_node_shift_deg": -7.984913631840762,
+                "same_branch_offset_deg": 3.0873750383386778,
+                "interval": {
+                  "kind": "partial",
+                  "beta_min_arcmin": 51.83169464988168,
+                  "beta_max_arcmin": 84.92390530009288,
+                  "arg_min_deg": 11.07228867017944,
+                  "arg_max_deg": 18.351732533684682
+                },
+                "allowed_shifts_deg": [
+                  [
+                    -15.264357495346005,
+                    -7.984913631840762
+                  ],
+                  [
+                    14.159663708518117,
+                    21.43910757202336
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "linear": {
+          "day": 1872298.4172685184,
+          "ut": "2025-03-29T10:58:00",
+          "native_phase_residual_deg": 1.0389723032285474,
+          "actual_manda_deg": -2.546041547644279,
+          "required_manda_deg": -3.5850138508728264,
+          "required_minus_actual_deg": -1.0389723032285474,
+          "manda_limit_deg": 5.019391741071429,
+          "node": 341.72505248492394,
+          "target_longitude": 344.8124275232626,
+          "native_node_offset_deg": 3.0873750383386778,
+          "forced_beta_arcmin": 14.547840494789583,
+          "native_distance_constraint": {
+            "moon_distance": 31993.506602141635,
+            "kind": "total",
+            "gaps": {
+              "penumbra": -525.0,
+              "umbra": -383.2239890898346,
+              "antumbra": 274.39193338761606
+            },
+            "required": {
+              "feasible": true,
+              "abs_arc_limit_deg": 11.284624010518638,
+              "change_abs_arc_deg": 8.19724897217996,
+              "limiting_node_shift_deg": -8.19724897217996,
+              "same_branch_offset_deg": 3.0873750383386778,
+              "interval": {
+                "kind": "partial",
+                "beta_min_arcmin": 52.855134205310605,
+                "beta_max_arcmin": 85.94734501268249,
+                "arg_min_deg": 11.284624010518638,
+                "arg_max_deg": 18.56504988072367
+              },
+              "allowed_shifts_deg": [
+                [
+                  -15.477674842384992,
+                  -8.19724897217996
+                ],
+                [
+                  14.371999048857315,
+                  21.652424919062348
+                ]
+              ]
+            }
+          },
+          "candidates": [
+            {
+              "anomaly_deg": 45.66465613702308,
+              "required_apsis_deg": 302.73278523711235,
+              "frozen_apsis_deg": 198.92473969694564,
+              "apsis_difference_deg": 103.80804554016675,
+              "karna": 3668.448948328132,
+              "closure_deg": 0.0,
+              "moon_distance": 36681.7016739541,
+              "kind": "annular",
+              "gaps": {
+                "penumbra": -525.0,
+                "umbra": 3741.0742760723797,
+                "antumbra": -376.9717260545981
+              },
+              "required": {
+                "feasible": true,
+                "abs_arc_limit_deg": 10.035261049663344,
+                "change_abs_arc_deg": 6.947886011324666,
+                "limiting_node_shift_deg": -6.947886011324666,
+                "same_branch_offset_deg": 3.0873750383386778,
+                "interval": {
+                  "kind": "partial",
+                  "beta_min_arcmin": 47.048752942937426,
+                  "beta_max_arcmin": 76.57266187306959,
+                  "arg_min_deg": 10.035261049663344,
+                  "arg_max_deg": 16.482998160181737
+                },
+                "allowed_shifts_deg": [
+                  [
+                    -13.395623121843059,
+                    -6.947886011324666
+                  ],
+                  [
+                    13.122636088002022,
+                    19.570373198520414
+                  ]
+                ]
+              }
+            },
+            {
+              "anomaly_deg": 134.3353438629769,
+              "required_apsis_deg": 214.06209751115853,
+              "frozen_apsis_deg": 198.92473969694564,
+              "apsis_difference_deg": 15.13735781421289,
+              "karna": 3244.8677396680273,
+              "closure_deg": 0.0,
+              "moon_distance": 32446.211484607444,
+              "kind": "both",
+              "gaps": {
+                "penumbra": -525.0,
+                "umbra": -378.6665200253721,
+                "antumbra": -191.9200272694182
+              },
+              "required": {
+                "feasible": true,
+                "abs_arc_limit_deg": 11.064024412305633,
+                "change_abs_arc_deg": 7.976649373966955,
+                "limiting_node_shift_deg": -7.976649373966955,
+                "same_branch_offset_deg": 3.0873750383386778,
+                "interval": {
+                  "kind": "partial",
+                  "beta_min_arcmin": 51.83169464988168,
+                  "beta_max_arcmin": 84.92390530009288,
+                  "arg_min_deg": 11.064024412305633,
+                  "arg_max_deg": 18.337751060834584
+                },
+                "allowed_shifts_deg": [
+                  [
+                    -15.250376022495907,
+                    -7.976649373966955
+                  ],
+                  [
+                    14.15139945064431,
+                    21.425126099173262
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "reference_geometry": {
+        "relative_reference_node": -11.58226371678677,
+        "relative_native_node": -3.0873750383386778,
+        "relative_node_error": 8.494888678448092,
+        "reference_signed_beta_arcmin": 63.76540285993423,
+        "reference_elongation_deg": -0.0038492491029842313,
+        "reference_distance_ratio": 416.441881766942
+      }
+    },
+    {
+      "k": 126815,
+      "body": "LE",
+      "day": 1872460.5975695327,
+      "phase_ut": "2025-09-07T15:17:38",
+      "nodes": {
+        "branch": "ascending",
+        "branch_deg": 0,
+        "offset": -12.55262426941863,
+        "alignment_offset": -12.552624267947408,
+        "node_exact_error": 0.0,
+        "phase_residual_deg": -1.4712497886648634e-09,
+        "lunar_crossing": {
+          "day": 1872461.5137388026,
+          "ut": "2025-09-08T13:16:55",
+          "hours_from_phase": 21.988062478601933,
+          "residual_deg": 1.226680979016237e-09,
+          "syzygy_residual_deg": 11.615100833622279,
+          "moon_minus_node": 1.226680979016237e-09,
+          "alignment_minus_node": -11.61510083239557
+        },
+        "solar_axis_crossing": {
+          "day": 1872472.827864943,
+          "ut": "2025-09-19T20:49:16",
+          "hours_from_phase": 293.5270898491144,
+          "residual_deg": 1.014086592476815e-10,
+          "syzygy_residual_deg": 159.02325053234932,
+          "moon_minus_node": 159.0232505324508,
+          "alignment_minus_node": 1.014086592476815e-10
+        }
+      },
+      "models": {
+        "inverse": {
+          "at_phase": {
+            "day": 1872460.5975695327,
+            "sun": 140.57977763162742,
+            "moon": 320.5797776301562,
+            "node": 333.1324018995748,
+            "elongation": 179.99999999852878,
+            "arg": -12.55262426941863,
+            "beta": -0.9771202483455796,
+            "sun_distance": 467262.99455364724,
+            "moon_distance": 33565.51564744842,
+            "distance_ratio": 13.920924065683693,
+            "centre_angular_gap": 1.0820983957396848,
+            "centre_angular_inner": 33.346461957880436,
+            "centre_disc_kind": "none",
+            "cone_kind": "none",
+            "axis_x": 33560.634706390374,
+            "axis_offset": 572.397399828298,
+            "apex": 146019.68579801475,
+            "apex_from_target_plane": 112459.05109162437,
+            "signed_umbra_radius": 404.3359051242768,
+            "central_axis_gap": 414.89739982829803,
+            "gaps": {
+              "outer": 10.560408453987009,
+              "inner": 325.560408453987
+            },
+            "target_radius": 157.5,
+            "occulter_radius": 525.0,
+            "cone_slope": 0.003595405627198917
+          },
+          "refined": {
+            "kind": "none",
+            "minima": {
+              "outer": {
+                "gap": 8.561081421131917,
+                "day": 1872460.6040551611,
+                "ut": "2025-09-07T15:26:58",
+                "axis_offset": 570.4071879686329,
+                "latitude": -0.970402193874141,
+                "arg": -12.464672242779898
+              },
+              "inner": {
+                "gap": 323.5610814211319,
+                "day": 1872460.6040551611,
+                "ut": "2025-09-07T15:26:58",
+                "axis_offset": 570.4071879686329,
+                "latitude": -0.970402193874141,
+                "arg": -12.464672242779898
+              }
+            }
+          },
+          "bands": {
+            "intervals": [
+              {
+                "kind": "total",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 25.279348603799008,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 5.376043297192342
+              },
+              {
+                "kind": "partial",
+                "beta_min_arcmin": 25.279348603799008,
+                "beta_max_arcmin": 57.54540121124592,
+                "arg_min_deg": 5.376043297192342,
+                "arg_max_deg": 12.316574515131924
+              },
+              {
+                "kind": "none",
+                "beta_min_arcmin": 57.54540121124592,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 12.316574515131924,
+                "arg_max_deg": 90.0
+              }
+            ],
+            "roots": [
+              {
+                "beta_arcmin": 57.54540121124592,
+                "boundary": "outer",
+                "gap": -9.91848594367184e-08
+              },
+              {
+                "beta_arcmin": 25.279348603799008,
+                "boundary": "inner",
+                "gap": 3.215245669707656e-08
+              }
+            ],
+            "central_kind": "total",
+            "max_latitude_kind": "none"
+          }
+        },
+        "linear": {
+          "at_phase": {
+            "day": 1872460.5975695327,
+            "sun": 140.57977763162742,
+            "moon": 320.5797776301562,
+            "node": 333.1324018995748,
+            "elongation": 179.99999999852878,
+            "arg": -12.55262426941863,
+            "beta": -0.9778445776623665,
+            "sun_distance": 467262.99455364724,
+            "moon_distance": 33565.51564744842,
+            "distance_ratio": 13.920924065683693,
+            "centre_angular_gap": 1.125558154746905,
+            "centre_angular_inner": 33.389921716887656,
+            "centre_disc_kind": "none",
+            "cone_kind": "none",
+            "axis_x": 33560.627467499886,
+            "axis_offset": 572.8216710258112,
+            "apex": 146019.68579801475,
+            "apex_from_target_plane": 112459.05833051486,
+            "signed_umbra_radius": 404.3359311510244,
+            "central_axis_gap": 415.32167102581116,
+            "gaps": {
+              "outer": 10.984650882682843,
+              "inner": 325.9846508826828
+            },
+            "target_radius": 157.5,
+            "occulter_radius": 525.0,
+            "cone_slope": 0.003595405627198917
+          },
+          "refined": {
+            "kind": "none",
+            "minima": {
+              "outer": {
+                "gap": 8.980898055723259,
+                "day": 1872460.604064697,
+                "ut": "2025-09-07T15:26:59",
+                "axis_offset": 570.8270463864532,
+                "latitude": -0.9711116582956678,
+                "arg": -12.46454292701867
+              },
+              "inner": {
+                "gap": 323.98089805572323,
+                "day": 1872460.604064697,
+                "ut": "2025-09-07T15:26:59",
+                "axis_offset": 570.8270463864532,
+                "latitude": -0.9711116582956678,
+                "arg": -12.46454292701867
+              }
+            }
+          },
+          "bands": {
+            "intervals": [
+              {
+                "kind": "total",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 25.279348603799008,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 5.372048642104476
+              },
+              {
+                "kind": "partial",
+                "beta_min_arcmin": 25.279348603799008,
+                "beta_max_arcmin": 57.54540121124592,
+                "arg_min_deg": 5.372048642104476,
+                "arg_max_deg": 12.30727355176709
+              },
+              {
+                "kind": "none",
+                "beta_min_arcmin": 57.54540121124592,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 12.30727355176709,
+                "arg_max_deg": 90.0
+              }
+            ],
+            "roots": [
+              {
+                "beta_arcmin": 57.54540121124592,
+                "boundary": "outer",
+                "gap": -9.91848594367184e-08
+              },
+              {
+                "beta_arcmin": 25.279348603799008,
+                "boundary": "inner",
+                "gap": 3.215245669707656e-08
+              }
+            ],
+            "central_kind": "total",
+            "max_latitude_kind": "none"
+          }
+        }
+      },
+      "id": "LE09707",
+      "date": "2025-09-07",
+      "expected": "total",
+      "native_prior": "none",
+      "reference_phase": "2025-09-07T18:09:00",
+      "phase_error_minutes": -171.3665398210287,
+      "reverse": {
+        "inverse": {
+          "feasible": true,
+          "abs_arc_limit_deg": 5.376043297192342,
+          "change_abs_arc_deg": -7.176580972226287,
+          "limiting_node_shift_deg": -7.176580972226287,
+          "same_branch_offset_deg": -12.55262426941863,
+          "interval": {
+            "kind": "total",
+            "beta_min_arcmin": 0.0,
+            "beta_max_arcmin": 25.279348603799008,
+            "arg_min_deg": 0.0,
+            "arg_max_deg": 5.376043297192342
+          },
+          "allowed_shifts_deg": [
+            [
+              -17.928667566610972,
+              -7.176580972226287
+            ]
+          ]
+        },
+        "linear": {
+          "feasible": true,
+          "abs_arc_limit_deg": 5.372048642104476,
+          "change_abs_arc_deg": -7.180575627314154,
+          "limiting_node_shift_deg": -7.180575627314154,
+          "same_branch_offset_deg": -12.55262426941863,
+          "interval": {
+            "kind": "total",
+            "beta_min_arcmin": 0.0,
+            "beta_max_arcmin": 25.279348603799008,
+            "arg_min_deg": 0.0,
+            "arg_max_deg": 5.372048642104476
+          },
+          "allowed_shifts_deg": [
+            [
+              -17.924672911523103,
+              -7.180575627314154
+            ]
+          ]
+        }
+      },
+      "reference_clock_inverse": {
+        "inverse": {
+          "day": 1872460.7165740742,
+          "ut": "2025-09-07T18:09:00",
+          "native_phase_residual_deg": 1.4983826981575135,
+          "actual_manda_deg": -4.71705551198869,
+          "required_manda_deg": -6.215438210146203,
+          "required_minus_actual_deg": -1.4983826981575135,
+          "manda_limit_deg": 5.019391741071429,
+          "node": 333.1260967907721,
+          "target_longitude": 320.6952508342062,
+          "native_node_offset_deg": -12.430845956565918,
+          "forced_beta_arcmin": -58.06910609725385,
+          "native_distance_constraint": {
+            "moon_distance": 33482.00475384112,
+            "kind": "none",
+            "gaps": {
+              "outer": 3.4142130568737628,
+              "inner": 318.4142130568738
+            },
+            "required": {
+              "feasible": true,
+              "abs_arc_limit_deg": 5.395793332335938,
+              "change_abs_arc_deg": -7.03505262422998,
+              "limiting_node_shift_deg": -7.03505262422998,
+              "same_branch_offset_deg": -12.430845956565918,
+              "interval": {
+                "kind": "total",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 25.37192935415078,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 5.395793332335938
+              },
+              "allowed_shifts_deg": [
+                [
+                  -17.826639288901855,
+                  -7.03505262422998
+                ]
+              ]
+            }
+          },
+          "candidates": [],
+          "reason": "Required manda exceeds the frozen epicycle maximum"
+        },
+        "linear": {
+          "day": 1872460.7165740742,
+          "ut": "2025-09-07T18:09:00",
+          "native_phase_residual_deg": 1.4983826981575135,
+          "actual_manda_deg": -4.71705551198869,
+          "required_manda_deg": -6.215438210146203,
+          "required_minus_actual_deg": -1.4983826981575135,
+          "manda_limit_deg": 5.019391741071429,
+          "node": 333.1260967907721,
+          "target_longitude": 320.6952508342062,
+          "native_node_offset_deg": -12.430845956565918,
+          "forced_beta_arcmin": -58.11215213587301,
+          "native_distance_constraint": {
+            "moon_distance": 33482.00475384112,
+            "kind": "none",
+            "gaps": {
+              "outer": 3.8333727907377977,
+              "inner": 318.8333727907378
+            },
+            "required": {
+              "feasible": true,
+              "abs_arc_limit_deg": 5.3917840475924095,
+              "change_abs_arc_deg": -7.039061908973508,
+              "limiting_node_shift_deg": -7.039061908973508,
+              "same_branch_offset_deg": -12.430845956565918,
+              "interval": {
+                "kind": "total",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 25.37192935415078,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 5.3917840475924095
+              },
+              "allowed_shifts_deg": [
+                [
+                  -17.822630004158327,
+                  -7.039061908973508
+                ]
+              ]
+            }
+          },
+          "candidates": [],
+          "reason": "Required manda exceeds the frozen epicycle maximum"
+        }
+      },
+      "reference_geometry": {
+        "relative_reference_node": -177.0475831856196,
+        "relative_native_node": -167.56915404343408,
+        "relative_node_error": 9.478429142185519,
+        "reference_signed_beta_arcmin": -16.395895706019655,
+        "reference_elongation_deg": 179.99550103500138,
+        "reference_distance_ratio": 407.74458993184453
+      }
+    },
+    {
+      "k": 126816,
+      "body": "SE",
+      "day": 1872474.574422243,
+      "phase_ut": "2025-09-21T14:44:18",
+      "nodes": {
+        "branch": "descending",
+        "branch_deg": 180,
+        "offset": 1.799316111984183,
+        "alignment_offset": 1.7993161166053824,
+        "node_exact_error": 5.684341886080802e-14,
+        "phase_residual_deg": -4.62122784483654e-09,
+        "lunar_crossing": {
+          "day": 1872474.4341373811,
+          "ut": "2025-09-21T11:22:17",
+          "hours_from_phase": -3.3668366856873035,
+          "residual_deg": -2.5110011847573332e-09,
+          "syzygy_residual_deg": -1.6547936273964865,
+          "moon_minus_node": 179.999999997489,
+          "alignment_minus_node": -178.34520637511454
+        },
+        "solar_axis_crossing": {
+          "day": 1872472.827864943,
+          "ut": "2025-09-19T20:49:16",
+          "hours_from_phase": -41.917375199496746,
+          "residual_deg": 1.014086592476815e-10,
+          "syzygy_residual_deg": -20.976749467650677,
+          "moon_minus_node": 159.0232505324508,
+          "alignment_minus_node": -179.99999999989856
+        }
+      },
+      "models": {
+        "inverse": {
+          "at_phase": {
+            "day": 1872474.574422243,
+            "sun": 154.1911952099463,
+            "moon": 154.19119520532507,
+            "node": 332.3918790933409,
+            "elongation": -4.62122784483654e-09,
+            "arg": -178.20068388801582,
+            "beta": -0.14120287580376167,
+            "sun_distance": 463335.54462410393,
+            "moon_distance": 35596.32457887315,
+            "distance_ratio": 13.01638722833478,
+            "centre_angular_gap": -23.1009899429082,
+            "centre_angular_inner": 7.322656678258856,
+            "centre_disc_kind": "partial",
+            "cone_kind": "annular",
+            "axis_x": 35596.19774077303,
+            "axis_offset": 95.02591369485403,
+            "apex": 32903.02593375805,
+            "apex_from_target_plane": -2693.17180701498,
+            "signed_umbra_radius": -12.891658063876179,
+            "penumbral_radius": 354.1057593044725,
+            "central_axis_gap": -429.974086305146,
+            "sun_moon_distance": 427739.3371388547,
+            "gaps": {
+              "penumbra": -525.0,
+              "umbra": 2169.847733430198,
+              "antumbra": -442.8666853401615
+            },
+            "target_radius": 525.0,
+            "occulter_radius": 157.5,
+            "cone_slope": 0.004786793783559194
+          },
+          "refined": {
+            "kind": "annular",
+            "minima": {
+              "penumbra": {
+                "gap": -525.0,
+                "day": 1872474.574422243,
+                "ut": "2025-09-21T14:44:18",
+                "axis_offset": 95.02591369485403,
+                "latitude": -0.14120287580376167,
+                "arg": -178.20068388801582
+              },
+              "umbra": {
+                "gap": 2156.5194132814454,
+                "day": 1872474.5409465674,
+                "ut": "2025-09-21T13:56:06",
+                "axis_offset": 275.2213168639162,
+                "latitude": -0.10750813775796514,
+                "arg": -178.6300482668203
+              },
+              "antumbra": {
+                "gap": -443.20906144437265,
+                "day": 1872474.5734106838,
+                "ut": "2025-09-21T14:42:51",
+                "axis_offset": 94.67977402808012,
+                "latitude": -0.1401846969582186,
+                "arg": -178.21365830933152
+              }
+            }
+          },
+          "bands": {
+            "intervals": [
+              {
+                "kind": "annular",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 47.95714873995166,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 10.238294467871208
+              },
+              {
+                "kind": "partial",
+                "beta_min_arcmin": 47.95714873995166,
+                "beta_max_arcmin": 78.381494692876,
+                "arg_min_deg": 10.238294467871208,
+                "arg_max_deg": 16.89763167079669
+              },
+              {
+                "kind": "none",
+                "beta_min_arcmin": 78.381494692876,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 16.89763167079669,
+                "arg_max_deg": 90.0
+              }
+            ],
+            "roots": [
+              {
+                "beta_arcmin": 78.381494692876,
+                "boundary": "penumbra",
+                "gap": -4.396270014694892e-09
+              },
+              {
+                "beta_arcmin": 47.95714873995166,
+                "boundary": "antumbra",
+                "gap": -1.75186642081826e-07
+              }
+            ],
+            "central_kind": "annular",
+            "max_latitude_kind": "none"
+          }
+        },
+        "linear": {
+          "at_phase": {
+            "day": 1872474.574422243,
+            "sun": 154.1911952099463,
+            "moon": 154.19119520532507,
+            "node": 332.3918790933409,
+            "elongation": -4.62122784483654e-09,
+            "arg": -178.20068388801582,
+            "beta": -0.14130754806158505,
+            "sun_distance": 463335.54462410393,
+            "moon_distance": 35596.32457887315,
+            "distance_ratio": 13.01638722833478,
+            "centre_angular_gap": -23.094709607438794,
+            "centre_angular_inner": 7.328937013728259,
+            "centre_disc_kind": "partial",
+            "cone_kind": "annular",
+            "axis_x": 35596.197552655896,
+            "axis_offset": 95.09635525824552,
+            "apex": 32903.02594711688,
+            "apex_from_target_plane": -2693.1716055390134,
+            "signed_umbra_radius": -12.891657094218175,
+            "penumbral_radius": 354.1057581856363,
+            "central_axis_gap": -429.9036447417545,
+            "sun_moon_distance": 427739.33731251955,
+            "gaps": {
+              "penumbra": -525.0,
+              "umbra": 2169.8500169146687,
+              "antumbra": -442.79624361413613
+            },
+            "target_radius": 525.0,
+            "occulter_radius": 157.5,
+            "cone_slope": 0.004786793781615726
+          },
+          "refined": {
+            "kind": "annular",
+            "minima": {
+              "penumbra": {
+                "gap": -525.0,
+                "day": 1872474.574422243,
+                "ut": "2025-09-21T14:44:18",
+                "axis_offset": 95.09635525824552,
+                "latitude": -0.14130754806158505,
+                "arg": -178.20068388801582
+              },
+              "umbra": {
+                "gap": 2156.5207426869097,
+                "day": 1872474.5409455327,
+                "ut": "2025-09-21T13:56:06",
+                "axis_offset": 275.24312958202887,
+                "latitude": -0.10758679020625847,
+                "arg": -178.6300615380403
+              },
+              "antumbra": {
+                "gap": -443.13938171600523,
+                "day": 1872474.5734091918,
+                "ut": "2025-09-21T14:42:51",
+                "axis_offset": 94.74944805391604,
+                "latitude": -0.1402871115950109,
+                "arg": -178.2136774456902
+              }
+            }
+          },
+          "bands": {
+            "intervals": [
+              {
+                "kind": "annular",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 47.95714873995166,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 10.230647983480594
+              },
+              {
+                "kind": "partial",
+                "beta_min_arcmin": 47.95714873995166,
+                "beta_max_arcmin": 78.381494692876,
+                "arg_min_deg": 10.230647983480594,
+                "arg_max_deg": 16.88472730969688
+              },
+              {
+                "kind": "none",
+                "beta_min_arcmin": 78.381494692876,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 16.88472730969688,
+                "arg_max_deg": 90.0
+              }
+            ],
+            "roots": [
+              {
+                "beta_arcmin": 78.381494692876,
+                "boundary": "penumbra",
+                "gap": -4.396270014694892e-09
+              },
+              {
+                "beta_arcmin": 47.95714873995166,
+                "boundary": "antumbra",
+                "gap": -1.75186642081826e-07
+              }
+            ],
+            "central_kind": "annular",
+            "max_latitude_kind": "none"
+          }
+        }
+      },
+      "id": "SE09564",
+      "date": "2025-09-21",
+      "expected": "partial",
+      "native_prior": "annular",
+      "reference_phase": "2025-09-21T19:54:00",
+      "phase_error_minutes": -309.69863668084145,
+      "reverse": {
+        "inverse": {
+          "feasible": true,
+          "abs_arc_limit_deg": 10.238294467871208,
+          "change_abs_arc_deg": 8.438978355887025,
+          "limiting_node_shift_deg": -8.438978355887025,
+          "same_branch_offset_deg": 1.799316111984183,
+          "interval": {
+            "kind": "partial",
+            "beta_min_arcmin": 47.95714873995166,
+            "beta_max_arcmin": 78.381494692876,
+            "arg_min_deg": 10.238294467871208,
+            "arg_max_deg": 16.89763167079669
+          },
+          "allowed_shifts_deg": [
+            [
+              -15.098315558812509,
+              -8.438978355887025
+            ],
+            [
+              12.037610579855391,
+              18.696947782780875
+            ]
+          ]
+        },
+        "linear": {
+          "feasible": true,
+          "abs_arc_limit_deg": 10.230647983480594,
+          "change_abs_arc_deg": 8.431331871496411,
+          "limiting_node_shift_deg": -8.431331871496411,
+          "same_branch_offset_deg": 1.799316111984183,
+          "interval": {
+            "kind": "partial",
+            "beta_min_arcmin": 47.95714873995166,
+            "beta_max_arcmin": 78.381494692876,
+            "arg_min_deg": 10.230647983480594,
+            "arg_max_deg": 16.88472730969688
+          },
+          "allowed_shifts_deg": [
+            [
+              -15.085411197712698,
+              -8.431331871496411
+            ],
+            [
+              12.029964095464777,
+              18.684043421681064
+            ]
+          ]
+        }
+      },
+      "reference_clock_inverse": {
+        "inverse": {
+          "day": 1872474.7894907407,
+          "ut": "2025-09-21T19:54:00",
+          "native_phase_residual_deg": 2.5299914881725556,
+          "actual_manda_deg": 4.590923745344583,
+          "required_manda_deg": 2.060932257172027,
+          "required_minus_actual_deg": -2.5299914881725556,
+          "manda_limit_deg": 5.019391741071429,
+          "node": 332.3804843157936,
+          "target_longitude": 154.40136557318172,
+          "native_node_offset_deg": 2.0208812573881687,
+          "forced_beta_arcmin": -9.515423442291802,
+          "native_distance_constraint": {
+            "moon_distance": 35738.81488217585,
+            "kind": "annular",
+            "gaps": {
+              "penumbra": -525.0,
+              "umbra": 2324.9820246214126,
+              "antumbra": -431.44830274424635
+            },
+            "required": {
+              "feasible": true,
+              "abs_arc_limit_deg": 10.207937664826797,
+              "change_abs_arc_deg": 8.187056407438629,
+              "limiting_node_shift_deg": -8.187056407438629,
+              "same_branch_offset_deg": 2.0208812573881687,
+              "interval": {
+                "kind": "partial",
+                "beta_min_arcmin": 47.81611799087841,
+                "beta_max_arcmin": 78.11913473240566,
+                "arg_min_deg": 10.207937664826797,
+                "arg_max_deg": 16.839320160283066
+              },
+              "allowed_shifts_deg": [
+                [
+                  -14.818438902894897,
+                  -8.187056407438629
+                ],
+                [
+                  12.228818922214966,
+                  18.860201417671234
+                ]
+              ]
+            }
+          },
+          "candidates": [
+            {
+              "anomaly_deg": 335.7034629762394,
+              "required_apsis_deg": 176.6369703397703,
+              "frozen_apsis_deg": 218.5702390250341,
+              "apsis_difference_deg": -41.93326868526381,
+              "karna": 3736.952650764192,
+              "closure_deg": 0.0,
+              "moon_distance": 37366.686639457315,
+              "kind": "annular",
+              "gaps": {
+                "penumbra": -525.0,
+                "umbra": 4077.424221432547,
+                "antumbra": -434.61652843748885
+              },
+              "required": {
+                "feasible": true,
+                "abs_arc_limit_deg": 9.87643039720065,
+                "change_abs_arc_deg": 7.8555491398124815,
+                "limiting_node_shift_deg": -7.8555491398124815,
+                "same_branch_offset_deg": 2.0208812573881687,
+                "interval": {
+                  "kind": "partial",
+                  "beta_min_arcmin": 46.27601120795589,
+                  "beta_max_arcmin": 75.25860272871796,
+                  "arg_min_deg": 9.87643039720065,
+                  "arg_max_deg": 16.203545014911928
+                },
+                "allowed_shifts_deg": [
+                  [
+                    -14.182663757523759,
+                    -7.8555491398124815
+                  ],
+                  [
+                    11.897311654588819,
+                    18.224426272300096
+                  ]
+                ]
+              }
+            },
+            {
+              "anomaly_deg": 204.2965370237606,
+              "required_apsis_deg": 308.0438962922491,
+              "frozen_apsis_deg": 218.5702390250341,
+              "apsis_difference_deg": 89.473657267215,
+              "karna": 3184.5452523028816,
+              "closure_deg": 0.0,
+              "moon_distance": 31843.032452562416,
+              "kind": "total",
+              "gaps": {
+                "penumbra": -525.0,
+                "umbra": -436.7515515693216,
+                "antumbra": 825.7907264830817
+              },
+              "required": {
+                "feasible": true,
+                "abs_arc_limit_deg": 11.41891822242407,
+                "change_abs_arc_deg": 9.398036965035901,
+                "limiting_node_shift_deg": -9.398036965035901,
+                "same_branch_offset_deg": 2.0208812573881687,
+                "interval": {
+                  "kind": "partial",
+                  "beta_min_arcmin": 53.43145129911136,
+                  "beta_max_arcmin": 86.15263709973078,
+                  "arg_min_deg": 11.41891822242407,
+                  "arg_max_deg": 18.624827586468513
+                },
+                "allowed_shifts_deg": [
+                  [
+                    -16.603946329080344,
+                    -9.398036965035901
+                  ],
+                  [
+                    13.439799479812239,
+                    20.64570884385668
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "linear": {
+          "day": 1872474.7894907407,
+          "ut": "2025-09-21T19:54:00",
+          "native_phase_residual_deg": 2.5299914881725556,
+          "actual_manda_deg": 4.590923745344583,
+          "required_manda_deg": 2.060932257172027,
+          "required_minus_actual_deg": -2.5299914881725556,
+          "manda_limit_deg": 5.019391741071429,
+          "node": 332.3804843157936,
+          "target_longitude": 154.40136557318172,
+          "native_node_offset_deg": 2.0208812573881687,
+          "forced_beta_arcmin": -9.522477129054064,
+          "native_distance_constraint": {
+            "moon_distance": 35738.81488217585,
+            "kind": "annular",
+            "gaps": {
+              "penumbra": -525.0,
+              "umbra": 2324.984759102171,
+              "antumbra": -431.36884344949584
+            },
+            "required": {
+              "feasible": true,
+              "abs_arc_limit_deg": 10.200313666956955,
+              "change_abs_arc_deg": 8.179432409568786,
+              "limiting_node_shift_deg": -8.179432409568786,
+              "same_branch_offset_deg": 2.0208812573881687,
+              "interval": {
+                "kind": "partial",
+                "beta_min_arcmin": 47.81611799087841,
+                "beta_max_arcmin": 78.11913473240566,
+                "arg_min_deg": 10.200313666956955,
+                "arg_max_deg": 16.826458992894743
+              },
+              "allowed_shifts_deg": [
+                [
+                  -14.805577735506574,
+                  -8.179432409568786
+                ],
+                [
+                  12.221194924345124,
+                  18.84734025028291
+                ]
+              ]
+            }
+          },
+          "candidates": [
+            {
+              "anomaly_deg": 335.7034629762394,
+              "required_apsis_deg": 176.6369703397703,
+              "frozen_apsis_deg": 218.5702390250341,
+              "apsis_difference_deg": -41.93326868526381,
+              "karna": 3736.952650764192,
+              "closure_deg": 0.0,
+              "moon_distance": 37366.686639457315,
+              "kind": "annular",
+              "gaps": {
+                "penumbra": -525.0,
+                "umbra": 4077.425991846858,
+                "antumbra": -434.5331323348014
+              },
+              "required": {
+                "feasible": true,
+                "abs_arc_limit_deg": 9.869051960269793,
+                "change_abs_arc_deg": 7.8481707028816245,
+                "limiting_node_shift_deg": -7.8481707028816245,
+                "same_branch_offset_deg": 2.0208812573881687,
+                "interval": {
+                  "kind": "partial",
+                  "beta_min_arcmin": 46.27601120795589,
+                  "beta_max_arcmin": 75.25860272871796,
+                  "arg_min_deg": 9.869051960269793,
+                  "arg_max_deg": 16.191154792075732
+                },
+                "allowed_shifts_deg": [
+                  [
+                    -14.170273534687563,
+                    -7.8481707028816245
+                  ],
+                  [
+                    11.889933217657962,
+                    18.2120360494639
+                  ]
+                ]
+              }
+            },
+            {
+              "anomaly_deg": 204.2965370237606,
+              "required_apsis_deg": 308.0438962922491,
+              "frozen_apsis_deg": 218.5702390250341,
+              "apsis_difference_deg": 89.473657267215,
+              "karna": 3184.5452523028816,
+              "closure_deg": 0.0,
+              "moon_distance": 31843.032452562416,
+              "kind": "total",
+              "gaps": {
+                "penumbra": -525.0,
+                "umbra": -436.6813952490922,
+                "antumbra": 825.7958669500993
+              },
+              "required": {
+                "feasible": true,
+                "abs_arc_limit_deg": 11.410282189646425,
+                "change_abs_arc_deg": 9.389400932258257,
+                "limiting_node_shift_deg": -9.389400932258257,
+                "same_branch_offset_deg": 2.0208812573881687,
+                "interval": {
+                  "kind": "partial",
+                  "beta_min_arcmin": 53.43145129911136,
+                  "beta_max_arcmin": 86.15263709973078,
+                  "arg_min_deg": 11.410282189646425,
+                  "arg_max_deg": 18.61064382098672
+                },
+                "allowed_shifts_deg": [
+                  [
+                    -16.58976256359855,
+                    -9.389400932258257
+                  ],
+                  [
+                    13.431163447034594,
+                    20.63152507837489
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "reference_geometry": {
+        "relative_reference_node": 169.28284299535142,
+        "relative_native_node": 177.97911874213207,
+        "relative_node_error": 8.696275746780657,
+        "reference_signed_beta_arcmin": -58.93936624314087,
+        "reference_elongation_deg": -0.006517574379842017,
+        "reference_distance_ratio": 378.17445768566074
+      }
+    },
+    {
+      "k": 126826,
+      "body": "SE",
+      "day": 1872623.3043664556,
+      "phase_ut": "2026-02-17T08:15:25",
+      "nodes": {
+        "branch": "ascending",
+        "branch_deg": 0,
+        "offset": -20.11218168008503,
+        "alignment_offset": -20.112181681993036,
+        "node_exact_error": -5.684341886080802e-14,
+        "phase_residual_deg": 1.908006197481882e-09,
+        "lunar_crossing": {
+          "day": 1872624.8382598725,
+          "ut": "2026-02-18T21:04:14",
+          "hours_from_phase": 36.813442004844546,
+          "residual_deg": 4.727667146653403e-10,
+          "syzygy_residual_deg": 18.48010576338345,
+          "moon_minus_node": 4.727667146653403e-10,
+          "alignment_minus_node": -18.480105762910682
+        },
+        "solar_axis_crossing": {
+          "day": 1872642.2761773518,
+          "ut": "2026-03-08T07:34:50",
+          "hours_from_phase": 455.3234615083784,
+          "residual_deg": -2.3447910280083306e-10,
+          "syzygy_residual_deg": -121.21465215784394,
+          "moon_minus_node": -121.21465215807842,
+          "alignment_minus_node": -2.3447910280083306e-10
+        }
+      },
+      "models": {
+        "inverse": {
+          "at_phase": {
+            "day": 1872623.3043664556,
+            "sun": 304.3996747809523,
+            "moon": 304.3996747828603,
+            "node": 324.51185646294533,
+            "elongation": 1.908006197481882e-09,
+            "arg": -20.11218168008503,
+            "beta": -1.5450355369791968,
+            "sun_distance": 447809.07124831865,
+            "moon_distance": 35338.36702151059,
+            "distance_ratio": 12.67203634439972,
+            "centre_angular_gap": 60.450647094327806,
+            "centre_angular_inner": 91.0963755554305,
+            "centre_disc_kind": "none",
+            "cone_kind": "none",
+            "axis_x": 35323.22422321919,
+            "axis_offset": 1034.4149182838212,
+            "apex": 31729.58863861819,
+            "apex_from_target_plane": -3593.6355846010047,
+            "signed_umbra_radius": -17.838163961753366,
+            "penumbral_radius": 359.8132661097154,
+            "central_axis_gap": 509.4149182838212,
+            "sun_moon_distance": 412484.6523020364,
+            "gaps": {
+              "penumbra": 149.5905875983558,
+              "umbra": 3214.549563527502,
+              "antumbra": 491.5642305721623
+            },
+            "target_radius": 525.0,
+            "occulter_radius": 157.5,
+            "cone_slope": 0.004963821050245392
+          },
+          "refined": {
+            "kind": "none",
+            "minima": {
+              "penumbra": {
+                "gap": 146.1666763405019,
+                "day": 1872623.3149465183,
+                "ut": "2026-02-17T08:30:39",
+                "axis_offset": 1030.9538733587308,
+                "latitude": -1.5350408245280802,
+                "arg": -19.97572416629066
+              },
+              "umbra": {
+                "gap": 3197.526118657016,
+                "day": 1872623.3491065209,
+                "ut": "2026-02-17T09:19:51",
+                "axis_offset": 1065.9441026585819,
+                "latitude": -1.5027707506021233,
+                "arg": -19.535141800421343
+              },
+              "antumbra": {
+                "gap": 488.13536009342533,
+                "day": 1872623.3149541393,
+                "ut": "2026-02-17T08:30:40",
+                "axis_offset": 1030.9538484333696,
+                "latitude": -1.535033625153889,
+                "arg": -19.97562587344754
+              }
+            }
+          },
+          "bands": {
+            "intervals": [
+              {
+                "kind": "annular",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 48.648418187513016,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 10.387089894458216
+              },
+              {
+                "kind": "partial",
+                "beta_min_arcmin": 48.648418187513016,
+                "beta_max_arcmin": 79.29486399691086,
+                "arg_min_deg": 10.387089894458216,
+                "arg_max_deg": 17.100634993710642
+              },
+              {
+                "kind": "none",
+                "beta_min_arcmin": 79.29486399691086,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 17.100634993710642,
+                "arg_max_deg": 90.0
+              }
+            ],
+            "roots": [
+              {
+                "beta_arcmin": 79.29486399691086,
+                "boundary": "penumbra",
+                "gap": 8.216215974243823e-08
+              },
+              {
+                "beta_arcmin": 48.648418187513016,
+                "boundary": "antumbra",
+                "gap": -5.2449308896029834e-08
+              }
+            ],
+            "central_kind": "annular",
+            "max_latitude_kind": "none"
+          }
+        },
+        "linear": {
+          "at_phase": {
+            "day": 1872623.3043664556,
+            "sun": 304.3996747809523,
+            "moon": 304.3996747828603,
+            "node": 324.51185646294533,
+            "elongation": 1.908006197481882e-09,
+            "arg": -20.11218168008503,
+            "beta": -1.5461808561318868,
+            "sun_distance": 447809.07124831865,
+            "moon_distance": 35338.36702151059,
+            "distance_ratio": 12.67203634439972,
+            "centre_angular_gap": 60.5193662434892,
+            "centre_angular_inner": 91.1650947045919,
+            "centre_disc_kind": "none",
+            "cone_kind": "none",
+            "axis_x": 35323.201766646365,
+            "axis_offset": 1035.1814815666462,
+            "apex": 31729.590229786798,
+            "apex_from_target_plane": -3593.6115368595674,
+            "signed_umbra_radius": -17.838043698529845,
+            "penumbral_radius": 359.8131273444575,
+            "central_axis_gap": 510.1814815666462,
+            "sun_moon_distance": 412484.6729872284,
+            "gaps": {
+              "penumbra": 150.35727707237606,
+              "umbra": 3214.7385707598196,
+              "antumbra": 492.3309046742853
+            },
+            "target_radius": 525.0,
+            "occulter_radius": 157.5,
+            "cone_slope": 0.004963820801320771
+          },
+          "refined": {
+            "kind": "none",
+            "minima": {
+              "penumbra": {
+                "gap": 146.92574769856094,
+                "day": 1872623.3149621445,
+                "ut": "2026-02-17T08:30:41",
+                "axis_offset": 1031.7127654698609,
+                "latitude": -1.5361639620948577,
+                "arg": -19.975522625722704
+              },
+              "umbra": {
+                "gap": 3197.705628766039,
+                "day": 1872623.3491198993,
+                "ut": "2026-02-17T09:19:52",
+                "axis_offset": 1066.6738074337568,
+                "latitude": -1.5038720916535535,
+                "arg": -19.53496925041634
+              },
+              "antumbra": {
+                "gap": 488.89440899108865,
+                "day": 1872623.3149697701,
+                "ut": "2026-02-17T08:30:41",
+                "axis_offset": 1031.7127405313124,
+                "latitude": -1.5361567529816098,
+                "arg": -19.975424272820533
+              }
+            }
+          },
+          "bands": {
+            "intervals": [
+              {
+                "kind": "annular",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 48.648418187513016,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 10.379333191233094
+              },
+              {
+                "kind": "partial",
+                "beta_min_arcmin": 48.648418187513016,
+                "beta_max_arcmin": 79.29486399691086,
+                "arg_min_deg": 10.379333191233094,
+                "arg_max_deg": 17.08758025977904
+              },
+              {
+                "kind": "none",
+                "beta_min_arcmin": 79.29486399691086,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 17.08758025977904,
+                "arg_max_deg": 90.0
+              }
+            ],
+            "roots": [
+              {
+                "beta_arcmin": 79.29486399691086,
+                "boundary": "penumbra",
+                "gap": 8.216215974243823e-08
+              },
+              {
+                "beta_arcmin": 48.648418187513016,
+                "boundary": "antumbra",
+                "gap": -5.2449308896029834e-08
+              }
+            ],
+            "central_kind": "annular",
+            "max_latitude_kind": "none"
+          }
+        }
+      },
+      "id": "SE09565",
+      "date": "2026-02-17",
+      "expected": "annular",
+      "native_prior": "none",
+      "reference_phase": "2026-02-17T12:01:00",
+      "phase_error_minutes": -225.57897057384253,
+      "reverse": {
+        "inverse": {
+          "feasible": true,
+          "abs_arc_limit_deg": 10.387089894458216,
+          "change_abs_arc_deg": -9.725091785626814,
+          "limiting_node_shift_deg": -9.725091785626814,
+          "same_branch_offset_deg": -20.11218168008503,
+          "interval": {
+            "kind": "annular",
+            "beta_min_arcmin": 0.0,
+            "beta_max_arcmin": 48.648418187513016,
+            "arg_min_deg": 0.0,
+            "arg_max_deg": 10.387089894458216
+          },
+          "allowed_shifts_deg": [
+            [
+              -30.499271574543243,
+              -9.725091785626814
+            ]
+          ]
+        },
+        "linear": {
+          "feasible": true,
+          "abs_arc_limit_deg": 10.379333191233094,
+          "change_abs_arc_deg": -9.732848488851936,
+          "limiting_node_shift_deg": -9.732848488851936,
+          "same_branch_offset_deg": -20.11218168008503,
+          "interval": {
+            "kind": "annular",
+            "beta_min_arcmin": 0.0,
+            "beta_max_arcmin": 48.648418187513016,
+            "arg_min_deg": 0.0,
+            "arg_max_deg": 10.379333191233094
+          },
+          "allowed_shifts_deg": [
+            [
+              -30.491514871318124,
+              -9.732848488851936
+            ]
+          ]
+        }
+      },
+      "reference_clock_inverse": {
+        "inverse": {
+          "day": 1872623.4610185185,
+          "ut": "2026-02-17T12:01:00",
+          "native_phase_residual_deg": 1.859921821036096,
+          "actual_manda_deg": -4.871094317159077,
+          "required_manda_deg": -6.731016138195173,
+          "required_minus_actual_deg": -1.859921821036096,
+          "manda_limit_deg": 5.019391741071429,
+          "node": 324.50355670994486,
+          "target_longitude": 304.5582285437004,
+          "native_node_offset_deg": -19.94532816624445,
+          "forced_beta_arcmin": -91.96886974931768,
+          "native_distance_constraint": {
+            "moon_distance": 35228.28460339695,
+            "kind": "none",
+            "gaps": {
+              "penumbra": 138.63884556766982,
+              "umbra": 3094.041925613721,
+              "antumbra": 480.51815932490297
+            },
+            "required": {
+              "feasible": true,
+              "abs_arc_limit_deg": 10.410825156699236,
+              "change_abs_arc_deg": -9.534503009545215,
+              "limiting_node_shift_deg": -9.534503009545215,
+              "same_branch_offset_deg": -19.94532816624445,
+              "interval": {
+                "kind": "annular",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 48.758686775690876,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 10.410825156699236
+              },
+              "allowed_shifts_deg": [
+                [
+                  -30.356153322943687,
+                  -9.534503009545215
+                ]
+              ]
+            }
+          },
+          "candidates": [],
+          "reason": "Required manda exceeds the frozen epicycle maximum"
+        },
+        "linear": {
+          "day": 1872623.4610185185,
+          "ut": "2026-02-17T12:01:00",
+          "native_phase_residual_deg": 1.859921821036096,
+          "actual_manda_deg": -4.871094317159077,
+          "required_manda_deg": -6.731016138195173,
+          "required_minus_actual_deg": -1.859921821036096,
+          "manda_limit_deg": 5.019391741071429,
+          "node": 324.50355670994486,
+          "target_longitude": 304.5582285437004,
+          "native_node_offset_deg": -19.94532816624445,
+          "forced_beta_arcmin": -92.03704533845726,
+          "native_distance_constraint": {
+            "moon_distance": 35228.28460339695,
+            "kind": "none",
+            "gaps": {
+              "penumbra": 139.39689624375217,
+              "umbra": 3094.233571989648,
+              "antumbra": 481.2761949609768
+            },
+            "required": {
+              "feasible": true,
+              "abs_arc_limit_deg": 10.403050871798376,
+              "change_abs_arc_deg": -9.542277294446075,
+              "limiting_node_shift_deg": -9.542277294446075,
+              "same_branch_offset_deg": -19.94532816624445,
+              "interval": {
+                "kind": "annular",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 48.758686775690876,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 10.403050871798376
+              },
+              "allowed_shifts_deg": [
+                [
+                  -30.34837903804283,
+                  -9.542277294446075
+                ]
+              ]
+            }
+          },
+          "candidates": [],
+          "reason": "Required manda exceeds the frozen epicycle maximum"
+        }
+      },
+      "reference_geometry": {
+        "relative_reference_node": 10.108242934994223,
+        "relative_native_node": 19.945328166739955,
+        "relative_node_error": 9.837085231745732,
+        "reference_signed_beta_arcmin": -55.69761825360346,
+        "reference_elongation_deg": -0.006841667027742915,
+        "reference_distance_ratio": 384.4889607896055
+      }
+    },
+    {
+      "k": 126827,
+      "body": "LE",
+      "day": 1872637.2991086675,
+      "phase_ut": "2026-03-03T08:07:51",
+      "nodes": {
+        "branch": "descending",
+        "branch_deg": 180,
+        "offset": -5.258637958890461,
+        "alignment_offset": -5.258637962667535,
+        "node_exact_error": 0.0,
+        "phase_residual_deg": 3.77707465304411e-09,
+        "lunar_crossing": {
+          "day": 1872637.690280716,
+          "ut": "2026-03-03T17:31:08",
+          "hours_from_phase": 9.388129161670804,
+          "residual_deg": -4.260300556779839e-09,
+          "syzygy_residual_deg": 4.844726008945258,
+          "moon_minus_node": 179.9999999957397,
+          "alignment_minus_node": 175.1552739867945
+        },
+        "solar_axis_crossing": {
+          "day": 1872642.2761773518,
+          "ut": "2026-03-08T07:34:50",
+          "hours_from_phase": 119.44964842312038,
+          "residual_deg": -2.3447910280083306e-10,
+          "syzygy_residual_deg": 58.78534784215606,
+          "moon_minus_node": -121.21465215807842,
+          "alignment_minus_node": 179.99999999976552
+        }
+      },
+      "models": {
+        "inverse": {
+          "at_phase": {
+            "day": 1872637.2991086675,
+            "sun": 318.5117478709432,
+            "moon": 138.5117478747203,
+            "node": 323.77038583361076,
+            "elongation": -179.99999999622293,
+            "arg": 174.74136204110954,
+            "beta": 0.4121499408869973,
+            "sun_distance": 450863.60911151767,
+            "moon_distance": 33815.48101710064,
+            "distance_ratio": 13.333053251069057,
+            "centre_angular_gap": -31.84976104606348,
+            "centre_angular_inner": 0.17610306784154872,
+            "centre_disc_kind": "partial",
+            "cone_kind": "partial",
+            "axis_x": 33814.60613623121,
+            "axis_offset": 243.24528658940767,
+            "apex": 140894.87784734927,
+            "apex_from_target_plane": 107080.27171111805,
+            "signed_umbra_radius": 399.00061313261307,
+            "central_axis_gap": 85.74528658940767,
+            "gaps": {
+              "outer": -157.5,
+              "inner": 1.7457547328521912
+            },
+            "target_radius": 157.5,
+            "occulter_radius": 525.0,
+            "cone_slope": 0.0037261823000322583
+          },
+          "refined": {
+            "kind": "partial",
+            "minima": {
+              "outer": {
+                "gap": -157.5,
+                "day": 1872637.3428586675,
+                "ut": "2026-03-03T09:10:51",
+                "axis_offset": 387.26315042365286,
+                "latitude": 0.36604163077212476,
+                "arg": 175.3315327245748
+              },
+              "inner": {
+                "gap": 0.8963418536002621,
+                "day": 1872637.3018669975,
+                "ut": "2026-03-03T08:11:49",
+                "axis_offset": 242.38921386967948,
+                "latitude": 0.40924292526060563,
+                "arg": 174.77857085216328
+              }
+            }
+          },
+          "bands": {
+            "intervals": [
+              {
+                "kind": "total",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 24.551509153679945,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 5.220775008005577
+              },
+              {
+                "kind": "partial",
+                "beta_min_arcmin": 24.551509153679945,
+                "beta_max_arcmin": 56.57899036479648,
+                "arg_min_deg": 5.220775008005577,
+                "arg_max_deg": 12.105705448618098
+              },
+              {
+                "kind": "none",
+                "beta_min_arcmin": 56.57899036479648,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 12.105705448618098,
+                "arg_max_deg": 90.0
+              }
+            ],
+            "roots": [
+              {
+                "beta_arcmin": 56.57899036479648,
+                "boundary": "outer",
+                "gap": -7.4408319505892e-08
+              },
+              {
+                "beta_arcmin": 24.551509153679945,
+                "boundary": "inner",
+                "gap": 1.1978539760093554e-07
+              }
+            ],
+            "central_kind": "total",
+            "max_latitude_kind": "none"
+          }
+        },
+        "linear": {
+          "at_phase": {
+            "day": 1872637.2991086675,
+            "sun": 318.5117478709432,
+            "moon": 138.5117478747203,
+            "node": 323.77038583361076,
+            "elongation": -179.99999999622293,
+            "arg": 174.74136204110954,
+            "beta": 0.41245546345251766,
+            "sun_distance": 450863.60911151767,
+            "moon_distance": 33815.48101710064,
+            "distance_ratio": 13.333053251069057,
+            "centre_angular_gap": -31.83142969213226,
+            "centre_angular_inner": 0.19443442177276893,
+            "centre_disc_kind": "partial",
+            "cone_kind": "partial",
+            "axis_x": 33814.604838675456,
+            "axis_offset": 243.42559873645246,
+            "apex": 140894.87784734927,
+            "apex_from_target_plane": 107080.27300867382,
+            "signed_umbra_radius": 399.0006179675423,
+            "central_axis_gap": 85.92559873645246,
+            "gaps": {
+              "outer": -157.5,
+              "inner": 1.92606079324824
+            },
+            "target_radius": 157.5,
+            "occulter_radius": 525.0,
+            "cone_slope": 0.0037261823000322583
+          },
+          "refined": {
+            "kind": "partial",
+            "minima": {
+              "outer": {
+                "gap": -157.5,
+                "day": 1872637.3428586675,
+                "ut": "2026-03-03T09:10:51",
+                "axis_offset": 387.35266270404264,
+                "latitude": 0.36631297371561783,
+                "arg": 175.3315327245748
+              },
+              "inner": {
+                "gap": 1.0747593851175168,
+                "day": 1872637.3018710674,
+                "ut": "2026-03-03T08:11:50",
+                "axis_offset": 242.56762758510985,
+                "latitude": 0.4095420004419905,
+                "arg": 174.77862575327543
+              }
+            }
+          },
+          "bands": {
+            "intervals": [
+              {
+                "kind": "total",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 24.551509153679945,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 5.2168953664652555
+              },
+              {
+                "kind": "partial",
+                "beta_min_arcmin": 24.551509153679945,
+                "beta_max_arcmin": 56.57899036479648,
+                "arg_min_deg": 5.2168953664652555,
+                "arg_max_deg": 12.09656068456179
+              },
+              {
+                "kind": "none",
+                "beta_min_arcmin": 56.57899036479648,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 12.09656068456179,
+                "arg_max_deg": 90.0
+              }
+            ],
+            "roots": [
+              {
+                "beta_arcmin": 56.57899036479648,
+                "boundary": "outer",
+                "gap": -7.4408319505892e-08
+              },
+              {
+                "beta_arcmin": 24.551509153679945,
+                "boundary": "inner",
+                "gap": 1.1978539760093554e-07
+              }
+            ],
+            "central_kind": "total",
+            "max_latitude_kind": "none"
+          }
+        }
+      },
+      "id": "LE09708",
+      "date": "2026-03-03",
+      "expected": "total",
+      "native_prior": "partial",
+      "reference_phase": "2026-03-03T11:38:00",
+      "phase_error_minutes": -210.15018548816442,
+      "reverse": {
+        "inverse": {
+          "feasible": true,
+          "abs_arc_limit_deg": 5.220775008005577,
+          "change_abs_arc_deg": -0.03786295088488334,
+          "limiting_node_shift_deg": -0.03786295088488334,
+          "same_branch_offset_deg": -5.258637958890461,
+          "interval": {
+            "kind": "total",
+            "beta_min_arcmin": 0.0,
+            "beta_max_arcmin": 24.551509153679945,
+            "arg_min_deg": 0.0,
+            "arg_max_deg": 5.220775008005577
+          },
+          "allowed_shifts_deg": [
+            [
+              -10.479412966896039,
+              -0.03786295088488334
+            ]
+          ]
+        },
+        "linear": {
+          "feasible": true,
+          "abs_arc_limit_deg": 5.2168953664652555,
+          "change_abs_arc_deg": -0.04174259242520506,
+          "limiting_node_shift_deg": -0.04174259242520506,
+          "same_branch_offset_deg": -5.258637958890461,
+          "interval": {
+            "kind": "total",
+            "beta_min_arcmin": 0.0,
+            "beta_max_arcmin": 24.551509153679945,
+            "arg_min_deg": 0.0,
+            "arg_max_deg": 5.2168953664652555
+          },
+          "allowed_shifts_deg": [
+            [
+              -10.475533325355716,
+              -0.04174259242520506
+            ]
+          ]
+        }
+      },
+      "reference_clock_inverse": {
+        "inverse": {
+          "day": 1872637.4450462963,
+          "ut": "2026-03-03T11:38:00",
+          "native_phase_residual_deg": 1.8136202801481147,
+          "actual_manda_deg": 4.924300042983646,
+          "required_manda_deg": 3.110679762835531,
+          "required_minus_actual_deg": -1.8136202801481147,
+          "manda_limit_deg": 5.019391741071429,
+          "node": 323.7626537536739,
+          "target_longitude": 138.65843717333092,
+          "native_node_offset_deg": -5.10421658034295,
+          "forced_beta_arcmin": 24.00512700223714,
+          "native_distance_constraint": {
+            "moon_distance": 33927.9803292149,
+            "kind": "total",
+            "gaps": {
+              "outer": -157.5,
+              "inner": -4.183400749984543
+            },
+            "required": {
+              "feasible": true,
+              "abs_arc_limit_deg": 5.10421658034295,
+              "change_abs_arc_deg": 0.0,
+              "limiting_node_shift_deg": -0.0,
+              "same_branch_offset_deg": -5.10421658034295,
+              "interval": {
+                "kind": "total",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 24.429033958003856,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 5.194647660693846
+              },
+              "allowed_shifts_deg": [
+                [
+                  -10.298864241036796,
+                  0.09043108035089631
+                ]
+              ]
+            }
+          },
+          "candidates": [
+            {
+              "anomaly_deg": 321.63712173149463,
+              "required_apsis_deg": 173.9106356790008,
+              "frozen_apsis_deg": 236.68788571062277,
+              "apsis_difference_deg": -62.777250031621975,
+              "karna": 3696.1090835189616,
+              "closure_deg": 0.0,
+              "moon_distance": 36958.28200575717,
+              "kind": "partial",
+              "gaps": {
+                "outer": -157.5,
+                "inner": 28.266154079367823
+              },
+              "required": {
+                "feasible": true,
+                "abs_arc_limit_deg": 4.543298848435624,
+                "change_abs_arc_deg": -0.5609177319073257,
+                "limiting_node_shift_deg": -0.5609177319073257,
+                "same_branch_offset_deg": -5.10421658034295,
+                "interval": {
+                  "kind": "total",
+                  "beta_min_arcmin": 0.0,
+                  "beta_max_arcmin": 21.375755250337534,
+                  "arg_min_deg": 0.0,
+                  "arg_max_deg": 4.543298848435624
+                },
+                "allowed_shifts_deg": [
+                  [
+                    -9.647515428778574,
+                    -0.5609177319073257
+                  ]
+                ]
+              }
+            },
+            {
+              "anomaly_deg": 218.36287826850537,
+              "required_apsis_deg": 277.18487914199,
+              "frozen_apsis_deg": 236.68788571062277,
+              "apsis_difference_deg": 40.49699343136723,
+              "karna": 3220.82849079277,
+              "closure_deg": 0.0,
+              "moon_distance": 32205.83726429561,
+              "kind": "total",
+              "gaps": {
+                "outer": -157.5,
+                "inner": -22.624725005480002
+              },
+              "required": {
+                "feasible": true,
+                "abs_arc_limit_deg": 5.10421658034295,
+                "change_abs_arc_deg": 0.0,
+                "limiting_node_shift_deg": -0.0,
+                "same_branch_offset_deg": -5.10421658034295,
+                "interval": {
+                  "kind": "total",
+                  "beta_min_arcmin": 0.0,
+                  "beta_max_arcmin": 26.420305155334063,
+                  "arg_min_deg": 0.0,
+                  "arg_max_deg": 5.619440892313492
+                },
+                "allowed_shifts_deg": [
+                  [
+                    -10.723657472656441,
+                    0.5152243119705426
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "linear": {
+          "day": 1872637.4450462963,
+          "ut": "2026-03-03T11:38:00",
+          "native_phase_residual_deg": 1.8136202801481147,
+          "actual_manda_deg": 4.924300042983646,
+          "required_manda_deg": 3.110679762835531,
+          "required_minus_actual_deg": -1.8136202801481147,
+          "manda_limit_deg": 5.019391741071429,
+          "node": 323.7626537536739,
+          "target_longitude": 138.65843717333092,
+          "native_node_offset_deg": -5.10421658034295,
+          "forced_beta_arcmin": 24.022921759095723,
+          "native_distance_constraint": {
+            "moon_distance": 33927.9803292149,
+            "kind": "total",
+            "gaps": {
+              "outer": -157.5,
+              "inner": -4.007789930436843
+            },
+            "required": {
+              "feasible": true,
+              "abs_arc_limit_deg": 5.10421658034295,
+              "change_abs_arc_deg": 0.0,
+              "limiting_node_shift_deg": -0.0,
+              "same_branch_offset_deg": -5.10421658034295,
+              "interval": {
+                "kind": "total",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 24.429033958003856,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 5.190787372744126
+              },
+              "allowed_shifts_deg": [
+                [
+                  -10.295003953087075,
+                  0.08657079240117582
+                ]
+              ]
+            }
+          },
+          "candidates": [
+            {
+              "anomaly_deg": 321.63712173149463,
+              "required_apsis_deg": 173.9106356790008,
+              "frozen_apsis_deg": 236.68788571062277,
+              "apsis_difference_deg": -62.777250031621975,
+              "karna": 3696.1090835189616,
+              "closure_deg": 0.0,
+              "moon_distance": 36958.28200575717,
+              "kind": "partial",
+              "gaps": {
+                "outer": -157.5,
+                "inner": 28.45744970407432
+              },
+              "required": {
+                "feasible": true,
+                "abs_arc_limit_deg": 4.539921041087577,
+                "change_abs_arc_deg": -0.5642955392553723,
+                "limiting_node_shift_deg": -0.5642955392553723,
+                "same_branch_offset_deg": -5.10421658034295,
+                "interval": {
+                  "kind": "total",
+                  "beta_min_arcmin": 0.0,
+                  "beta_max_arcmin": 21.375755250337534,
+                  "arg_min_deg": 0.0,
+                  "arg_max_deg": 4.539921041087577
+                },
+                "allowed_shifts_deg": [
+                  [
+                    -9.644137621430527,
+                    -0.5642955392553723
+                  ]
+                ]
+              }
+            },
+            {
+              "anomaly_deg": 218.36287826850537,
+              "required_apsis_deg": 277.18487914199,
+              "frozen_apsis_deg": 236.68788571062277,
+              "apsis_difference_deg": 40.49699343136723,
+              "karna": 3220.82849079277,
+              "closure_deg": 0.0,
+              "moon_distance": 32205.83726429561,
+              "kind": "total",
+              "gaps": {
+                "outer": -157.5,
+                "inner": -22.458027977796007
+              },
+              "required": {
+                "feasible": true,
+                "abs_arc_limit_deg": 5.10421658034295,
+                "change_abs_arc_deg": 0.0,
+                "limiting_node_shift_deg": -0.0,
+                "same_branch_offset_deg": -5.10421658034295,
+                "interval": {
+                  "kind": "total",
+                  "beta_min_arcmin": 0.0,
+                  "beta_max_arcmin": 26.420305155334063,
+                  "arg_min_deg": 0.0,
+                  "arg_max_deg": 5.615265942710721
+                },
+                "allowed_shifts_deg": [
+                  [
+                    -10.71948252305367,
+                    0.5110493623677712
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "reference_geometry": {
+        "relative_reference_node": -3.919630880285922,
+        "relative_native_node": 5.10421658034295,
+        "relative_node_error": 9.023847460628872,
+        "reference_signed_beta_arcmin": -21.689073346590497,
+        "reference_elongation_deg": 179.99534955817865,
+        "reference_distance_ratio": 387.5947510967599
+      }
+    },
+    {
+      "k": 126828,
+      "body": "SE",
+      "day": 1872652.888698141,
+      "phase_ut": "2026-03-18T22:16:52",
+      "nodes": {
+        "branch": "ascending",
+        "branch_deg": 0,
+        "offset": 11.162715006742985,
+        "alignment_offset": 11.162715007734732,
+        "node_exact_error": 0.0,
+        "phase_residual_deg": -9.917471288645174e-10,
+        "lunar_crossing": {
+          "day": 1872652.051481043,
+          "ut": "2026-03-18T02:11:16",
+          "hours_from_phase": -20.093210354447365,
+          "residual_deg": 3.273498805356212e-09,
+          "syzygy_residual_deg": -10.284254658686791,
+          "moon_minus_node": 3.273498805356212e-09,
+          "alignment_minus_node": 10.28425466196029
+        },
+        "solar_axis_crossing": {
+          "day": 1872642.2761773523,
+          "ut": "2026-03-08T07:34:50",
+          "hours_from_phase": -254.7004989311099,
+          "residual_deg": 2.5715962692629546e-10,
+          "syzygy_residual_deg": -121.21465215258692,
+          "moon_minus_node": -121.21465215232976,
+          "alignment_minus_node": 2.5715962692629546e-10
+        }
+      },
+      "models": {
+        "inverse": {
+          "at_phase": {
+            "day": 1872652.888698141,
+            "sun": 334.10713187792936,
+            "moon": 334.1071318769376,
+            "node": 322.94441687019463,
+            "elongation": -9.917471288645174e-10,
+            "arg": 11.162715006742985,
+            "beta": 0.8708632447261008,
+            "sun_distance": 455035.346602887,
+            "moon_distance": 33946.48505004692,
+            "distance_ratio": 13.404490801684872,
+            "centre_angular_gap": 19.640875965859152,
+            "centre_angular_inner": 51.54314798027801,
+            "centre_disc_kind": "none",
+            "cone_kind": "partial",
+            "axis_x": 33941.906274659144,
+            "axis_offset": 557.5353758401496,
+            "apex": 32391.776828150585,
+            "apex_from_target_plane": -1550.1294465085593,
+            "signed_umbra_radius": -7.537264445861439,
+            "penumbral_radius": 347.9276128221478,
+            "central_axis_gap": 32.53537584014964,
+            "sun_moon_distance": 421093.09876595763,
+            "gaps": {
+              "penumbra": -315.3955357707239,
+              "umbra": 1122.345439258612,
+              "antumbra": 24.991609871712967
+            },
+            "target_radius": 525.0,
+            "occulter_radius": 157.5,
+            "cone_slope": 0.004862345182099493
+          },
+          "refined": {
+            "kind": "partial",
+            "minima": {
+              "penumbra": {
+                "gap": -317.3180140005308,
+                "day": 1872652.8828770295,
+                "ut": "2026-03-18T22:08:29",
+                "axis_offset": 555.6322869046977,
+                "latitude": 0.8648153303330682,
+                "arg": 11.084606361387898
+              },
+              "umbra": {
+                "gap": 1120.8843810267717,
+                "day": 1872652.8974693054,
+                "ut": "2026-03-18T22:29:29",
+                "axis_offset": 567.5334804166764,
+                "latitude": 0.8799443349231103,
+                "arg": 11.28040795109132
+              },
+              "antumbra": {
+                "gap": 23.071712393086614,
+                "day": 1872652.8828809424,
+                "ut": "2026-03-18T22:08:29",
+                "axis_offset": 555.632274725654,
+                "latitude": 0.8648193957417182,
+                "arg": 11.084658866026984
+              }
+            }
+          },
+          "bands": {
+            "intervals": [
+              {
+                "kind": "annular",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 49.90955623739865,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 10.65854927224474
+              },
+              {
+                "kind": "partial",
+                "beta_min_arcmin": 49.90955623739865,
+                "beta_max_arcmin": 81.8129037990002,
+                "arg_min_deg": 10.65854927224474,
+                "arg_max_deg": 17.660288624280003
+              },
+              {
+                "kind": "none",
+                "beta_min_arcmin": 81.8129037990002,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 17.660288624280003,
+                "arg_max_deg": 90.0
+              }
+            ],
+            "roots": [
+              {
+                "beta_arcmin": 81.8129037990002,
+                "boundary": "penumbra",
+                "gap": -1.0966175523208221e-07
+              },
+              {
+                "beta_arcmin": 49.90955623739865,
+                "boundary": "antumbra",
+                "gap": -6.329901225399226e-08
+              }
+            ],
+            "central_kind": "annular",
+            "max_latitude_kind": "none"
+          }
+        },
+        "linear": {
+          "at_phase": {
+            "day": 1872652.888698141,
+            "sun": 334.10713187792936,
+            "moon": 334.1071318769376,
+            "node": 322.94441687019463,
+            "elongation": -9.917471288645174e-10,
+            "arg": 11.162715006742985,
+            "beta": 0.8715088068052157,
+            "sun_distance": 455035.346602887,
+            "moon_distance": 33946.48505004692,
+            "distance_ratio": 13.404490801684872,
+            "centre_angular_gap": 19.679609690606043,
+            "centre_angular_inner": 51.581881705024905,
+            "centre_disc_kind": "none",
+            "cone_kind": "partial",
+            "axis_x": 33941.899483945585,
+            "axis_offset": 557.9486309628145,
+            "apex": 32391.77731154918,
+            "apex_from_target_plane": -1550.1221723964045,
+            "signed_umbra_radius": -7.537228964135437,
+            "penumbral_radius": 347.92757188169475,
+            "central_axis_gap": 32.94863096281449,
+            "sun_moon_distance": 421093.1050501393,
+            "gaps": {
+              "penumbra": -314.98224621192475,
+              "umbra": 1122.4785049123486,
+              "antumbra": 25.40489559079367
+            },
+            "target_radius": 525.0,
+            "occulter_radius": 157.5,
+            "cone_slope": 0.004862345109536299
+          },
+          "refined": {
+            "kind": "partial",
+            "minima": {
+              "penumbra": {
+                "gap": -316.9089734273568,
+                "day": 1872652.8828684813,
+                "ut": "2026-03-18T22:08:28",
+                "axis_offset": 556.0413220471363,
+                "latitude": 0.8654475213731513,
+                "arg": 11.084491660964318
+              },
+              "umbra": {
+                "gap": 1121.02033853283,
+                "day": 1872652.8974611145,
+                "ut": "2026-03-18T22:29:29",
+                "axis_offset": 567.9346600326921,
+                "latitude": 0.8805882273805974,
+                "arg": 11.280298043129733
+              },
+              "antumbra": {
+                "gap": 23.48075298655965,
+                "day": 1872652.8828723878,
+                "ut": "2026-03-18T22:08:28",
+                "axis_offset": 556.0413098871421,
+                "latitude": 0.8654515830171537,
+                "arg": 11.084544078126783
+              }
+            }
+          },
+          "bands": {
+            "intervals": [
+              {
+                "kind": "annular",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 49.90955623739865,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 10.650591487999034
+              },
+              {
+                "kind": "partial",
+                "beta_min_arcmin": 49.90955623739865,
+                "beta_max_arcmin": 81.8129037990002,
+                "arg_min_deg": 10.650591487999034,
+                "arg_max_deg": 17.646819332103533
+              },
+              {
+                "kind": "none",
+                "beta_min_arcmin": 81.8129037990002,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 17.646819332103533,
+                "arg_max_deg": 90.0
+              }
+            ],
+            "roots": [
+              {
+                "beta_arcmin": 81.8129037990002,
+                "boundary": "penumbra",
+                "gap": -1.0966175523208221e-07
+              },
+              {
+                "beta_arcmin": 49.90955623739865,
+                "boundary": "antumbra",
+                "gap": -6.329901225399226e-08
+              }
+            ],
+            "central_kind": "annular",
+            "max_latitude_kind": "none"
+          }
+        }
+      },
+      "id": "extra-2026-03-18",
+      "date": "2026-03-18",
+      "expected": "none",
+      "native_prior": "partial",
+      "reference_phase": "2026-03-19T01:23:00",
+      "phase_error_minutes": -186.14134334027767,
+      "reverse": {
+        "inverse": {
+          "feasible": true,
+          "abs_arc_limit_deg": 17.660288624280003,
+          "change_abs_arc_deg": 6.497573617537018,
+          "limiting_node_shift_deg": -6.497573617537018,
+          "same_branch_offset_deg": 11.162715006742985,
+          "interval": {
+            "kind": "none",
+            "beta_min_arcmin": 81.8129037990002,
+            "beta_max_arcmin": 270.0,
+            "arg_min_deg": 17.660288624280003,
+            "arg_max_deg": 90.0
+          },
+          "allowed_shifts_deg": [
+            [
+              -90.0,
+              -6.497573617537018
+            ],
+            [
+              28.82300363102299,
+              90.0
+            ]
+          ]
+        },
+        "linear": {
+          "feasible": true,
+          "abs_arc_limit_deg": 17.646819332103533,
+          "change_abs_arc_deg": 6.484104325360548,
+          "limiting_node_shift_deg": -6.484104325360548,
+          "same_branch_offset_deg": 11.162715006742985,
+          "interval": {
+            "kind": "none",
+            "beta_min_arcmin": 81.8129037990002,
+            "beta_max_arcmin": 270.0,
+            "arg_min_deg": 17.646819332103533,
+            "arg_max_deg": 90.0
+          },
+          "allowed_shifts_deg": [
+            [
+              -90.0,
+              -6.484104325360548
+            ],
+            [
+              28.809534338846518,
+              90.0
+            ]
+          ]
+        }
+      },
+      "reference_clock_inverse": {
+        "inverse": {
+          "day": 1872653.0179629629,
+          "ut": "2026-03-19T01:23:00",
+          "native_phase_residual_deg": 1.6047132221594893,
+          "actual_manda_deg": -4.901404924721305,
+          "required_manda_deg": -6.5061181468807945,
+          "required_minus_actual_deg": -1.6047132221594893,
+          "manda_limit_deg": 5.019391741071429,
+          "node": 322.9375681503473,
+          "target_longitude": 334.2359158634829,
+          "native_node_offset_deg": 11.29834771313557,
+          "forced_beta_arcmin": 52.87887784742066,
+          "native_distance_constraint": {
+            "moon_distance": 33855.43383489055,
+            "kind": "partial",
+            "gaps": {
+              "penumbra": -309.76917647320715,
+              "umbra": 1028.3662078892855,
+              "antumbra": 30.541158793092336
+            },
+            "required": {
+              "feasible": true,
+              "abs_arc_limit_deg": 17.701283526082683,
+              "change_abs_arc_deg": 6.4029358129471134,
+              "limiting_node_shift_deg": -6.4029358129471134,
+              "same_branch_offset_deg": 11.29834771313557,
+              "interval": {
+                "kind": "none",
+                "beta_min_arcmin": 81.99735144444276,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 17.701283526082683,
+                "arg_max_deg": 90.0
+              },
+              "allowed_shifts_deg": [
+                [
+                  -90.0,
+                  -6.4029358129471134
+                ],
+                [
+                  28.999631239218253,
+                  90.0
+                ]
+              ]
+            }
+          },
+          "candidates": [],
+          "reason": "Required manda exceeds the frozen epicycle maximum"
+        },
+        "linear": {
+          "day": 1872653.0179629629,
+          "ut": "2026-03-19T01:23:00",
+          "native_phase_residual_deg": 1.6047132221594893,
+          "actual_manda_deg": -4.901404924721305,
+          "required_manda_deg": -6.5061181468807945,
+          "required_minus_actual_deg": -1.6047132221594893,
+          "manda_limit_deg": 5.019391741071429,
+          "node": 322.9375681503473,
+          "target_longitude": 334.2359158634829,
+          "native_node_offset_deg": 11.29834771313557,
+          "forced_beta_arcmin": 52.91807642254847,
+          "native_distance_constraint": {
+            "moon_distance": 33855.43383489055,
+            "kind": "partial",
+            "gaps": {
+              "penumbra": -309.352143802717,
+              "umbra": 1028.5103595921735,
+              "antumbra": 30.95818752610785
+            },
+            "required": {
+              "feasible": true,
+              "abs_arc_limit_deg": 17.687783867312287,
+              "change_abs_arc_deg": 6.3894361541767175,
+              "limiting_node_shift_deg": -6.3894361541767175,
+              "same_branch_offset_deg": 11.29834771313557,
+              "interval": {
+                "kind": "none",
+                "beta_min_arcmin": 81.99735144444276,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 17.687783867312287,
+                "arg_max_deg": 90.0
+              },
+              "allowed_shifts_deg": [
+                [
+                  -90.0,
+                  -6.3894361541767175
+                ],
+                [
+                  28.986131580447857,
+                  90.0
+                ]
+              ]
+            }
+          },
+          "candidates": [],
+          "reason": "Required manda exceeds the frozen epicycle maximum"
+        }
+      },
+      "reference_geometry": {
+        "relative_reference_node": -19.492131689710334,
+        "relative_native_node": -11.298347713624082,
+        "relative_node_error": 8.193783976086252,
+        "reference_signed_beta_arcmin": 105.24757263941474,
+        "reference_elongation_deg": -0.009831580659692918,
+        "reference_distance_ratio": 398.9129951680254
+      }
+    },
+    {
+      "k": 126838,
+      "body": "SE",
+      "day": 1872799.6072218355,
+      "phase_ut": "2026-08-12T15:31:32",
+      "nodes": {
+        "branch": "descending",
+        "branch_deg": 180,
+        "offset": -19.864299968084197,
+        "alignment_offset": -19.86429996759398,
+        "node_exact_error": 0.0,
+        "phase_residual_deg": -4.902460659650387e-10,
+        "lunar_crossing": {
+          "day": 1872801.0250534168,
+          "ut": "2026-08-14T01:33:13",
+          "hours_from_phase": 34.02795795165002,
+          "residual_deg": -2.4090809347399045e-09,
+          "syzygy_residual_deg": 18.432286577201467,
+          "moon_minus_node": 179.99999999759092,
+          "alignment_minus_node": 161.56771342038945
+        },
+        "solar_axis_crossing": {
+          "day": 1872819.194977568,
+          "ut": "2026-09-01T05:37:54",
+          "hours_from_phase": 470.10613757930696,
+          "residual_deg": 8.765255188336596e-11,
+          "syzygy_residual_deg": -128.38756707850516,
+          "moon_minus_node": 51.612432921582524,
+          "alignment_minus_node": -179.99999999991232
+        }
+      },
+      "models": {
+        "inverse": {
+          "at_phase": {
+            "day": 1872799.6072218355,
+            "sun": 115.30666352620615,
+            "moon": 115.3066635257159,
+            "node": 315.1709634938001,
+            "elongation": -4.902460659650387e-10,
+            "arg": 160.1357000319158,
+            "beta": 1.526879655603018,
+            "sun_distance": 473418.96964210103,
+            "moon_distance": 32192.33369014691,
+            "distance_ratio": 14.705953727952322,
+            "centre_angular_gap": 58.779613892618016,
+            "centre_angular_inner": 90.80532678591837,
+            "centre_disc_kind": "none",
+            "cone_kind": "none",
+            "axis_x": 32179.17488363473,
+            "axis_offset": 920.3544025099094,
+            "apex": 33941.45385738441,
+            "apex_from_target_plane": 1762.2789737496823,
+            "signed_umbra_radius": 8.177579532445066,
+            "penumbral_radius": 329.7951005394865,
+            "central_axis_gap": 395.3544025099094,
+            "sun_moon_distance": 441238.90014599735,
+            "gaps": {
+              "penumbra": 65.55083710166878,
+              "umbra": 387.16700228167963,
+              "antumbra": 1463.1346552835917
+            },
+            "target_radius": 525.0,
+            "occulter_radius": 157.5,
+            "cone_slope": 0.00464034335894347
+          },
+          "refined": {
+            "kind": "none",
+            "minima": {
+              "penumbra": {
+                "gap": 62.734169649554815,
+                "day": 1872799.616301823,
+                "ut": "2026-08-12T15:44:36",
+                "axis_offset": 917.5472714961078,
+                "latitude": 1.5174934569550682,
+                "arg": 160.2638495247345
+              },
+              "umbra": {
+                "gap": 384.36817288444604,
+                "day": 1872799.6162731685,
+                "ut": "2026-08-12T15:44:34",
+                "axis_offset": 917.5472694934377,
+                "latitude": 1.5175230777584918,
+                "arg": 160.26344511278052
+              },
+              "antumbra": {
+                "gap": 1459.753101238158,
+                "day": 1872799.621809905,
+                "ut": "2026-08-12T15:52:32",
+                "axis_offset": 918.5907046440622,
+                "latitude": 1.5117996217838292,
+                "arg": 160.3415872880991
+              }
+            }
+          },
+          "bands": {
+            "intervals": [
+              {
+                "kind": "total",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 53.06399820896331,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 11.338740635022383
+              },
+              {
+                "kind": "partial",
+                "beta_min_arcmin": 53.06399820896331,
+                "beta_max_arcmin": 85.08702580060344,
+                "arg_min_deg": 11.338740635022383,
+                "arg_max_deg": 18.387987314191044
+              },
+              {
+                "kind": "none",
+                "beta_min_arcmin": 85.08702580060344,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 18.387987314191044,
+                "arg_max_deg": 90.0
+              }
+            ],
+            "roots": [
+              {
+                "beta_arcmin": 85.08702580060344,
+                "boundary": "penumbra",
+                "gap": 7.02352735970635e-08
+              },
+              {
+                "beta_arcmin": 53.06399820896331,
+                "boundary": "umbra",
+                "gap": -1.4391434888239019e-07
+              }
+            ],
+            "central_kind": "total",
+            "max_latitude_kind": "none"
+          }
+        },
+        "linear": {
+          "at_phase": {
+            "day": 1872799.6072218355,
+            "sun": 115.30666352620615,
+            "moon": 115.3066635257159,
+            "node": 315.1709634938001,
+            "elongation": -4.902460659650387e-10,
+            "arg": 160.1357000319158,
+            "beta": 1.528011515985229,
+            "sun_distance": 473418.96964210103,
+            "moon_distance": 32192.33369014691,
+            "distance_ratio": 14.705953727952322,
+            "centre_angular_gap": 58.847525515550686,
+            "centre_angular_inner": 90.87323840885102,
+            "centre_disc_kind": "none",
+            "cone_kind": "none",
+            "axis_x": 32179.15536914297,
+            "axis_offset": 921.0364522237884,
+            "apex": 33941.455256465415,
+            "apex_from_target_plane": 1762.299887322446,
+            "signed_umbra_radius": 8.17767624151631,
+            "penumbral_radius": 329.79498895209656,
+            "central_axis_gap": 396.0364522237884,
+            "sun_moon_distance": 441238.9183340504,
+            "gaps": {
+              "penumbra": 66.23298862577678,
+              "umbra": 387.8489479452419,
+              "antumbra": 1463.469018914222
+            },
+            "target_radius": 525.0,
+            "occulter_radius": 157.5,
+            "cone_slope": 0.004640343167666573
+          },
+          "refined": {
+            "kind": "none",
+            "minima": {
+              "penumbra": {
+                "gap": 63.41008180653182,
+                "day": 1872799.6163151949,
+                "ut": "2026-08-12T15:44:38",
+                "axis_offset": 918.2230971661937,
+                "latitude": 1.5186045263156436,
+                "arg": 160.2640382481223
+              },
+              "umbra": {
+                "gap": 385.04390789030265,
+                "day": 1872799.6162865097,
+                "ut": "2026-08-12T15:44:35",
+                "axis_offset": 918.2230951572146,
+                "latitude": 1.5186342008703175,
+                "arg": 160.2636334024121
+              },
+              "antumbra": {
+                "gap": 1460.0814682706607,
+                "day": 1872799.6218239884,
+                "ut": "2026-08-12T15:52:34",
+                "axis_offset": 919.2660482949484,
+                "latitude": 1.5129057342910532,
+                "arg": 160.34178605360063
+              }
+            }
+          },
+          "bands": {
+            "intervals": [
+              {
+                "kind": "total",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 53.06399820896331,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 11.33016399305022
+              },
+              {
+                "kind": "partial",
+                "beta_min_arcmin": 53.06399820896331,
+                "beta_max_arcmin": 85.08702580060344,
+                "arg_min_deg": 11.33016399305022,
+                "arg_max_deg": 18.37397898594797
+              },
+              {
+                "kind": "none",
+                "beta_min_arcmin": 85.08702580060344,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 18.37397898594797,
+                "arg_max_deg": 90.0
+              }
+            ],
+            "roots": [
+              {
+                "beta_arcmin": 85.08702580060344,
+                "boundary": "penumbra",
+                "gap": 7.02352735970635e-08
+              },
+              {
+                "beta_arcmin": 53.06399820896331,
+                "boundary": "umbra",
+                "gap": -1.4391434888239019e-07
+              }
+            ],
+            "central_kind": "total",
+            "max_latitude_kind": "none"
+          }
+        }
+      },
+      "id": "SE09566",
+      "date": "2026-08-12",
+      "expected": "total",
+      "native_prior": "none",
+      "reference_phase": "2026-08-12T17:37:00",
+      "phase_error_minutes": -125.46722363680601,
+      "reverse": {
+        "inverse": {
+          "feasible": true,
+          "abs_arc_limit_deg": 11.338740635022383,
+          "change_abs_arc_deg": -8.525559333061814,
+          "limiting_node_shift_deg": -8.525559333061814,
+          "same_branch_offset_deg": -19.864299968084197,
+          "interval": {
+            "kind": "total",
+            "beta_min_arcmin": 0.0,
+            "beta_max_arcmin": 53.06399820896331,
+            "arg_min_deg": 0.0,
+            "arg_max_deg": 11.338740635022383
+          },
+          "allowed_shifts_deg": [
+            [
+              -31.20304060310658,
+              -8.525559333061814
+            ]
+          ]
+        },
+        "linear": {
+          "feasible": true,
+          "abs_arc_limit_deg": 11.33016399305022,
+          "change_abs_arc_deg": -8.534135975033976,
+          "limiting_node_shift_deg": -8.534135975033976,
+          "same_branch_offset_deg": -19.864299968084197,
+          "interval": {
+            "kind": "total",
+            "beta_min_arcmin": 0.0,
+            "beta_max_arcmin": 53.06399820896331,
+            "arg_min_deg": 0.0,
+            "arg_max_deg": 11.33016399305022
+          },
+          "allowed_shifts_deg": [
+            [
+              -31.194463961134417,
+              -8.534135975033976
+            ]
+          ]
+        }
+      },
+      "reference_clock_inverse": {
+        "inverse": {
+          "day": 1872799.694351852,
+          "ut": "2026-08-12T17:37:00",
+          "native_phase_residual_deg": 1.1416992269207071,
+          "actual_manda_deg": 3.1295606214865757,
+          "required_manda_deg": 1.9878613945658685,
+          "required_minus_actual_deg": -1.1416992269207071,
+          "manda_limit_deg": 5.019391741071429,
+          "node": 315.1663471638151,
+          "target_longitude": 115.39004872732309,
+          "native_node_offset_deg": -19.77629843649197,
+          "forced_beta_arcmin": 91.22604357686745,
+          "native_distance_constraint": {
+            "moon_distance": 32211.894942107512,
+            "kind": "none",
+            "gaps": {
+              "penumbra": 62.14497280548096,
+              "umbra": 383.9907021008438,
+              "antumbra": 1441.1111959268023
+            },
+            "required": {
+              "feasible": true,
+              "abs_arc_limit_deg": 11.328846712467113,
+              "change_abs_arc_deg": -8.447451724024857,
+              "limiting_node_shift_deg": -8.447451724024857,
+              "same_branch_offset_deg": -19.77629843649197,
+              "interval": {
+                "kind": "total",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 53.01865445973817,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 11.328846712467113
+              },
+              "allowed_shifts_deg": [
+                [
+                  -31.105145148959082,
+                  -8.447451724024857
+                ]
+              ]
+            }
+          },
+          "candidates": [
+            {
+              "anomaly_deg": 336.6200312876755,
+              "required_apsis_deg": 136.7821560450817,
+              "frozen_apsis_deg": 254.76028159650224,
+              "apsis_difference_deg": -117.97812555142053,
+              "karna": 3739.672700663416,
+              "closure_deg": 0.0,
+              "moon_distance": 37393.885071368735,
+              "kind": "none",
+              "gaps": {
+                "penumbra": 192.20833970596152,
+                "umbra": 3462.132372955805,
+                "antumbra": 534.2113510319134
+              },
+              "required": {
+                "feasible": false,
+                "reason": "No such type at these distances for any nodal arc"
+              }
+            },
+            {
+              "anomaly_deg": 203.37996871232448,
+              "required_apsis_deg": 270.02221862043274,
+              "frozen_apsis_deg": 254.76028159650224,
+              "apsis_difference_deg": 15.2619370239305,
+              "karna": 3183.2567049074373,
+              "closure_deg": 0.0,
+              "moon_distance": 31830.147957829573,
+              "kind": "none",
+              "gaps": {
+                "penumbra": 52.68415312128411,
+                "umbra": 370.4410377426184,
+                "antumbra": 1807.9196811970542
+              },
+              "required": {
+                "feasible": true,
+                "abs_arc_limit_deg": 11.519500708276604,
+                "change_abs_arc_deg": -8.256797728215366,
+                "limiting_node_shift_deg": -8.256797728215366,
+                "same_branch_offset_deg": -19.77629843649197,
+                "interval": {
+                  "kind": "total",
+                  "beta_min_arcmin": 0.0,
+                  "beta_max_arcmin": 53.89241983706597,
+                  "arg_min_deg": 0.0,
+                  "arg_max_deg": 11.519500708276604
+                },
+                "allowed_shifts_deg": [
+                  [
+                    -31.295799144768573,
+                    -8.256797728215366
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "linear": {
+          "day": 1872799.694351852,
+          "ut": "2026-08-12T17:37:00",
+          "native_phase_residual_deg": 1.1416992269207071,
+          "actual_manda_deg": 3.1295606214865757,
+          "required_manda_deg": 1.9878613945658685,
+          "required_minus_actual_deg": -1.1416992269207071,
+          "manda_limit_deg": 5.019391741071429,
+          "node": 315.1663471638151,
+          "target_longitude": 115.39004872732309,
+          "native_node_offset_deg": -19.77629843649197,
+          "forced_beta_arcmin": 91.29366851650931,
+          "native_distance_constraint": {
+            "moon_distance": 32211.894942107512,
+            "kind": "none",
+            "gaps": {
+              "penumbra": 62.82469227912077,
+              "umbra": 384.67021728489965,
+              "antumbra": 1441.4466418283973
+            },
+            "required": {
+              "feasible": true,
+              "abs_arc_limit_deg": 11.320277399326473,
+              "change_abs_arc_deg": -8.456021037165497,
+              "limiting_node_shift_deg": -8.456021037165497,
+              "same_branch_offset_deg": -19.77629843649197,
+              "interval": {
+                "kind": "total",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 53.01865445973817,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 11.320277399326473
+              },
+              "allowed_shifts_deg": [
+                [
+                  -31.09657583581844,
+                  -8.456021037165497
+                ]
+              ]
+            }
+          },
+          "candidates": [
+            {
+              "anomaly_deg": 336.6200312876755,
+              "required_apsis_deg": 136.7821560450817,
+              "frozen_apsis_deg": 254.76028159650224,
+              "apsis_difference_deg": -117.97812555142053,
+              "karna": 3739.672700663416,
+              "closure_deg": 0.0,
+              "moon_distance": 37393.885071368735,
+              "kind": "none",
+              "gaps": {
+                "penumbra": 193.0067770132432,
+                "umbra": 3462.324408143883,
+                "antumbra": 535.0097733156003
+              },
+              "required": {
+                "feasible": false,
+                "reason": "No such type at these distances for any nodal arc"
+              }
+            },
+            {
+              "anomaly_deg": 203.37996871232448,
+              "required_apsis_deg": 270.02221862043274,
+              "frozen_apsis_deg": 254.76028159650224,
+              "apsis_difference_deg": 15.2619370239305,
+              "karna": 3183.2567049074373,
+              "closure_deg": 0.0,
+              "moon_distance": 31830.147957829573,
+              "kind": "none",
+              "gaps": {
+                "penumbra": 53.355236980379914,
+                "umbra": 371.111920409826,
+                "antumbra": 1808.199041187806
+              },
+              "required": {
+                "feasible": true,
+                "abs_arc_limit_deg": 11.510790169953882,
+                "change_abs_arc_deg": -8.265508266538088,
+                "limiting_node_shift_deg": -8.265508266538088,
+                "same_branch_offset_deg": -19.77629843649197,
+                "interval": {
+                  "kind": "total",
+                  "beta_min_arcmin": 0.0,
+                  "beta_max_arcmin": 53.89241983706597,
+                  "arg_min_deg": 0.0,
+                  "arg_max_deg": 11.510790169953882
+                },
+                "allowed_shifts_deg": [
+                  [
+                    -31.287088606445852,
+                    -8.265508266538088
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "reference_geometry": {
+        "relative_reference_node": -170.24838126162177,
+        "relative_native_node": -160.22370156350803,
+        "relative_node_error": 10.024679698113744,
+        "reference_signed_beta_arcmin": 53.75211686726473,
+        "reference_elongation_deg": -0.0030742430625707584,
+        "reference_distance_ratio": 413.09298881872746
+      }
+    },
+    {
+      "k": 126839,
+      "body": "LE",
+      "day": 1872814.938952231,
+      "phase_ut": "2026-08-27T23:29:13",
+      "nodes": {
+        "branch": "ascending",
+        "branch_deg": 0,
+        "offset": -4.332066108547792,
+        "alignment_offset": -4.332066111283325,
+        "node_exact_error": 0.0,
+        "phase_residual_deg": 2.735532689257525e-09,
+        "lunar_crossing": {
+          "day": 1872815.2812482002,
+          "ut": "2026-08-28T07:42:08",
+          "hours_from_phase": 8.215103259310126,
+          "residual_deg": 5.305196282279212e-09,
+          "syzygy_residual_deg": 3.983928541807501,
+          "moon_minus_node": 5.305196282279212e-09,
+          "alignment_minus_node": -3.983928536502276
+        },
+        "solar_axis_crossing": {
+          "day": 1872819.194977568,
+          "ut": "2026-09-01T05:37:54",
+          "hours_from_phase": 102.14460808597505,
+          "residual_deg": 8.770939530222677e-11,
+          "syzygy_residual_deg": 51.612432921494815,
+          "moon_minus_node": 51.612432921582524,
+          "alignment_minus_node": 8.770939530222677e-11
+        }
+      },
+      "models": {
+        "inverse": {
+          "at_phase": {
+            "day": 1872814.938952231,
+            "sun": 130.02659033083523,
+            "moon": 310.02659033357077,
+            "node": 314.35865644211856,
+            "elongation": -179.99999999726447,
+            "arg": -4.332066108547792,
+            "beta": -0.3397595910843612,
+            "sun_distance": 470050.5558421787,
+            "moon_distance": 36147.385347699266,
+            "distance_ratio": 13.003722159176771,
+            "centre_angular_gap": -32.239718765785575,
+            "centre_angular_inner": -2.27987548575344,
+            "centre_disc_kind": "total",
+            "cone_kind": "total",
+            "axis_x": 36146.74980635773,
+            "axis_offset": 214.34997467005047,
+            "apex": 146890.79870068084,
+            "apex_from_target_plane": 110744.04889432312,
+            "signed_umbra_radius": 395.808493001612,
+            "central_axis_gap": 56.84997467005047,
+            "gaps": {
+              "outer": -157.5,
+              "inner": -23.957359360408987
+            },
+            "target_radius": 157.5,
+            "occulter_radius": 525.0,
+            "cone_slope": 0.003574083636578161
+          },
+          "refined": {
+            "kind": "total",
+            "minima": {
+              "outer": {
+                "gap": -157.5,
+                "day": 1872814.9827022306,
+                "ut": "2026-08-28T00:32:13",
+                "axis_offset": 370.68953382409825,
+                "latitude": -0.2966167747244667,
+                "arg": -3.779852736287978
+              },
+              "inner": {
+                "gap": -24.742049026949474,
+                "day": 1872814.9414460636,
+                "ut": "2026-08-27T23:32:49",
+                "axis_offset": 213.570804244532,
+                "latitude": -0.33730036917473094,
+                "arg": -4.3005889047295796
+              }
+            }
+          },
+          "bands": {
+            "intervals": [
+              {
+                "kind": "total",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 22.664117019739933,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 4.818142054249792
+              },
+              {
+                "kind": "partial",
+                "beta_min_arcmin": 22.664117019739933,
+                "beta_max_arcmin": 52.62500859273132,
+                "arg_min_deg": 4.818142054249792,
+                "arg_max_deg": 11.24304912684385
+              },
+              {
+                "kind": "none",
+                "beta_min_arcmin": 52.62500859273132,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 11.24304912684385,
+                "arg_max_deg": 90.0
+              }
+            ],
+            "roots": [
+              {
+                "beta_arcmin": 52.62500859273132,
+                "boundary": "outer",
+                "gap": -1.1510897479638516e-07
+              },
+              {
+                "beta_arcmin": 22.664117019739933,
+                "boundary": "inner",
+                "gap": -1.0211039125351817e-07
+              }
+            ],
+            "central_kind": "total",
+            "max_latitude_kind": "none"
+          }
+        },
+        "linear": {
+          "at_phase": {
+            "day": 1872814.938952231,
+            "sun": 130.02659033083523,
+            "moon": 310.02659033357077,
+            "node": 314.35865644211856,
+            "elongation": -179.99999999726447,
+            "arg": -4.332066108547792,
+            "beta": -0.3400114514187454,
+            "sun_distance": 470050.5558421787,
+            "moon_distance": 36147.385347699266,
+            "distance_ratio": 13.003722159176771,
+            "centre_angular_gap": -32.22460714572252,
+            "centre_angular_inner": -2.264763865690391,
+            "centre_disc_kind": "total",
+            "cone_kind": "total",
+            "axis_x": 36146.748863770576,
+            "axis_offset": 214.50886826486345,
+            "apex": 146890.79870068084,
+            "apex_from_target_plane": 110744.04983691027,
+            "signed_umbra_radius": 395.8084963704973,
+            "central_axis_gap": 57.00886826486345,
+            "gaps": {
+              "outer": -157.5,
+              "inner": -23.79847014930931
+            },
+            "target_radius": 157.5,
+            "occulter_radius": 525.0,
+            "cone_slope": 0.003574083636578161
+          },
+          "refined": {
+            "kind": "total",
+            "minima": {
+              "outer": {
+                "gap": -157.5,
+                "day": 1872814.9827022306,
+                "ut": "2026-08-28T00:32:13",
+                "axis_offset": 370.7594719594562,
+                "latitude": -0.29683665372722756,
+                "arg": -3.779852736287978
+              },
+              "inner": {
+                "gap": -24.584895580836616,
+                "day": 1872814.9414497283,
+                "ut": "2026-08-27T23:32:49",
+                "axis_offset": 213.7279701276283,
+                "latitude": -0.3375467899408034,
+                "arg": -4.300542648126793
+              }
+            }
+          },
+          "bands": {
+            "intervals": [
+              {
+                "kind": "total",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 22.664117019739933,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 4.814560659341883
+              },
+              {
+                "kind": "partial",
+                "beta_min_arcmin": 22.664117019739933,
+                "beta_max_arcmin": 52.62500859273132,
+                "arg_min_deg": 4.814560659341883,
+                "arg_max_deg": 11.234658379742886
+              },
+              {
+                "kind": "none",
+                "beta_min_arcmin": 52.62500859273132,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 11.234658379742886,
+                "arg_max_deg": 90.0
+              }
+            ],
+            "roots": [
+              {
+                "beta_arcmin": 52.62500859273132,
+                "boundary": "outer",
+                "gap": -1.1510897479638516e-07
+              },
+              {
+                "beta_arcmin": 22.664117019739933,
+                "boundary": "inner",
+                "gap": -1.0211039125351817e-07
+              }
+            ],
+            "central_kind": "total",
+            "max_latitude_kind": "none"
+          }
+        }
+      },
+      "id": "LE09709",
+      "date": "2026-08-28",
+      "expected": "partial",
+      "native_prior": "total",
+      "reference_phase": "2026-08-28T04:18:00",
+      "phase_error_minutes": -288.7754540517926,
+      "reverse": {
+        "inverse": {
+          "feasible": true,
+          "abs_arc_limit_deg": 4.818142054249792,
+          "change_abs_arc_deg": 0.48607594570199986,
+          "limiting_node_shift_deg": 0.48607594570199986,
+          "same_branch_offset_deg": -4.332066108547792,
+          "interval": {
+            "kind": "partial",
+            "beta_min_arcmin": 22.664117019739933,
+            "beta_max_arcmin": 52.62500859273132,
+            "arg_min_deg": 4.818142054249792,
+            "arg_max_deg": 11.24304912684385
+          },
+          "allowed_shifts_deg": [
+            [
+              -15.575115235391642,
+              -9.150208162797584
+            ],
+            [
+              0.48607594570199986,
+              6.910983018296058
+            ]
+          ]
+        },
+        "linear": {
+          "feasible": true,
+          "abs_arc_limit_deg": 4.814560659341883,
+          "change_abs_arc_deg": 0.4824945507940903,
+          "limiting_node_shift_deg": 0.4824945507940903,
+          "same_branch_offset_deg": -4.332066108547792,
+          "interval": {
+            "kind": "partial",
+            "beta_min_arcmin": 22.664117019739933,
+            "beta_max_arcmin": 52.62500859273132,
+            "arg_min_deg": 4.814560659341883,
+            "arg_max_deg": 11.234658379742886
+          },
+          "allowed_shifts_deg": [
+            [
+              -15.566724488290678,
+              -9.146626767889675
+            ],
+            [
+              0.4824945507940903,
+              6.902592271195093
+            ]
+          ]
+        }
+      },
+      "reference_clock_inverse": {
+        "inverse": {
+          "day": 1872815.1394907408,
+          "ut": "2026-08-28T04:18:00",
+          "native_phase_residual_deg": 2.329434751789506,
+          "actual_manda_deg": -4.363457564396867,
+          "required_manda_deg": -6.692892316186374,
+          "required_minus_actual_deg": -2.329434751789506,
+          "manda_limit_deg": 5.019391741071429,
+          "node": 314.3480314936354,
+          "target_longitude": 310.21992627214354,
+          "native_node_offset_deg": -4.1281052214918645,
+          "forced_beta_arcmin": -19.429483395920503,
+          "native_distance_constraint": {
+            "moon_distance": 36034.88588300558,
+            "kind": "total",
+            "gaps": {
+              "outer": -157.5,
+              "inner": -35.030301836881364
+            },
+            "required": {
+              "feasible": true,
+              "abs_arc_limit_deg": 4.84106049869029,
+              "change_abs_arc_deg": 0.7129552771984251,
+              "limiting_node_shift_deg": 0.7129552771984251,
+              "same_branch_offset_deg": -4.1281052214918645,
+              "interval": {
+                "kind": "partial",
+                "beta_min_arcmin": 22.771550083416514,
+                "beta_max_arcmin": 52.82599878322799,
+                "arg_min_deg": 4.84106049869029,
+                "arg_max_deg": 11.286809598734845
+              },
+              "allowed_shifts_deg": [
+                [
+                  -15.41491482022671,
+                  -8.969165720182154
+                ],
+                [
+                  0.7129552771984251,
+                  7.15870437724298
+                ]
+              ]
+            }
+          },
+          "candidates": [],
+          "reason": "Required manda exceeds the frozen epicycle maximum"
+        },
+        "linear": {
+          "day": 1872815.1394907408,
+          "ut": "2026-08-28T04:18:00",
+          "native_phase_residual_deg": 2.329434751789506,
+          "actual_manda_deg": -4.363457564396867,
+          "required_manda_deg": -6.692892316186374,
+          "required_minus_actual_deg": -2.329434751789506,
+          "manda_limit_deg": 5.019391741071429,
+          "node": 314.3480314936354,
+          "target_longitude": 310.21992627214354,
+          "native_node_offset_deg": -4.1281052214918645,
+          "forced_beta_arcmin": -19.443886274642466,
+          "native_distance_constraint": {
+            "moon_distance": 36034.88588300558,
+            "kind": "total",
+            "gaps": {
+              "outer": -157.5,
+              "inner": -34.87933551345884
+            },
+            "required": {
+              "feasible": true,
+              "abs_arc_limit_deg": 4.8374621271568685,
+              "change_abs_arc_deg": 0.709356905665004,
+              "limiting_node_shift_deg": 0.709356905665004,
+              "same_branch_offset_deg": -4.1281052214918645,
+              "interval": {
+                "kind": "partial",
+                "beta_min_arcmin": 22.771550083416514,
+                "beta_max_arcmin": 52.82599878322799,
+                "arg_min_deg": 4.8374621271568685,
+                "arg_max_deg": 11.27827142419697
+              },
+              "allowed_shifts_deg": [
+                [
+                  -15.406376645688834,
+                  -8.965567348648733
+                ],
+                [
+                  0.709356905665004,
+                  7.150166202705105
+                ]
+              ]
+            }
+          },
+          "candidates": [],
+          "reason": "Required manda exceeds the frozen epicycle maximum"
+        }
+      },
+      "reference_geometry": {
+        "relative_reference_node": 174.9337708717194,
+        "relative_native_node": -175.8718947789818,
+        "relative_node_error": 9.1943343492988,
+        "reference_signed_beta_arcmin": 27.99163042560762,
+        "reference_elongation_deg": 179.9901821717856,
+        "reference_distance_ratio": 387.0873738806996
+      }
+    },
+    {
+      "k": 126840,
+      "body": "SE",
+      "day": 1872828.9747531295,
+      "phase_ut": "2026-09-11T00:20:47",
+      "nodes": {
+        "branch": "descending",
+        "branch_deg": 180,
+        "offset": 9.99094836717535,
+        "alignment_offset": 9.990948369696753,
+        "node_exact_error": 0.0,
+        "phase_residual_deg": -2.5213751086994307e-09,
+        "lunar_crossing": {
+          "day": 1872828.254015672,
+          "ut": "2026-09-10T07:02:55",
+          "hours_from_phase": -17.29769898019731,
+          "residual_deg": -1.8686705516302027e-09,
+          "syzygy_residual_deg": -9.253195346062995,
+          "moon_minus_node": 179.99999999813133,
+          "alignment_minus_node": -170.7468046558057
+        },
+        "solar_axis_crossing": {
+          "day": 1872819.194977568,
+          "ut": "2026-09-01T05:37:54",
+          "hours_from_phase": -234.71461347676814,
+          "residual_deg": 8.765255188336596e-11,
+          "syzygy_residual_deg": -128.38756707850516,
+          "moon_minus_node": 51.612432921582524,
+          "alignment_minus_node": -179.99999999991232
+        }
+      },
+      "models": {
+        "inverse": {
+          "at_phase": {
+            "day": 1872828.9747531295,
+            "sun": 143.60595880763603,
+            "moon": 143.60595880511465,
+            "node": 313.6150104379393,
+            "elongation": -2.5213751086994307e-09,
+            "arg": -170.00905163282465,
+            "beta": -0.7801339241432201,
+            "sun_distance": 466560.13728141325,
+            "moon_distance": 33068.925069859724,
+            "distance_ratio": 14.108717966966937,
+            "centre_angular_gap": 14.185340254291532,
+            "centre_angular_inner": 46.68185847023815,
+            "centre_disc_kind": "none",
+            "cone_kind": "total",
+            "axis_x": 33065.3742578724,
+            "axis_offset": 484.5930899489581,
+            "apex": 33345.73164322747,
+            "apex_from_target_plane": 280.3573853550697,
+            "signed_umbra_radius": 1.3241961119900054,
+            "penumbral_radius": 337.70285064001155,
+            "central_axis_gap": -40.406910051041905,
+            "sun_moon_distance": 433494.51136195706,
+            "gaps": {
+              "penumbra": -378.1119420628648,
+              "umbra": -41.73649670206049,
+              "antumbra": 34.848842411422766
+            },
+            "target_radius": 525.0,
+            "occulter_radius": 157.5,
+            "cone_slope": 0.004723243193015629
+          },
+          "refined": {
+            "kind": "total",
+            "minima": {
+              "penumbra": {
+                "gap": -379.82207398151604,
+                "day": 1872828.9696331592,
+                "ut": "2026-09-11T00:13:24",
+                "axis_offset": 482.8676579009368,
+                "latitude": -0.7746748670636426,
+                "arg": -170.07955520243422
+              },
+              "umbra": {
+                "gap": -43.47526605767473,
+                "day": 1872828.969590527,
+                "ut": "2026-09-11T00:13:21",
+                "axis_offset": 482.86764941064155,
+                "latitude": -0.7746294113831218,
+                "arg": -170.08014226127773
+              },
+              "antumbra": {
+                "gap": 34.43698090582404,
+                "day": 1872828.972057804,
+                "ut": "2026-09-11T00:16:54",
+                "axis_offset": 483.25892257254714,
+                "latitude": -0.7772600918655966,
+                "arg": -170.04616709637048
+              }
+            }
+          },
+          "bands": {
+            "intervals": [
+              {
+                "kind": "both",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 42.911659328383394,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 9.152255222273139
+              },
+              {
+                "kind": "total",
+                "beta_min_arcmin": 42.911659328383394,
+                "beta_max_arcmin": 50.840174586628564,
+                "arg_min_deg": 9.152255222273139,
+                "arg_max_deg": 10.85886443842467
+              },
+              {
+                "kind": "partial",
+                "beta_min_arcmin": 50.840174586628564,
+                "beta_max_arcmin": 83.3339577721199,
+                "arg_min_deg": 10.85886443842467,
+                "arg_max_deg": 17.998354518886615
+              },
+              {
+                "kind": "none",
+                "beta_min_arcmin": 83.3339577721199,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 17.998354518886615,
+                "arg_max_deg": 90.0
+              }
+            ],
+            "roots": [
+              {
+                "beta_arcmin": 83.3339577721199,
+                "boundary": "penumbra",
+                "gap": -1.9219669411540963e-08
+              },
+              {
+                "beta_arcmin": 50.840174586628564,
+                "boundary": "umbra",
+                "gap": -1.3594478787126718e-07
+              },
+              {
+                "beta_arcmin": 42.911659328383394,
+                "boundary": "antumbra",
+                "gap": 8.573954346502433e-08
+              }
+            ],
+            "central_kind": "both",
+            "max_latitude_kind": "none"
+          }
+        },
+        "linear": {
+          "at_phase": {
+            "day": 1872828.9747531295,
+            "sun": 143.60595880763603,
+            "moon": 143.60595880511465,
+            "node": 313.6150104379393,
+            "elongation": -2.5213751086994307e-09,
+            "arg": -170.00905163282465,
+            "beta": -0.780712229498404,
+            "sun_distance": 466560.13728141325,
+            "moon_distance": 33068.925069859724,
+            "distance_ratio": 14.108717966966937,
+            "centre_angular_gap": 14.220038575602565,
+            "centre_angular_inner": 46.71655679154918,
+            "centre_disc_kind": "none",
+            "cone_kind": "total",
+            "axis_x": 33065.3689916825,
+            "axis_offset": 484.95228618722746,
+            "apex": 33345.732019609924,
+            "apex_from_target_plane": 280.3630279274221,
+            "signed_umbra_radius": 1.3242227482845976,
+            "penumbral_radius": 337.7028199058255,
+            "central_axis_gap": -40.04771381277254,
+            "sun_moon_distance": 433494.516254929,
+            "gaps": {
+              "penumbra": -377.75272042500706,
+              "umbra": -41.37733110625902,
+              "antumbra": 35.162607915640024
+            },
+            "target_radius": 525.0,
+            "occulter_radius": 157.5,
+            "cone_slope": 0.004723243139703083
+          },
+          "refined": {
+            "kind": "total",
+            "minima": {
+              "penumbra": {
+                "gap": -379.466655827184,
+                "day": 1872828.9696256043,
+                "ut": "2026-09-11T00:13:24",
+                "axis_offset": 483.22302848163457,
+                "latitude": -0.7752410644680533,
+                "arg": -170.0796592355812
+              },
+              "umbra": {
+                "gap": -43.1199453341078,
+                "day": 1872828.9695829395,
+                "ut": "2026-09-11T00:13:20",
+                "axis_offset": 483.2230199832618,
+                "latitude": -0.7751955403108398,
+                "arg": -170.08024674328578
+              },
+              "antumbra": {
+                "gap": 34.748654355095596,
+                "day": 1872828.9720502216,
+                "ut": "2026-09-11T00:16:53",
+                "axis_offset": 483.61400640383715,
+                "latitude": -0.777828176355611,
+                "arg": -170.04627150784313
+              }
+            }
+          },
+          "bands": {
+            "intervals": [
+              {
+                "kind": "both",
+                "beta_min_arcmin": 0.0,
+                "beta_max_arcmin": 42.911659328383394,
+                "arg_min_deg": 0.0,
+                "arg_max_deg": 9.14541321139778
+              },
+              {
+                "kind": "total",
+                "beta_min_arcmin": 42.911659328383394,
+                "beta_max_arcmin": 50.840174586628564,
+                "arg_min_deg": 9.14541321139778,
+                "arg_max_deg": 10.850758272574389
+              },
+              {
+                "kind": "partial",
+                "beta_min_arcmin": 50.840174586628564,
+                "beta_max_arcmin": 83.3339577721199,
+                "arg_min_deg": 10.850758272574389,
+                "arg_max_deg": 17.984634807528955
+              },
+              {
+                "kind": "none",
+                "beta_min_arcmin": 83.3339577721199,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 17.984634807528955,
+                "arg_max_deg": 90.0
+              }
+            ],
+            "roots": [
+              {
+                "beta_arcmin": 83.3339577721199,
+                "boundary": "penumbra",
+                "gap": -1.9219669411540963e-08
+              },
+              {
+                "beta_arcmin": 50.840174586628564,
+                "boundary": "umbra",
+                "gap": -1.3594478787126718e-07
+              },
+              {
+                "beta_arcmin": 42.911659328383394,
+                "boundary": "antumbra",
+                "gap": 8.573954346502433e-08
+              }
+            ],
+            "central_kind": "both",
+            "max_latitude_kind": "none"
+          }
+        }
+      },
+      "id": "extra-2026-09-11",
+      "date": "2026-09-11",
+      "expected": "none",
+      "native_prior": "total",
+      "reference_phase": "2026-09-11T03:27:00",
+      "phase_error_minutes": -186.22215997427702,
+      "reverse": {
+        "inverse": {
+          "feasible": true,
+          "abs_arc_limit_deg": 17.998354518886615,
+          "change_abs_arc_deg": 8.007406151711265,
+          "limiting_node_shift_deg": -8.007406151711265,
+          "same_branch_offset_deg": 9.99094836717535,
+          "interval": {
+            "kind": "none",
+            "beta_min_arcmin": 83.3339577721199,
+            "beta_max_arcmin": 270.0,
+            "arg_min_deg": 17.998354518886615,
+            "arg_max_deg": 90.0
+          },
+          "allowed_shifts_deg": [
+            [
+              -90.0,
+              -8.007406151711265
+            ],
+            [
+              27.989302886061964,
+              90.0
+            ]
+          ]
+        },
+        "linear": {
+          "feasible": true,
+          "abs_arc_limit_deg": 17.984634807528955,
+          "change_abs_arc_deg": 7.993686440353606,
+          "limiting_node_shift_deg": -7.993686440353606,
+          "same_branch_offset_deg": 9.99094836717535,
+          "interval": {
+            "kind": "none",
+            "beta_min_arcmin": 83.3339577721199,
+            "beta_max_arcmin": 270.0,
+            "arg_min_deg": 17.984634807528955,
+            "arg_max_deg": 90.0
+          },
+          "allowed_shifts_deg": [
+            [
+              -90.0,
+              -7.993686440353606
+            ],
+            [
+              27.975583174704305,
+              90.0
+            ]
+          ]
+        }
+      },
+      "reference_clock_inverse": {
+        "inverse": {
+          "day": 1872829.104074074,
+          "ut": "2026-09-11T03:27:00",
+          "native_phase_residual_deg": 1.6481566992183048,
+          "actual_manda_deg": 4.464771974841028,
+          "required_manda_deg": 2.8166152756227234,
+          "required_minus_actual_deg": -1.6481566992183048,
+          "manda_limit_deg": 5.019391741071429,
+          "node": 313.6081587445963,
+          "target_longitude": 143.73173968886547,
+          "native_node_offset_deg": 10.123580944269179,
+          "forced_beta_arcmin": -47.42421600198311,
+          "native_distance_constraint": {
+            "moon_distance": 33146.25492867656,
+            "kind": "total",
+            "gaps": {
+              "penumbra": -370.97299925131614,
+              "umbra": -33.69981295245941,
+              "antumbra": 3.3525490196133205
+            },
+            "required": {
+              "feasible": true,
+              "abs_arc_limit_deg": 17.961951299147895,
+              "change_abs_arc_deg": 7.838370354878716,
+              "limiting_node_shift_deg": -7.838370354878716,
+              "same_branch_offset_deg": 10.123580944269179,
+              "interval": {
+                "kind": "none",
+                "beta_min_arcmin": 83.17016940156464,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 17.961951299147895,
+                "arg_max_deg": 90.0
+              },
+              "allowed_shifts_deg": [
+                [
+                  -90.0,
+                  -7.838370354878716
+                ],
+                [
+                  28.085532243417074,
+                  90.0
+                ]
+              ]
+            }
+          },
+          "candidates": [
+            {
+              "anomaly_deg": 325.8116120521397,
+              "required_apsis_deg": 175.10351236110301,
+              "frozen_apsis_deg": 258.0361300882413,
+              "apsis_difference_deg": -82.93261772713828,
+              "karna": 3710.636826317735,
+              "closure_deg": 0.0,
+              "moon_distance": 37103.54839349943,
+              "kind": "partial",
+              "gaps": {
+                "penumbra": -330.56664089819424,
+                "umbra": 3581.9234849870027,
+                "antumbra": 11.646036771583113
+              },
+              "required": {
+                "feasible": true,
+                "abs_arc_limit_deg": 16.28367589797054,
+                "change_abs_arc_deg": 6.1600949537013605,
+                "limiting_node_shift_deg": -6.1600949537013605,
+                "same_branch_offset_deg": 10.123580944269179,
+                "interval": {
+                  "kind": "none",
+                  "beta_min_arcmin": 75.61913421086501,
+                  "beta_max_arcmin": 270.0,
+                  "arg_min_deg": 16.28367589797054,
+                  "arg_max_deg": 90.0
+                },
+                "allowed_shifts_deg": [
+                  [
+                    -90.0,
+                    -6.1600949537013605
+                  ],
+                  [
+                    26.40725684223972,
+                    90.0
+                  ]
+                ]
+              }
+            },
+            {
+              "anomaly_deg": 214.1883879478603,
+              "required_apsis_deg": 286.7267364653825,
+              "frozen_apsis_deg": 258.0361300882413,
+              "apsis_difference_deg": 28.690606377141194,
+              "karna": 3209.1523474308065,
+              "closure_deg": 0.0,
+              "moon_distance": 32089.084703870565,
+              "kind": "total",
+              "gaps": {
+                "penumbra": -381.6427467526931,
+                "umbra": -55.92093747430988,
+                "antumbra": 887.769794892153
+              },
+              "required": {
+                "feasible": true,
+                "abs_arc_limit_deg": 18.480369813164728,
+                "change_abs_arc_deg": 8.35678886889555,
+                "limiting_node_shift_deg": -8.35678886889555,
+                "same_branch_offset_deg": 10.123580944269179,
+                "interval": {
+                  "kind": "none",
+                  "beta_min_arcmin": 85.50268076418433,
+                  "beta_max_arcmin": 270.0,
+                  "arg_min_deg": 18.480369813164728,
+                  "arg_max_deg": 90.0
+                },
+                "allowed_shifts_deg": [
+                  [
+                    -90.0,
+                    -8.35678886889555
+                  ],
+                  [
+                    28.603950757433907,
+                    90.0
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "linear": {
+          "day": 1872829.104074074,
+          "ut": "2026-09-11T03:27:00",
+          "native_phase_residual_deg": 1.6481566992183048,
+          "actual_manda_deg": 4.464771974841028,
+          "required_manda_deg": 2.8166152756227234,
+          "required_minus_actual_deg": -1.6481566992183048,
+          "manda_limit_deg": 5.019391741071429,
+          "node": 313.6081587445963,
+          "target_longitude": 143.73173968886547,
+          "native_node_offset_deg": 10.123580944269179,
+          "forced_beta_arcmin": -47.45937109168066,
+          "native_distance_constraint": {
+            "moon_distance": 33146.25492867656,
+            "kind": "total",
+            "gaps": {
+              "penumbra": -370.6081293721122,
+              "umbra": -33.33500080322949,
+              "antumbra": 3.6945635940514876
+            },
+            "required": {
+              "feasible": true,
+              "abs_arc_limit_deg": 17.948258553138192,
+              "change_abs_arc_deg": 7.824677608869013,
+              "limiting_node_shift_deg": -7.824677608869013,
+              "same_branch_offset_deg": 10.123580944269179,
+              "interval": {
+                "kind": "none",
+                "beta_min_arcmin": 83.17016940156464,
+                "beta_max_arcmin": 270.0,
+                "arg_min_deg": 17.948258553138192,
+                "arg_max_deg": 90.0
+              },
+              "allowed_shifts_deg": [
+                [
+                  -90.0,
+                  -7.824677608869013
+                ],
+                [
+                  28.07183949740737,
+                  90.0
+                ]
+              ]
+            }
+          },
+          "candidates": [
+            {
+              "anomaly_deg": 325.8116120521397,
+              "required_apsis_deg": 175.10351236110301,
+              "frozen_apsis_deg": 258.0361300882413,
+              "apsis_difference_deg": -82.93261772713828,
+              "karna": 3710.636826317735,
+              "closure_deg": 0.0,
+              "moon_distance": 37103.54839349943,
+              "kind": "partial",
+              "gaps": {
+                "penumbra": -330.1544460045036,
+                "umbra": 3581.9727536440323,
+                "antumbra": 12.058228324071138
+              },
+              "required": {
+                "feasible": true,
+                "abs_arc_limit_deg": 16.271226318924672,
+                "change_abs_arc_deg": 6.147645374655493,
+                "limiting_node_shift_deg": -6.147645374655493,
+                "same_branch_offset_deg": 10.123580944269179,
+                "interval": {
+                  "kind": "none",
+                  "beta_min_arcmin": 75.61913421086501,
+                  "beta_max_arcmin": 270.0,
+                  "arg_min_deg": 16.271226318924672,
+                  "arg_max_deg": 90.0
+                },
+                "allowed_shifts_deg": [
+                  [
+                    -90.0,
+                    -6.147645374655493
+                  ],
+                  [
+                    26.39480726319385,
+                    90.0
+                  ]
+                ]
+              }
+            },
+            {
+              "anomaly_deg": 214.1883879478603,
+              "required_apsis_deg": 286.7267364653825,
+              "frozen_apsis_deg": 258.0361300882413,
+              "apsis_difference_deg": 28.690606377141194,
+              "karna": 3209.1523474308065,
+              "closure_deg": 0.0,
+              "moon_distance": 32089.084703870565,
+              "kind": "total",
+              "gaps": {
+                "penumbra": -381.29037358725907,
+                "umbra": -55.56861967049474,
+                "antumbra": 887.8936578328046
+              },
+              "required": {
+                "feasible": true,
+                "abs_arc_limit_deg": 18.46629305344094,
+                "change_abs_arc_deg": 8.34271210917176,
+                "limiting_node_shift_deg": -8.34271210917176,
+                "same_branch_offset_deg": 10.123580944269179,
+                "interval": {
+                  "kind": "none",
+                  "beta_min_arcmin": 85.50268076418433,
+                  "beta_max_arcmin": 270.0,
+                  "arg_min_deg": 18.46629305344094,
+                  "arg_max_deg": 90.0
+                },
+                "allowed_shifts_deg": [
+                  [
+                    -90.0,
+                    -8.34271210917176
+                  ],
+                  [
+                    28.589873997710118,
+                    90.0
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "reference_geometry": {
+        "relative_reference_node": 161.37430680547135,
+        "relative_native_node": 169.87641905573082,
+        "relative_node_error": 8.502112250259472,
+        "reference_signed_beta_arcmin": -100.83815672701029,
+        "reference_elongation_deg": -0.005444218614655938,
+        "reference_distance_ratio": 399.89353255081573
+      }
+    }
+  ],
+  "rows": [
+    {
+      "k": 126799,
+      "body": "LE",
+      "phase_ut": "2025-01-13T19:10:47",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": 142.64102560468018,
+      "solar_axis_node_days": 71.69720310973935
+    },
+    {
+      "k": 126800,
+      "body": "SE",
+      "phase_ut": "2025-01-29T09:53:53",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": 102.76139003410935,
+      "solar_axis_node_days": 56.083942568162456
+    },
+    {
+      "k": 126801,
+      "body": "LE",
+      "phase_ut": "2025-02-12T09:37:38",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": 84.62661144509912,
+      "solar_axis_node_days": 42.09522588271648
+    },
+    {
+      "k": 126802,
+      "body": "SE",
+      "phase_ut": "2025-02-27T22:39:08",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": 47.684727888554335,
+      "solar_axis_node_days": 26.552519620396197
+    },
+    {
+      "k": 126803,
+      "body": "LE",
+      "phase_ut": "2025-03-14T01:33:17",
+      "expected": "total",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": 25.171116527169943,
+      "solar_axis_node_days": 12.431587019003928
+    },
+    {
+      "k": 126804,
+      "body": "SE",
+      "phase_ut": "2025-03-29T09:04:18",
+      "expected": "partial",
+      "native_prior": "total",
+      "types": {
+        "inverse": "total",
+        "linear": "total"
+      },
+      "central_discs": {
+        "inverse": "partial",
+        "linear": "partial"
+      },
+      "lunar_node_hours": -5.082114033401012,
+      "solar_axis_node_days": -2.8816178494598716
+    },
+    {
+      "k": 126805,
+      "body": "LE",
+      "phase_ut": "2025-04-12T18:17:31",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": -35.049561973661184,
+      "solar_axis_node_days": -17.26579954312183
+    },
+    {
+      "k": 126806,
+      "body": "SE",
+      "phase_ut": "2025-04-27T17:40:56",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": -56.06514707766473,
+      "solar_axis_node_days": -32.24039127328433
+    },
+    {
+      "k": 126807,
+      "body": "LE",
+      "phase_ut": "2025-05-12T10:52:03",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": -95.06478984095156,
+      "solar_axis_node_days": -46.9564453905914
+    },
+    {
+      "k": 126808,
+      "body": "SE",
+      "phase_ut": "2025-05-27T01:11:36",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": -105.97745133563876,
+      "solar_axis_node_days": -61.55336261354387
+    },
+    {
+      "k": 126809,
+      "body": "LE",
+      "phase_ut": "2025-06-11T02:20:05",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": -153.9277990758419,
+      "solar_axis_node_days": -76.60091155953705
+    },
+    {
+      "k": 126810,
+      "body": "SE",
+      "phase_ut": "2025-06-25T08:29:09",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": 156.58115623891354,
+      "solar_axis_node_days": 86.5139699857682
+    },
+    {
+      "k": 126811,
+      "body": "LE",
+      "phase_ut": "2025-07-10T16:10:02",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": 130.15319110639393,
+      "solar_axis_node_days": 71.19390844996087
+    },
+    {
+      "k": 126812,
+      "body": "SE",
+      "phase_ut": "2025-07-24T16:31:43",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": 105.25224159657955,
+      "solar_axis_node_days": 57.1788453029003
+    },
+    {
+      "k": 126813,
+      "body": "LE",
+      "phase_ut": "2025-08-09T04:21:44",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": 75.45827483944595,
+      "solar_axis_node_days": 41.68578208866529
+    },
+    {
+      "k": 126814,
+      "body": "SE",
+      "phase_ut": "2025-08-23T02:19:15",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": 52.227867633104324,
+      "solar_axis_node_days": 27.770843220874667
+    },
+    {
+      "k": 126815,
+      "body": "LE",
+      "phase_ut": "2025-09-07T15:17:38",
+      "expected": "total",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": 21.988062478601933,
+      "solar_axis_node_days": 12.230295410379767
+    },
+    {
+      "k": 126816,
+      "body": "SE",
+      "phase_ut": "2025-09-21T14:44:18",
+      "expected": "partial",
+      "native_prior": "annular",
+      "types": {
+        "inverse": "annular",
+        "linear": "annular"
+      },
+      "central_discs": {
+        "inverse": "partial",
+        "linear": "partial"
+      },
+      "lunar_node_hours": -3.3668366856873035,
+      "solar_axis_node_days": -1.746557299979031
+    },
+    {
+      "k": 126817,
+      "body": "LE",
+      "phase_ut": "2025-10-07T01:29:15",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": -30.788037702441216,
+      "solar_axis_node_days": -17.19444293808192
+    },
+    {
+      "k": 126818,
+      "body": "SE",
+      "phase_ut": "2025-10-21T06:14:10",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": -61.98113173060119,
+      "solar_axis_node_days": -31.392297272803262
+    },
+    {
+      "k": 126819,
+      "body": "LE",
+      "phase_ut": "2025-11-05T11:28:27",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": -83.40376169420779,
+      "solar_axis_node_days": -46.61055245413445
+    },
+    {
+      "k": 126820,
+      "body": "SE",
+      "phase_ut": "2025-11-20T00:28:27",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": -123.27729099802673,
+      "solar_axis_node_days": -61.15221490408294
+    },
+    {
+      "k": 126821,
+      "body": "LE",
+      "phase_ut": "2025-12-04T21:39:24",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": -136.26266590878367,
+      "solar_axis_node_days": -76.03482082113624
+    },
+    {
+      "k": 126822,
+      "body": "SE",
+      "phase_ut": "2025-12-19T20:07:45",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": 158.54027387313545,
+      "solar_axis_node_days": 78.47713840659708
+    },
+    {
+      "k": 126823,
+      "body": "LE",
+      "phase_ut": "2026-01-03T08:20:55",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": 118.89878032542765,
+      "solar_axis_node_days": 63.9679970392026
+    },
+    {
+      "k": 126824,
+      "body": "SE",
+      "phase_ut": "2026-01-18T15:16:16",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": 96.62489701621234,
+      "solar_axis_node_days": 48.67955908039585
+    },
+    {
+      "k": 126825,
+      "body": "LE",
+      "phase_ut": "2026-02-01T19:47:09",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": 64.5680898539722,
+      "solar_axis_node_days": 34.49144556396641
+    },
+    {
+      "k": 126826,
+      "body": "SE",
+      "phase_ut": "2026-02-17T08:15:25",
+      "expected": "annular",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": 36.813442004844546,
+      "solar_axis_node_days": 18.971810896182433
+    },
+    {
+      "k": 126827,
+      "body": "LE",
+      "phase_ut": "2026-03-03T08:07:51",
+      "expected": "total",
+      "native_prior": "partial",
+      "types": {
+        "inverse": "partial",
+        "linear": "partial"
+      },
+      "central_discs": {
+        "inverse": "partial",
+        "linear": "partial"
+      },
+      "lunar_node_hours": 9.388129161670804,
+      "solar_axis_node_days": 4.9770686842966825
+    },
+    {
+      "k": 126828,
+      "body": "SE",
+      "phase_ut": "2026-03-18T22:16:52",
+      "expected": "none",
+      "native_prior": "partial",
+      "types": {
+        "inverse": "partial",
+        "linear": "partial"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": -20.093210354447365,
+      "solar_axis_node_days": -10.612520788796246
+    },
+    {
+      "k": 126829,
+      "body": "LE",
+      "phase_ut": "2026-04-01T21:28:47",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": -46.74046706780791,
+      "solar_axis_node_days": -24.579133114311844
+    },
+    {
+      "k": 126830,
+      "body": "SE",
+      "phase_ut": "2026-04-17T09:23:17",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": -74.1397045366466,
+      "solar_axis_node_days": -40.07531348988414
+    },
+    {
+      "k": 126831,
+      "body": "LE",
+      "phase_ut": "2026-05-01T11:47:35",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": -103.78458265587687,
+      "solar_axis_node_days": -54.175521357450634
+    },
+    {
+      "k": 126832,
+      "body": "SE",
+      "phase_ut": "2026-05-16T18:09:53",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": -125.9121792241931,
+      "solar_axis_node_days": -69.44100449816324
+    },
+    {
+      "k": 126833,
+      "body": "LE",
+      "phase_ut": "2026-05-31T02:49:01",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": -161.49118052981794,
+      "solar_axis_node_days": -83.80152076226659
+    },
+    {
+      "k": 126834,
+      "body": "SE",
+      "phase_ut": "2026-06-15T01:27:10",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": 133.23780375905335,
+      "solar_axis_node_days": 78.17411964270286
+    },
+    {
+      "k": 126835,
+      "body": "LE",
+      "phase_ut": "2026-06-29T18:06:48",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": 123.98182491213083,
+      "solar_axis_node_days": 63.479933933820575
+    },
+    {
+      "k": 126836,
+      "body": "SE",
+      "phase_ut": "2026-07-14T08:13:42",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": 83.87137500196695,
+      "solar_axis_node_days": 48.89180308114737
+    },
+    {
+      "k": 126837,
+      "body": "LE",
+      "phase_ut": "2026-07-29T09:09:00",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": 65.7779173180461,
+      "solar_axis_node_days": 33.853400848805904
+    },
+    {
+      "k": 126838,
+      "body": "SE",
+      "phase_ut": "2026-08-12T15:31:32",
+      "expected": "total",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": 34.02795795165002,
+      "solar_axis_node_days": 19.587755732471123
+    },
+    {
+      "k": 126839,
+      "body": "LE",
+      "phase_ut": "2026-08-27T23:29:13",
+      "expected": "partial",
+      "native_prior": "total",
+      "types": {
+        "inverse": "total",
+        "linear": "total"
+      },
+      "central_discs": {
+        "inverse": "total",
+        "linear": "total"
+      },
+      "lunar_node_hours": 8.215103259310126,
+      "solar_axis_node_days": 4.256025336915627
+    },
+    {
+      "k": 126840,
+      "body": "SE",
+      "phase_ut": "2026-09-11T00:20:47",
+      "expected": "none",
+      "native_prior": "total",
+      "types": {
+        "inverse": "total",
+        "linear": "total"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": -17.29769898019731,
+      "solar_axis_node_days": -9.779775561532006
+    },
+    {
+      "k": 126841,
+      "body": "LE",
+      "phase_ut": "2026-09-26T12:54:11",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": -48.48007463850081,
+      "solar_axis_node_days": -25.302968264790252
+    },
+    {
+      "k": 126842,
+      "body": "SE",
+      "phase_ut": "2026-10-10T11:34:57",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": -71.0018939115107,
+      "solar_axis_node_days": -39.24795313877985
+    },
+    {
+      "k": 126843,
+      "body": "LE",
+      "phase_ut": "2026-10-26T01:23:20",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": -104.29713960550725,
+      "solar_axis_node_days": -54.82321217050776
+    },
+    {
+      "k": 126844,
+      "body": "SE",
+      "phase_ut": "2026-11-09T01:50:36",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": -127.69882429763675,
+      "solar_axis_node_days": -68.84215688565746
+    },
+    {
+      "k": 126845,
+      "body": "LE",
+      "phase_ut": "2026-11-24T13:04:30",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": -159.37006545625627,
+      "solar_axis_node_days": -84.31013396964408
+    },
+    {
+      "k": 126846,
+      "body": "SE",
+      "phase_ut": "2026-12-08T19:08:30",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": 151.1286196578294,
+      "solar_axis_node_days": 71.51934750541113
+    },
+    {
+      "k": 126847,
+      "body": "LE",
+      "phase_ut": "2026-12-24T00:09:00",
+      "expected": "none",
+      "native_prior": "none",
+      "types": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "central_discs": {
+        "inverse": "none",
+        "linear": "none"
+      },
+      "lunar_node_hours": 101.21356302313507,
+      "solar_axis_node_days": 56.31067417538725
+    }
+  ],
+  "full_circle_inverse_check_deg": 5.968558980384842e-13
+}

@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===161')
-    assert page.locator('#commentRows .studyCard').count()==161
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===179')
+    assert page.locator('#commentRows .studyCard').count()==179
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -233,6 +233,23 @@ def run(browser,width):
     assert len(report['entries'])==23
     assert report['combined']['classifications']==1176
     assert report['combined']['local_count']==48
+    go('commentary-intersection')
+    assert page.locator('#commentRows .studyCard').count()==18
+    assert page.locator('.intersectionCase').count()==10
+    assert 'No Earth observer' in page.locator('#commentIntro').inner_text()
+    page.locator('.intersectionCase').nth(2).click()
+    assert 'No real manda solution' in page.locator('#intersectionTrace').inner_text()
+    page.select_option('#intersectionMode','linear')
+    page.locator('.intersectionCase').nth(5).click()
+    assert 'Expected Total; native Partial' in page.locator('#intersectionTrace').inner_text()
+    page.evaluate("all('#commentIntro details').forEach(n=>n.open=true)")
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    report=json.loads(dl.value.path().read_text())
+    assert len(report['entries'])==18
+    assert report['intersection']['no_observer']
+    assert report['intersection']['case_count']==10
     go('commentary-history')
     assert page.locator('#commentRows .studyCard').count()==8
     assert '45 of 45' in page.locator('#commentIntro').inner_text()
