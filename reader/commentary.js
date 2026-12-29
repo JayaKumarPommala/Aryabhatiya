@@ -1,5 +1,5 @@
 // Register only reviewed findings. The original text is read from the same ranges as the verses.
-const commentPages=new Set(['commentaries','commentary-index','bhaskara','somesvara','commentary-issues','commentary-epoch','commentary-checks'])
+const commentPages=new Set(['commentaries','commentary-index','bhaskara','somesvara','commentary-issues','commentary-phases','commentary-epoch','commentary-checks'])
 const writers=['Bhāskara I','Someśvara']
 const writer=r=>writers[Number(r.commentaryStart>=6407)]
 const studySource='https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_AryabhaTa-AryabhaTIya-comm.htm'
@@ -79,7 +79,7 @@ function reviewIntro(){
   const count=reviewed.filter(f=>!status||f.review.status===status).length
   return `<button type="button" data-status="${status}" aria-pressed="${!status}">${status||'All'} <strong>${count}</strong></button>`
  })
- return `<p>Each decision applies to the cited passage or test. Conditional dates depend on an adopted calendar origin or counting rule. Open entries still need textual evidence. No astronomical constants changed.</p>
+ return `<p>Each decision applies to the cited passage or test. Conditional dates depend on an adopted calendar origin or counting rule. Open entries still need textual evidence. No astronomical constants changed. <a href="#commentary-phases">See the three eclipse phase discrepancies →</a></p>
  <div class="tools reviewFilters" role="group" aria-label="Review status">${options.join('')}</div>`
 }
 function labelTable(x){
@@ -119,7 +119,7 @@ function eclipseNights(x){
  <p>Grahaṇamaṇḍana 26 uses sunrise at new moon and sunset at full moon, advancing the Sun six signs for opposition. The following verses allow motion forward or backward. IV.38 locates the full-moon event at the end of the fortnight. Someśvara’s IV.27 counts back from dawn for a different calculation. Neither passage defines the date of a night observation.</p>
  <p>Hours from engine day k at the fixed epoch. For LE, start is sunset on k − 1 and end is sunrise on k. For SE, both crossings belong to k. All catalogue maxima are inside. Moving the lunar interval to the night starting on k gives zero matches.</p>
  ${table(['ID','k','Start','Maximum','End','AB phase','Phase − max','Phase in interval'],times)}
- <p>Maximum uses the catalogue’s dynamical time minus ΔT. AB phase is the unchanged engine’s geocentric opposition or conjunction. Four lunar and six solar phases fit. LE08277 falls before sunset. These phases are distinct from greatest eclipse and local contacts.</p>
+ <p>Maximum uses the catalogue’s dynamical time minus ΔT. AB phase is the unchanged engine’s geocentric opposition or conjunction. Four lunar and six solar phases fit. LE08277 falls before sunset. <a href="#commentary-phases">Investigate SE08157, SE08159 and LE08277 →</a> These phases are distinct from greatest eclipse and local contacts.</p>
  <p>The horizon test projects Aśvattha onto the engine meridian. The 18/3,240 turn west gives ${x.east.toFixed(4)}° E and a shadow of 2 + 18/60 on a 12-unit gnomon gives ${x.latitude.toFixed(4)}° N. This is a model location. The calendar origin remains JDN 588466.</p>
  ${facsimile('sarma',29,'Grahaṇamaṇḍana 14–15')} · ${facsimile('sarma',35,'26–30')} · ${a('https://eclipse.gsfc.nasa.gov/LEcat5/LE1401-1500.html','NASA lunar catalogue')}</details>`
 }
@@ -163,17 +163,89 @@ function renderEvidence(el,r){
  })
 }
 
+const phases=audit.phases
+const caseNotes={
+ SE08157:['Gokarṇa and the Nilā estuary','Verses 70–71 report an eclipse at Gokarṇa. At the Nilā estuary the report is negative, although some suspected a change of colour at the limb. The model misses Gokarṇa by 8.96′ even at closest approach. It also gives no overlap at Aśvattha, the proxy for the estuary.','गोकर्णे ग्रहणं दृष्टं','70–71',465],
+ SE08159:['Last contact before sunrise','Verse 81 gives a foot-shadow of 5½ at release. It does not state an exact observing site or a clock time. At Aśvattha the model gives a partial eclipse entirely below the horizon. Last contact is 39.34 minutes before sunrise, so this reconstruction cannot reproduce a solar shadow at release.','मोक्षकाले रवेः','81',467],
+ LE08277:['Full moon and an unseen eclipse','Verse 83 records that no eclipse was seen. At closest approach the Moon clears the umbra by 27.57′. The catalogue lists a penumbral event with umbral magnitude −0.1089. The engine tests only the umbra. This is consistent with the report and leaves the early opposition unexplained by visibility alone.','नैव दृष्टं','83',467]
+}
+for(const r of phases.cases){
+ const [title,summary]=caseNotes[r.id]
+ finding('Discrepancy',r.id+' · '+title,summary,'2.31 3.25 4.33 4.34 4.37 4.38 4.41 4.42','phases','gola')
+ register.at(-1).phaseCase=r
+}
+finding('Calculation','Parameśvara’s four positions on Kali day 1,651,700','The printed Moon and Sun yield a mean separation 76.28′ behind the engine at integer day count. The lunar apogee differs by 436.24′. The lunar equation amplifies the separation difference for all three events. The size of the unexplained part depends on the reference clock.','1.3 1.4 1.5 1.10 3.25 4.3 4.38','phases checks')
+register.at(-1).angular=phases.angular
+finding('Calculation','New and full moons across three centuries','The 1401–1500 controls give 2,473 early phases out of 2,473. The mean phase alone shows a similar average lead. This places the shared timing error before local parallax and contact geometry. The 401–500 comparison has the opposite average sign.','1.3 1.4 1.5 3.5 3.25 4.38','phases checks')
+register.at(-1).controls=phases.controls
+
+const mins=v=>v.toFixed(2).replace('-','−')
+const phaseClock=m=>new Date(Math.round(m)*60000).toISOString().slice(11,16)
+const phaseURL=y=>`https://eclipse.gsfc.nasa.gov/phase/phases${String(y).padStart(4,'0')}.html`
+function phaseIntro(){
+ log('commentary.phases',{source:'validation/phases.json',engine:'ABH_ROOT',units:'Julian UT, minutes and arcminutes',...phases},'warning')
+ return `<p>Three phases fell outside the daylight or night interval in <a href="#commentary-issues">V04</a>. Compare new moon with new moon and full moon with full moon. The last column shows how far the catalogue’s greatest eclipse falls after or before its phase.</p>
+ ${table(['Event','Julian date','Engine UT','Phase UT','Engine − phase (min)','Greatest − phase (min)'],phases.cases.map(r=>[r.id,r.date,phaseClock(r.computed_ut_min),r.reference_ut,mins(r.residual_min),mins(r.maximum_minus_phase_min)]))}
+ <p>Clocks rounded to the minute. Differences use the full engine result and minute-resolution catalogue phases. The event times remain unchanged. Open each calculation for the Sanskrit evidence and residuals.</p>
+ <small>External checks by Fred Espenak, NASA/GSFC · ${a(phaseURL(1401),'phases in UT')} · ${a('https://eclipse.gsfc.nasa.gov/SEcat5/SE1401-1500.html','solar eclipses')} · ${a('https://eclipse.gsfc.nasa.gov/LEcat5/LE1401-1500.html','lunar eclipses')}</small>`
+}
+function circumstancesMarkup(r){
+ const [,,phrase,verse,leaf]=caseNotes[r.id],p=r.proportion,lunar=r.id.startsWith('LE')
+ const site=r.locations[0],boundary=lunar?'sunset on k − 1':'sunrise on k'
+ return `<p>${r.date} · Kali ${fmt(r.k)} · <strong>${mins(-r.residual_min)} min early</strong> against the catalogue phase.</p>
+ <details class="phaseTrace"><summary>Read the record and trace ${r.id}</summary>
+ <p><span lang="sa">${phrase}</span> · ${facsimile('sastri',leaf,'Siddhāntadīpikā '+verse)}${r.id==='SE08157'?' · '+facsimile('sastri',466,'continuation')+' · '+a('https://www.geonames.org/1271064','Gokarṇa proxy'):''}</p>
+ <h4>Recover the elapsed phase</h4>
+ <p>At ${boundary} in the Aśvattha model, the signed longitude gap is ${mins(p.gap_arcmin)}′ after subtracting ${lunar?'180°':'0°'} and wrapping to ±180°. Bhāskara on ${passageLink('3.25','III.25')} (lines 5919–5934) applies ${passageLink('2.31','II.31')} to a past or future alignment. A positive gap here means it has already passed.</p>
+ <p>First step in nāḍīs = −60 × ${mins(p.gap_arcmin)} / ${mins(p.rate_arcmin_day)} = ${p.first_nadi.toFixed(4)}. Repeating the proportion with the preceding day’s true relative motion gives a phase ${mins(-site.phase_boundary_min)} minutes before ${boundary}. It agrees with the independent bracket search and the C backend within 0.01 seconds.</p>
+ <h4>Check the discs at each site</h4>
+ <p>${lunar?'For the Moon, compare opposition with the rising Moon separately. No solar lambana is used.':'Someśvara on IV.38, lines 7003–7006, and '+a('https://sa.wikisource.org/wiki/पृष्ठम्:आर्यभटीयम्.djvu/221','Sūryadeva')+' subtract morning lambana. The earlier local alignment follows this direction. A below-horizon alignment is a geometric extrapolation.'}</p>
+ ${table(['Site','N','E','Phase − rise (min)','Local shift (min)','Offset ′','Radii sum ′','Chord² (′²)','Min gap ′'],r.locations.map(s=>[s.site,s.latitude.toFixed(4),s.east.toFixed(4),...[s.phase_rise_min,s.axis_shift_min,s.offset_arcmin,s.axis_sum_arcmin,s.chord_arcmin2,s.min_clearance_arcmin].map(mins)]))}
+ <p>Rise means ${lunar?'moonrise':'sunrise'} at the geometric centre. Shift measures the change from geocentric phase to equal projected longitudes. IV.41 gives the squared half-chord as (sum of radii)² − offset² at alignment. Minimum gap is the smallest centre separation minus both radii during the search. A negative gap means overlap.</p>
+ ${site.contacts.length?table(['Contact','Minutes from sunrise','Centre above horizon'],site.contacts.map(s=>[s.kind,mins(s.from_rise_min),s.above?'Yes':'No'])):''}
+ <p>The Aśvattha test uses ${facsimile('sarma',29,'Grahaṇamaṇḍana 14–15')} with the fixed engine meridian. Observer coordinates are proxies. Changing a site changes the horizon and local overlap. It cannot change geocentric phase.</p></details>`
+}
+function angularMarkup(x){
+ return `<details class="phaseTrace"><summary>Compare four Sanskrit readings and all 13 angular residuals</summary>
+ <p>${facsimile('sastri',467,'Siddhāntadīpikā 87–89')} · ${facsimile('sastri',468,'90–95')} · ${facsimile('sastri2',470,'Second scan')}</p>
+ <p>The printed <span lang="sa">तिथिभिः</span> gives 15′ in Aries. Read <span lang="sa">घटस्थस्य</span> as Aquarius for the Moon and <span lang="sa">कर्कटे</span> as Cancer for the apogee. The ${a('https://www.wisdomlib.org/hinduism/book/indian-astronomy-a-source-book/ocr/1621529/55','online English rendering')} instead gives Libra and Capricorn. The node is in Leo. Verses 87 and 91–93 relate these positions to observations and corrections. They are not independent observations of four bodies.</p>
+ ${table(['Mean track','Printed °','Engine °','Difference ′','At sunrise ′'],x.tracks.map(t=>[t.name,t.printed_deg.toFixed(5),t.mean_deg.toFixed(5),mins(t.gap_min),mins(t.rise_gap_min)]))}
+ <p>Difference means engine minus print at integer day k. The last column repeats the comparison at model sunrise at Aśvattha. The transmitted figures never enter the engine.</p>
+ <h4>Why these three phases?</h4>
+ <p>At catalogue phase, all three have a lunar anomaly A within 43° of the apogee. For the lunar equation −asin(q sin A), q = 31.5/360 from I.10. Its sensitivity to the apogee is s = q cos A / √(1 − q² sin² A). This first-order diagnostic uses the jyā table. The node affects latitude, so it is excluded from the longitude estimate.</p>
+ <p>Mean term = Moon difference − Sun difference. Apogee term = s × (apogee difference − Moon difference). Remainder = engine phase gap at catalogue time − both terms. The last column repeats the estimate using the sunrise comparison. All but A are in arcminutes.</p>
+ ${table(['Event','A °','Gap','Mean','Apogee','Remainder','Sunrise remainder'],x.rows.map(v=>[caseNotes[v.id]?'<strong>'+v.id+'</strong>':v.id,...[v.angle_deg,v.gap,v.mean,v.apsis,v.remainder,v.rise_remainder].map(mins)]))}
+ <p>This tests the scale of the differences. It assumes the reference-day differences persist, neglects higher orders and the small solar equation response, and cannot establish a unique cause or correct any event time.</p></details>`
+}
+function controlMarkup(rows){
+ return `<details class="phaseTrace"><summary>Compare all 7,420 phases by century</summary>
+ <p>From I.3–5 the mean lunation is 1,577,917,500 / (57,753,336 − 4,320,000) days. Bracket true alignment within one day of each mean alignment. The two averages compare mean and true engine phases separately with Fred Espenak’s NASA/GSFC UT predictions. Positive means late. The clock and epoch are fixed throughout.</p>
+ ${table(['Years CE','Phase','Count','Mean Δ min','True Δ min','Early'],rows.map(v=>[a(phaseURL(v.first),v.first+'–'+(v.first+99)),v.target?'Full':'New',v.count,mins(v.mean_min),mins(v.corrected_min),v.early]))}
+ <p>These are calculated controls. Ancient UT depends on uncertain ΔT. No extra ΔT is subtracted from the phase tables. Catalogue eclipse maxima are converted separately from dynamical time. ${a(repo+'phase_audit.py','Reproduce the audit')}</p></details>`
+}
+function phaseMarkup(f){
+ return f.phaseCase?circumstancesMarkup(f.phaseCase):f.angular?angularMarkup(f.angular):f.controls?controlMarkup(f.controls):''
+}
+
+$('commentaries').addEventListener('toggle',e=>{
+ if(e.target.open&&e.target.matches('.phaseTrace')){
+  const title=e.target.closest('.studyCard').querySelector('h3').textContent
+  const entry=register.find(f=>f.title===title)
+  log('commentary.phaseTrace',{title,verses:entry.refs,record:entry.phaseCase||entry.angular||entry.controls})
+ }
+},true)
 const studyNotes=r=>register.filter(f=>f.refs.includes(r.id))
-const noteMarkup=f=>`<div class="studyCard"><b>${f.kind}${f.basis?' · '+f.basis:''}</b><h3>${f.title}</h3><p>${f.summary}</p>${reviewMarkup(f.review)}<div class="citations">${refsFor(f.refs)}${f.related?`<a href="#${f.related}">${routeName(f.related)} →</a>`:''}</div></div>`
+const noteMarkup=f=>`<div class="studyCard"><b>${f.kind}${f.basis?' · '+f.basis:''}</b><h3>${f.title}</h3><p>${f.summary}</p>${phaseMarkup(f)}${reviewMarkup(f.review)}<div class="citations">${refsFor(f.refs)}${f.related?`<a href="#${f.related}">${routeName(f.related)} →</a>`:''}</div></div>`
 const labels={
  'commentaries':'All findings','commentary-index':'Verse-by-verse index',bhaskara:writers[0],somesvara:writers[1],
- 'commentary-checks':'Mathematical checks','commentary-epoch':'Kali epoch evidence','commentary-issues':'Variants & open questions'
+ 'commentary-phases':'Eclipse phase audit','commentary-checks':'Mathematical checks','commentary-epoch':'Kali epoch evidence','commentary-issues':'Variants & open questions'
 }
 const introCopy={
- 'commentaries':`<div class="grid studyAuthors"><a href="#bhaskara" class="box"><b>I.1 – IV.5</b><h3>Bhāskara I</h3>76 verses · 75 passages →</a><a href="#somesvara" class="box"><b>IV.6 – IV.50</b><h3>Someśvara</h3>45 verses · 45 passages →</a></div><p>Choose a verse number to read its original Sanskrit commentary alongside the English explanation. The register separates commentary readings, calculations, historical evidence and open questions. <a href="#commentary-index">Browse all 121 verses →</a> · <a href="#commentary-issues">Review all 22 variants and questions →</a></p>`,
+ 'commentaries':`<div class="grid studyAuthors"><a href="#bhaskara" class="box"><b>I.1 – IV.5</b><h3>Bhāskara I</h3>76 verses · 75 passages →</a><a href="#somesvara" class="box"><b>IV.6 – IV.50</b><h3>Someśvara</h3>45 verses · 45 passages →</a></div><p>Choose a verse number to read its original Sanskrit commentary alongside the English explanation. The register separates commentary readings, calculations, historical evidence and open questions. <a href="#commentary-index">Browse all 121 verses →</a> · <a href="#commentary-issues">Review all 22 variants and questions →</a> · <a href="#commentary-phases">Three eclipse phases →</a></p>`,
  'commentary-index':'<p>Use a verse number, subject or Sanskrit term to locate a passage. The 121 entries span 120 source ranges because II.32–33 share one explanation.</p>',
  bhaskara:`<p>From the opening invocation through the illumination of the spheres. Bhāskara I’s surviving exposition covers all of the first three chapters and the first five verses of Golapāda. <a href="#sources">Edition and attribution →</a></p>`,
  somesvara:`<p>Someśvara continues the composite edition from the description of the globe through the final verse. IV.50 preserves both closing texts. <a href="#sources">Edition and attribution →</a></p>`,
+ 'commentary-phases':'',
  'commentary-issues':reviewIntro(),
  'commentary-epoch':'<p>Read the weekday argument alongside the historical comparison. The transmitted intervals and the external calendar test answer different questions.</p>',
  'commentary-checks':'<p>Recompute selected identities with the unchanged constants. The station and archive results come from the embedded validation records.</p>'
@@ -272,7 +344,7 @@ function showCommentPage(id,passage){
  studyFilterPage=id
  $('commentHeading').innerHTML=`<b>Commentaries · Sanskrit sources</b><h2>${labels[id]}</h2>`
  $('commentKind').hidden=isIndex()
- $('commentIntro').innerHTML=introCopy[id]+(id==='commentary-epoch'?epochPanel():id==='commentary-checks'?numberPanel():'')
+ $('commentIntro').innerHTML=introCopy[id]+(id==='commentary-phases'?phaseIntro():id==='commentary-epoch'?epochPanel():id==='commentary-checks'?numberPanel():'')
  if(id==='commentary-issues'){
   const buttons=all('.reviewFilters button')
   for(const b of buttons)b.onclick=()=>{

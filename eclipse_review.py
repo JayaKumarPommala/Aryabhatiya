@@ -23,11 +23,17 @@ LUNAR = (
 )
 
 
+def asvattha():
+    """Grahaṇamaṇḍana 14–15 projected onto the engine meridian."""
+    east = c.LANKA_EAST-360*18/3240
+    lat = degrees(atan((2+18/60)/12))
+    return lat,east
+
+
 def windows(epoch, event):
     """Test the sunset hypothesis against both adjacent nights at the selected epoch."""
     engine = Engine()
-    east = c.LANKA_EAST-360*18/3240
-    lat = degrees(atan((2+18/60)/12))
+    lat,east = asvattha()
     origin = epoch['single_daylight_candidate']-.5
     event('eclipse_windows', source='Grahaṇamaṇḍana 14–15, 25b–30, AB IV.38',
           east_deg=east, latitude_deg=lat, jd_ut_origin=origin, jd_ut_engine=c.EPOCH_UT,

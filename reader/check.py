@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===70')
-    assert page.locator('#commentRows .studyCard').count()==70
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===75')
+    assert page.locator('#commentRows .studyCard').count()==75
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -117,6 +117,20 @@ def run(browser,width):
     assert page.locator('#commentRows .studyCard').count()==1
     page.click('.auditData summary')
     assert page.locator('.auditData tbody tr').count()==5
+    go('commentary-phases')
+    assert page.locator('#commentIntro tbody tr').count()==3
+    assert page.locator('#commentRows .phaseTrace').count()==5
+    for panel in page.locator('#commentRows .phaseTrace').all():
+        panel.locator('summary').click()
+    assert 'Gokarṇa' in page.locator('#commentRows').inner_text()
+    assert '−39.34' in page.locator('#commentRows').inner_text()
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.fill('#commentQuery','LE08277')
+    assert page.locator('#commentRows .studyCard').count()==1
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    case=json.loads(dl.value.path().read_text())['entries'][0]['phaseCase']
+    assert case['id']=='LE08277' and not case['locations'][0]['contacts']
     go('commentary-epoch')
     assert page.locator('#commentIntro details tbody tr').count()==13
     go('commentary-checks')
@@ -125,6 +139,7 @@ def run(browser,width):
         page.click('#export')
     logged=json.loads(dl.value.path().read_text())['historyLog']
     assert all(row['utc'] and row['session'] for row in logged)
+    assert any(row['stage']=='commentary.phaseTrace' for row in logged)
     assert any(row['stage']=='commentary.variants' for row in logged)
     assert any(row['stage']=='commentary.evidence' for row in logged)
     checks=next(row['data']['report'] for row in logged if row['stage']=='commentary.calculations')
