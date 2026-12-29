@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===179')
-    assert page.locator('#commentRows .studyCard').count()==179
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===199')
+    assert page.locator('#commentRows .studyCard').count()==199
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -250,6 +250,24 @@ def run(browser,width):
     assert len(report['entries'])==18
     assert report['intersection']['no_observer']
     assert report['intersection']['case_count']==10
+    go('commentary-solarpattern')
+    assert page.locator('#commentRows .studyCard').count()==20
+    assert page.locator('.solarPatternCase').count()==10
+    assert page.locator('#solarPatternHeld tbody tr').count()==25
+    assert page.locator('#solarPatternSteps tbody tr').count()==49
+    page.locator('.solarPatternCase').nth(2).click()
+    assert 'NO REAL MANDA SOLUTION' in page.locator('#solarPatternTrace').inner_text().upper()
+    page.select_option('#solarPatternMode','linear')
+    page.locator('.solarPatternCase').nth(5).click()
+    assert 'Expected Total; native Partial' in page.locator('#solarPatternTrace').inner_text()
+    page.evaluate("all('#commentIntro details').forEach(n=>n.open=true)")
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    report=json.loads(dl.value.path().read_text())
+    assert len(report['entries'])==20
+    assert report['solarPattern']['profiles']['inverse']['held_count']=={'forced':22,'possible':3}
+    assert report['solarPattern']['impossible_entire_rounding_interval']==14
     go('commentary-history')
     assert page.locator('#commentRows .studyCard').count()==8
     assert '45 of 45' in page.locator('#commentIntro').inner_text()
@@ -285,7 +303,7 @@ def run(browser,width):
         page.click('#export')
     logged=json.loads(dl.value.path().read_text())['historyLog']
     assert all(row['utc'] and row['session'] for row in logged)
-    for stage in ('commentary.combinedAudit','commentary.combinedCase','commentary.combinedMode','commentary.intersectionAudit','commentary.intersectionCase','commentary.intersectionMode'):
+    for stage in ('commentary.combinedAudit','commentary.combinedCase','commentary.combinedMode','commentary.intersectionAudit','commentary.intersectionCase','commentary.intersectionMode','commentary.solarPatternAudit','commentary.solarPatternCase','commentary.solarPatternMode'):
         assert any(row['stage']==stage for row in logged)
     for stage in ('commentary.pataAudit','commentary.pataCase','commentary.pataMode'):
         assert any(row['stage']==stage for row in logged)
