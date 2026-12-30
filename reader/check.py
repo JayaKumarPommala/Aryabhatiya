@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===436')
-    assert page.locator('#commentRows .studyCard').count()==436
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===438')
+    assert page.locator('#commentRows .studyCard').count()==438
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -360,6 +360,7 @@ def run(browser,width):
     assert '228 reference events' in page.locator('#lunarAxisHeading').inner_text()
     assert 'Kakṣā and yojana-karṇa' in page.locator('#kaksaKarnaHeading').inner_text()
     assert '798.671146' in page.locator('#commentIntro').inner_text()
+    assert 'Lunar contact reverse engineering' in page.locator('#lunarInverseHeading').inner_text()
     assert '1.074530' in page.locator('#commentIntro').inner_text()
     assert '1,237 lunar phases' in page.locator('#lunarMigrationHeading').inner_text()
     assert '1170/1237' in page.locator('#commentIntro').inner_text()
