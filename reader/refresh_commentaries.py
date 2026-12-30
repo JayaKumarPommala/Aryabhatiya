@@ -38,7 +38,7 @@ def refresh(base):
         assert v==json.loads(current('validation/'+k+'.json'))
     reviewed={f.stem:json.loads(f.read_text()) for f in sorted((ROOT/'validation').glob('*.json'))}
     assert data.keys()<=reviewed.keys()
-    page=page[:start]+json.dumps(reviewed)+page[start+n:]
+    page=page[:start]+json.dumps(reviewed,separators=(',',':'))+page[start+n:]
     (ROOT/'index.html').write_text(page)
 
 if __name__=='__main__':

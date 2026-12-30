@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===322')
-    assert page.locator('#commentRows .studyCard').count()==322
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===331')
+    assert page.locator('#commentRows .studyCard').count()==331
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -284,6 +284,21 @@ def run(browser,width):
     assert len(report['entries'])==20
     assert report['somesvara']['profiles']['weekly_28']['summary']['resolved']==10
     assert report['somesvara']['profiles']['weekly_28']['summary']['matches']==48
+    go('commentary-tithiclock')
+    assert page.locator('#commentRows .studyCard').count()==9
+    assert page.locator('#tithiPhase option').count()==5
+    page.select_option('#tithiYear','all')
+    assert page.locator('.tithiCase').count()==296
+    page.select_option('#tithiPhase','First quarter')
+    assert page.locator('.tithiCase').count()==74
+    page.locator('.tithiCase').first.click()
+    assert 'First quarter' in page.locator('#tithiTrace').inner_text()
+    assert page.evaluate("historyLog.some(r=>r.stage==='commentary.tithiCase')")
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    report=json.loads(dl.value.path().read_text())
+    assert len(report['entries'])==9
+    assert report['tithi_clock']['native_summary']['boundaries']==2372
     go('commentary-evection')
     assert page.locator('#commentRows .studyCard').count()==9
     assert page.locator('.evectionCase').count()==10
