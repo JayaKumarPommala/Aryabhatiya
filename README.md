@@ -206,3 +206,9 @@ frozen Kali engine is untouched. See [method](docs/LATITUDE_REFINEMENT.md).
 
 
 [Remaining eclipse residuals](index.html#commentary-eclipseresidual) — eleven frozen-source/finite-geometry alternatives, 148 phase controls, 22 direct recent lunar contact comparisons; hybrid proven on the near surface, MB V.6–7 diameter shortcut improves recent duration without universal class closure. See [source ledger](docs/ECLIPSE_RESIDUALS.md).
+
+### Sun–Moon phase residual: higher-order jyā and lunar ecliptic projection
+
+[Detailed source audit](docs/LUNAR_PROJECTION.md) · [Interactive Commentaries](index.html#commentary-lunarprojection) · [Reviewed results](validation/lunar_projection.json). Govindasvāmin MB IV.22 interpolation preserves all 25 knots; Acyuta's later orbit-to-ecliptic longitude reduction and an exact-plane control are separate historical diagnostics. Across 296 phases and 740 location-free cone searches, no class changes; recent finite-tangent phase MAE 31.201→30.540 minutes, 49/49 classes retained. All 148 corrected syzygies are late. Same-clock DE441 osculating-proxy decomposition gives −15.848′ mean relative elongation and −15.656′ total true relative elongation mean with both. These are diagnostic reference proxies, not fitted secular corrections. The original constants and previous historical profile are untouched; no new observation initialization or geographic coordinates.
+
+The static reader now losslessly packs its growing embedded validation register as gzip/base64 (as already used for Sanskrit commentaries). The reader decodes locally before starting the unchanged atlas runtime; no network request is needed. The full source build and incremental refresh support the same encoding, and a round-trip test verifies every reviewed JSON record, including the historical audit data.

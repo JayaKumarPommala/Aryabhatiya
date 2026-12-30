@@ -1,15 +1,29 @@
 """Refresh commentary navigation, register and reviewed JSON from a frozen reader.
 
-Use the checked-in prior reader (git revision) when the verified GRETIL source
-and transliteration dependency are not available. Reject any unrelated
-template, source, style, or kernel change. Full source build: reader/build.py.
+Use the prior reader when the original external Sanskrit build inputs are
+unavailable. Preserve the exact reviewed JSON and Sanskrit corpus; only
+lossless serialization of the validation data changes. Supports migration
+from the previous plain embedded JSON to a gzip/base64 single-file payload.
 """
 import argparse
+import base64
+import gzip
 import json
+import re
 from pathlib import Path
 import subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
+PACKED=re.compile(r'(<script id="packedAudit" type="application/octet-stream">)([^<]+)(</script>)')
+
+def pack_audit(data):
+    return base64.b64encode(gzip.compress(json.dumps(data,separators=(',',':')).encode(),mtime=0)).decode()
+
+def unpack_audit(page):
+    m=PACKED.search(page)
+    if m:return json.loads(gzip.decompress(base64.b64decode(m[2])))
+    start=page.index(',audit=')+len(',audit=')
+    return json.JSONDecoder().raw_decode(page[start:])[0]
 
 def refresh(base):
     def old(p):
@@ -19,26 +33,46 @@ def refresh(base):
         assert s.count(a)==1, 'Unexpected frozen reader structure'
         return s.replace(a,b,1)
     page=old('index.html')
-    for p in ('reader/english.txt','reader/subjects.txt','reader/build.py',
-              'reader/style.css','reader/atlas.js','canon.py','aryabhatiya.py'):
+    legacy=not PACKED.search(page)
+    for p in ('reader/english.txt','reader/subjects.txt','reader/style.css','reader/atlas.js','canon.py','aryabhatiya.py'):
         assert old(p)==current(p), f'{p} requires full source build'
-    before=old('reader/template.html')
-    after=current('reader/template.html')
+    if not legacy:
+        assert old('reader/build.py')==current('reader/build.py')
+    before=old('reader/template.html');after=current('reader/template.html')
     nav=lambda s:next(x for x in s.splitlines() if x.startswith('<details><summary>Commentaries'))
-    assert before.replace(nav(before),nav(after),1)==after
     page=replace_once(page,nav(before),nav(after))
+    normalized=before.replace(nav(before),nav(after),1)
+    legacy_tail='<script>const canon=<!--CANON-->,audit=<!--AUDIT-->;</script>\n<script><!--JS--></script></body></html>'
+    new_tail=after[after.index('<script>const canon='):]
+    if legacy:
+        assert normalized[normalized.index('<script>const canon='):].strip()==legacy_tail
+        assert normalized[:normalized.index('<script>const canon=')]==after[:after.index('<script>const canon=')]
+    else:assert normalized==after
     page=replace_once(page,old('reader/commentary.js'),current('reader/commentary.js'))
-    # Read exactly the embedded JSON emitted by build.py. Verify previous data
-    # against the frozen Git revision and disallow deletion or mutation.
-    marker=',audit='
-    start=page.index(marker)+len(marker)
-    data,n=json.JSONDecoder().raw_decode(page[start:])
+    data=unpack_audit(page)
     for k,v in data.items():
         assert v==json.loads(old('validation/'+k+'.json'))
         assert v==json.loads(current('validation/'+k+'.json'))
     reviewed={f.stem:json.loads(f.read_text()) for f in sorted((ROOT/'validation').glob('*.json'))}
     assert data.keys()<=reviewed.keys()
-    page=page[:start]+json.dumps(reviewed,separators=(',',':'))+page[start+n:]
+    packed=pack_audit(reviewed)
+    if legacy:
+        start=page.index('<script>const canon=')
+        canon_start=start+len('<script>const canon=')
+        _,length=json.JSONDecoder().raw_decode(page[canon_start:])
+        canon=page[canon_start:canon_start+length]
+        audit_start=page.index(',audit=',canon_start)+len(',audit=')
+        _,length=json.JSONDecoder().raw_decode(page[audit_start:])
+        runtime_start=audit_start+length+len(';</script>\n<script>')
+        assert page[audit_start+length:runtime_start]==';</script>\n<script>'
+        end='</script></body></html>'
+        page=page.rstrip()
+        assert page.endswith(end)
+        runtime=page[runtime_start:-len(end)]
+        page=page[:start]+new_tail.replace('<!--CANON-->',canon).replace('<!--AUDIT-->',packed).replace('<!--JS-->',runtime)
+    else:
+        page=PACKED.sub(lambda m:m[1]+packed+m[3],page,count=1)
+    assert unpack_audit(page)==reviewed
     (ROOT/'index.html').write_text(page)
 
 if __name__=='__main__':

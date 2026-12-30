@@ -51,7 +51,7 @@ def run(browser,width):
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.set_default_timeout(7000)
     page.goto((ROOT/'index.html').as_uri())
-    page.wait_for_function("Object.keys(bh).length===120")
+    page.wait_for_function("typeof bh!=='undefined' && Object.keys(bh).length===120")
     assert page.evaluate("Object.values(bh).reduce((n,v)=>n+v[1].split('\\n').length,0)") == 7296
     assert page.evaluate("catalog.every(r=>r.translation&&r.explanation&&bh[r.commentaryStart][1]&&bh[r.commentaryStart][2])")
     assert page.locator('article .math').count()==110
@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===358')
-    assert page.locator('#commentRows .studyCard').count()==358
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===366')
+    assert page.locator('#commentRows .studyCard').count()==366
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -314,6 +314,24 @@ def run(browser,width):
     report=json.loads(dl.value.path().read_text())
     assert len(report['entries'])==10
     assert report['eclipse_residual']['summary']['all']['hybrid_only']['matches']==146
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    go('commentary-lunarprojection')
+    assert page.locator('#commentRows .studyCard').count()==8
+    assert page.locator('#projectionProfile option').count()==5
+    assert page.locator('.projectionCase').count()==8
+    page.locator('.projectionCase').filter(has_text='LE09708').click()
+    assert '27.377' in page.locator('#projectionTrace').inner_text()
+    page.select_option('#projectionFilter','syzygy')
+    assert page.locator('.projectionCase').count()==49
+    page.select_option('#projectionPeriod','all')
+    page.select_option('#projectionFilter','all')
+    assert page.locator('.projectionCase').count()==296
+    assert page.evaluate("historyLog.some(r=>r.stage==='commentary.lunarProjectionCase')")
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    report=json.loads(dl.value.path().read_text())
+    assert len(report['entries'])==8
+    assert report['lunar_projection']['geocentric']['count']==49
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     go('commentary-latadeva')
     assert page.locator('#commentRows .studyCard').count()==8

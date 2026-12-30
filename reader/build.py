@@ -47,6 +47,7 @@ def parse(path):
 
 
 import gzip, json, hashlib, base64
+from refresh_commentaries import pack_audit
 sys.path.insert(0,str(HERE.parent))
 import canon as c
 from aryabhatiya import STARS,SIGNS
@@ -112,7 +113,7 @@ def build(path,comment):
     page=(HERE/'template.html').read_text()
     for key,value in dict(NAV=''.join(nav),VERSES='\n'.join(chapters),COMM=packed,
                           STYLE=(HERE/'style.css').read_text(),JS=(HERE/'atlas.js').read_text().replace('/* COMMENTARY */',(HERE/'commentary.js').read_text()),
-                          CANON=json.dumps(canon),AUDIT=json.dumps(audit)).items():
+                          CANON=json.dumps(canon),AUDIT=pack_audit(audit)).items():
         page=page.replace('<!--'+key+'-->',value)
     (HERE.parent/'index.html').write_text(page,encoding='utf8')
 
