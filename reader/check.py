@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===416')
-    assert page.locator('#commentRows .studyCard').count()==416
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===420')
+    assert page.locator('#commentRows .studyCard').count()==420
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -354,6 +354,8 @@ def run(browser,width):
     assert page.evaluate("historyLog.some(r=>r.stage==='commentary.firstSphutaCase')")
     go('commentary-pipeline')
     assert 'coupled residuals' in page.locator('#couplingHeading').inner_text()
+    assert 'revolution recurrence' in page.locator('#revolutionHeading').inner_text()
+    assert '2041-05' in page.locator('#commentIntro').inner_text()
     assert 'LE09702' in page.locator('#commentIntro').inner_text()
     assert page.locator('.pipelineCase').count()==4
     page.locator('.pipelineCase').filter(has_text='LE09702').click()
