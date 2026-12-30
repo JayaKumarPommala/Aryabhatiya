@@ -1,0 +1,243 @@
+{
+  "sources": [
+    "https://eclipse.gsfc.nasa.gov/LEcat5/LE2001-2100.html",
+    "https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html"
+  ],
+  "notes": "Catalogue greatest TD and integer delta T seconds; duration minutes, zero denotes absent phase. Four recent individual NASA eclipse plots supply direct UT contact times and angular semidiameters; reference calculations use Danjon. Never forward inputs.",
+  "events": {
+    "LE09698": {
+      "date": "2021-05-26",
+      "td": "2021-05-26T11:19:53",
+      "dt": 72,
+      "duration": {
+        "penumbra": 302,
+        "outer": 187.4,
+        "inner": 14.5
+      }
+    },
+    "LE09699": {
+      "date": "2021-11-19",
+      "td": "2021-11-19T09:04:06",
+      "dt": 73,
+      "duration": {
+        "penumbra": 361.5,
+        "outer": 208.4,
+        "inner": 0
+      }
+    },
+    "LE09700": {
+      "date": "2022-05-16",
+      "td": "2022-05-16T04:12:42",
+      "dt": 73,
+      "duration": {
+        "penumbra": 318.7,
+        "outer": 207.2,
+        "inner": 84.9
+      }
+    },
+    "LE09701": {
+      "date": "2022-11-08",
+      "td": "2022-11-08T11:00:22",
+      "dt": 73,
+      "duration": {
+        "penumbra": 353.9,
+        "outer": 219.8,
+        "inner": 85
+      }
+    },
+    "LE09702": {
+      "date": "2023-05-05",
+      "td": "2023-05-05T17:24:05",
+      "dt": 73,
+      "duration": {
+        "penumbra": 257.5,
+        "outer": 0,
+        "inner": 0
+      }
+    },
+    "LE09703": {
+      "date": "2023-10-28",
+      "td": "2023-10-28T20:15:18",
+      "dt": 74,
+      "duration": {
+        "penumbra": 264.6,
+        "outer": 77.4,
+        "inner": 0
+      }
+    },
+    "LE09704": {
+      "date": "2024-03-25",
+      "td": "2024-03-25T07:13:59",
+      "dt": 74,
+      "duration": {
+        "penumbra": 279.1,
+        "outer": 0,
+        "inner": 0
+      }
+    },
+    "LE09705": {
+      "date": "2024-09-18",
+      "td": "2024-09-18T02:45:25",
+      "dt": 74,
+      "duration": {
+        "penumbra": 246.3,
+        "outer": 62.8,
+        "inner": 0
+      }
+    },
+    "LE09706": {
+      "date": "2025-03-14",
+      "td": "2025-03-14T06:59:56",
+      "dt": 75,
+      "duration": {
+        "penumbra": 362.6,
+        "outer": 218.3,
+        "inner": 65.4
+      },
+      "contacts": {
+        "P1": "03:57:24",
+        "U1": "05:09:33",
+        "U2": "06:25:59",
+        "U3": "07:31:23",
+        "U4": "08:47:48",
+        "P4": "10:00:01"
+      },
+      "radii_arcmin": {
+        "penumbra": 71.39399999999999,
+        "umbra": 39.221999999999994,
+        "moon": 14.88
+      },
+      "contact_source": "https://eclipse.gsfc.nasa.gov/LEplot/LEplot2001/LE2025Mar14T.pdf"
+    },
+    "LE09707": {
+      "date": "2025-09-07",
+      "td": "2025-09-07T18:12:58",
+      "dt": 75,
+      "duration": {
+        "penumbra": 326.7,
+        "outer": 209.4,
+        "inner": 82.1
+      },
+      "contacts": {
+        "P1": "15:28:21",
+        "U1": "16:27:02",
+        "U2": "17:30:41",
+        "U3": "18:52:47",
+        "U4": "19:56:26",
+        "P4": "20:55:00"
+      },
+      "radii_arcmin": {
+        "penumbra": 75.93,
+        "umbra": 44.184000000000005,
+        "moon": 16.163333333333334
+      },
+      "contact_source": "https://eclipse.gsfc.nasa.gov/LEplot/LEplot2001/LE2025Sep07T.pdf"
+    },
+    "LE09708": {
+      "date": "2026-03-03",
+      "td": "2026-03-03T11:34:52",
+      "dt": 75,
+      "duration": {
+        "penumbra": 338.6,
+        "outer": 207.2,
+        "inner": 58.3
+      },
+      "contacts": {
+        "P1": "08:44:22",
+        "U1": "09:50:00",
+        "U2": "11:04:26",
+        "U3": "12:02:45",
+        "U4": "13:17:10",
+        "P4": "14:22:59"
+      },
+      "radii_arcmin": {
+        "penumbra": 74.166,
+        "umbra": 41.898,
+        "moon": 15.616666666666667
+      },
+      "contact_source": "https://eclipse.gsfc.nasa.gov/LEplot/LEplot2001/LE2026Mar03T.pdf"
+    },
+    "LE09709": {
+      "date": "2026-08-28",
+      "td": "2026-08-28T04:14:04",
+      "dt": 75,
+      "duration": {
+        "penumbra": 337.8,
+        "outer": 198.1,
+        "inner": 0
+      },
+      "contacts": {
+        "P1": "01:23:55",
+        "U1": "02:33:48",
+        "U4": "05:51:55",
+        "P4": "07:01:41"
+      },
+      "radii_arcmin": {
+        "penumbra": 72.702,
+        "umbra": 41.040000000000006,
+        "moon": 15.303333333333333
+      },
+      "contact_source": "https://eclipse.gsfc.nasa.gov/LEplot/LEplot2001/LE2026Aug28P.pdf"
+    },
+    "SE09555": {
+      "date": "2021-06-10",
+      "td": "2021-06-10T10:43:07",
+      "dt": 72
+    },
+    "SE09556": {
+      "date": "2021-12-04",
+      "td": "2021-12-04T07:34:38",
+      "dt": 73
+    },
+    "SE09557": {
+      "date": "2022-04-30",
+      "td": "2022-04-30T20:42:36",
+      "dt": 73
+    },
+    "SE09558": {
+      "date": "2022-10-25",
+      "td": "2022-10-25T11:01:20",
+      "dt": 73
+    },
+    "SE09559": {
+      "date": "2023-04-20",
+      "td": "2023-04-20T04:17:56",
+      "dt": 73
+    },
+    "SE09560": {
+      "date": "2023-10-14",
+      "td": "2023-10-14T18:00:41",
+      "dt": 74
+    },
+    "SE09561": {
+      "date": "2024-04-08",
+      "td": "2024-04-08T18:18:29",
+      "dt": 74
+    },
+    "SE09562": {
+      "date": "2024-10-02",
+      "td": "2024-10-02T18:46:13",
+      "dt": 74
+    },
+    "SE09563": {
+      "date": "2025-03-29",
+      "td": "2025-03-29T10:48:36",
+      "dt": 75
+    },
+    "SE09564": {
+      "date": "2025-09-21",
+      "td": "2025-09-21T19:43:04",
+      "dt": 75
+    },
+    "SE09565": {
+      "date": "2026-02-17",
+      "td": "2026-02-17T12:13:06",
+      "dt": 75
+    },
+    "SE09566": {
+      "date": "2026-08-12",
+      "td": "2026-08-12T17:47:06",
+      "dt": 75
+    }
+  }
+}
