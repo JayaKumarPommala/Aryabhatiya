@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===331')
-    assert page.locator('#commentRows .studyCard').count()==331
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===339')
+    assert page.locator('#commentRows .studyCard').count()==339
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -284,6 +284,19 @@ def run(browser,width):
     assert len(report['entries'])==20
     assert report['somesvara']['profiles']['weekly_28']['summary']['resolved']==10
     assert report['somesvara']['profiles']['weekly_28']['summary']['matches']==48
+    go('commentary-latadeva')
+    assert page.locator('#commentRows .studyCard').count()==8
+    assert page.locator('.latadevaCase').count()==10
+    page.locator('.latadevaCase').filter(has_text='LE09708').click()
+    assert '2.441901' in page.locator('#latadevaTrace').inner_text()
+    assert '58.300' in page.locator('#latadevaTrace').inner_text()
+    assert page.evaluate("historyLog.some(r=>r.stage==='commentary.latadevaCase')")
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    report=json.loads(dl.value.path().read_text())
+    assert len(report['entries'])==8
+    assert report['latadeva']['physical_recent_unresolved']==10
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     go('commentary-tithiclock')
     assert page.locator('#commentRows .studyCard').count()==9
     assert page.locator('#tithiPhase option').count()==5
