@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===424')
-    assert page.locator('#commentRows .studyCard').count()==424
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===428')
+    assert page.locator('#commentRows .studyCard').count()==428
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -356,6 +356,9 @@ def run(browser,width):
     assert 'coupled residuals' in page.locator('#couplingHeading').inner_text()
     assert 'revolution recurrence' in page.locator('#revolutionHeading').inner_text()
     assert 'conditional contact threshold audit' in page.locator('#karnaHeading').inner_text()
+    assert 'manuscript apparatus, first longitude and penumbra' in page.locator('#manuscriptHeading').inner_text()
+    assert 'All 1,332 profile evaluations' in page.locator('#commentIntro').inner_text()
+    assert 'C. 224-A' in page.locator('#commentIntro').inner_text()
     assert '4/4 for the broad signed-source envelope' in page.locator('#commentIntro').inner_text()
     assert '2041-05' in page.locator('#commentIntro').inner_text()
     assert 'LE09702' in page.locator('#commentIntro').inner_text()
