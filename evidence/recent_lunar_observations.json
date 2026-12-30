@@ -1,0 +1,32 @@
+{
+  "scope": "Lunar eclipses 2023–2026 inclusive; post-event records, not catalogue predictions. Observations and camera timestamps are reference-only. No observer locations used by the engine.",
+  "events": [
+    {"id":"LE09702","date":"2023-05-05","kind":"penumbral","sources":[
+      {"title":"Pruthu Vanara, EarthSky Community Photos","url":"https://earthsky.org/earthsky-community-photos/entry/58373/","evidence":"Comparison of ordinary full Moon and penumbral eclipse peak; photographer describes slight shading."},
+      {"title":"Moscow photograph (Brateevsky)","url":"https://commons.wikimedia.org/wiki/File:Penumbral_lunar_eclipse_05.05.2023_from_Moscow,_Russia_(02).jpg","evidence":"Photographer labels penumbral eclipse; capture clock 20:50:27, May 5. Conditional conversion assuming Moscow local time UTC+3; metadata does not establish independently synchronized UTC."},
+      {"title":"Surabaya photograph, explicit UTC","url":"https://commons.wikimedia.org/wiki/File:Penumbral_Lunar_Eclipse_2023_May_5-6.jpg","evidence":"Photographer labels peak penumbral event, explicitly 17:22 UTC."}
+    ]},
+    {"id":"LE09703","date":"2023-10-28","kind":"partial","sources":[{"title":"EarthSky post-event image collection","url":"https://earthsky.org/todays-image/hunters-moon-eclipse-photos-october-28-29-2023/","evidence":"Multiple photographs from the partial lunar eclipse."}]},
+    {"id":"LE09704","date":"2024-03-25","kind":"penumbral","sources":[{"title":"West Jersey Astronomical Society / SJAstro observation","url":"https://wasociety.us/SJAstro/penumb_25-March-2024.htm","evidence":"Single raw photograph at 03:13 EDT, darkening without umbra."},{"title":"E. A. Lawlor timelapse","url":"https://steepatticstairs.net/photos/static/penumbral_eclipse_animation_slower.html","evidence":"19 image frames, approximately 15-minute cadence; documented penumbral shading."}]},
+    {"id":"LE09705","date":"2024-09-18","kind":"partial","sources":[{"title":"Prairie View A&M Solar Observatory","url":"https://www.pvamu.edu/pvso/cosmic-corner/total-lunar-eclipse-1/","evidence":"Telescope images and report; shading seen at 01:25 UT; U1 reported 02:12 UT."}]},
+    {"id":"LE09706","date":"2025-03-14","kind":"total","sources":[{"title":"ALPO field report, Matthew L. Will","url":"https://alpo-astronomy.org/content/Eclipse/Reports/2025-03-14/2025-03-14-MttWill.pdf","evidence":"Observer describes lunar appearance during totality at 06:35 UT."},{"title":"Prairie View A&M Solar Observatory","url":"https://www.pvamu.edu/pvso/cosmic-corner/total-lunar-eclipse-1/","evidence":"Telescope sequence includes totality; U1 reported at 05:09 UT."}]},
+    {"id":"LE09707","date":"2025-09-07","kind":"total","sources":[{"title":"NASA astronaut photograph ISS073-E-611649","url":"https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=611649&mission=ISS073&roll=E","evidence":"Image acquisition time 17:26:31 GMT."},{"title":"NASA Earth Observatory, post-event report","url":"https://science.nasa.gov/earth/earth-observatory/by-the-warm-light-of-the-moon-154814/","evidence":"ISS image during partial phase before totality."},{"title":"Prishtina Observatory totality photo","url":"https://commons.wikimedia.org/wiki/File:Total_Lunar_Eclipse_from_Prishtina_Observatory.jpg","evidence":"Photograph of the Moon during totality."}]},
+    {"id":"LE09708","date":"2026-03-03","kind":"total","sources":[{"title":"ALPO field report, Greg Shanos","url":"https://alpo-astronomy.org/content/Eclipse/Reports/2026-03-03/2026-03-03-GrgShns.pdf","evidence":"Timestamped Seestar S50 totality image at 06:04 local / 11:04 UT."},{"title":"EarthSky post-event image collection","url":"https://earthsky.org/todays-image/total-lunar-eclipse-images-from-march-2-3-2026/","evidence":"Multiple actual eclipse photographs showing totality."}]},
+    {"id":"LE09709","date":"2026-08-28","kind":"partial","sources":[{"title":"ALPO David Teske crater timings","url":"https://alpo-astronomy.org/content/Eclipse/Reports/2026-08-28/DavidTeske-LETimingReport.pdf","evidence":"Observed Campanus immersion 02:50:19 UTC and Tycho immersion 02:57:06 UTC. These are local lunar-surface crater crossings, not global lunar limb contact times."},{"title":"Orwell Astronomical Society observation report","url":"https://oasi.org.uk/archive/observations/20260828_LE/20260828_LE.php","evidence":"Three observers contributed images, including one near 04:00 UT. Its handbook contact times are calculated, not independent observations."}]}
+  ],
+  "timed_stage_checks": [
+    {"id":"LE09702","utc":"2023-05-05T17:22:00","stage":"penumbral","qualifier":"minute precision; author's explicit UTC","source_index":2},
+    {"id":"LE09702","utc":"2023-05-05T17:50:27","stage":"penumbral","qualifier":"conditional camera time assuming Moscow local UTC+3; author's phase description, not calibrated photometry","source_index":1},
+    {"id":"LE09704","utc":"2024-03-25T07:13:00","stage":"penumbral","qualifier":"photograph at 03:13 EDT; minute precision","source_index":0},
+    {"id":"LE09705","utc":"2024-09-18T01:25:00","stage":"penumbral","qualifier":"observed faint shading; not P1 measurement","source_index":0},
+    {"id":"LE09706","utc":"2025-03-14T06:35:00","stage":"total","qualifier":"observer's totality description; minute precision","source_index":0},
+    {"id":"LE09707","utc":"2025-09-07T17:26:31","stage":"partial","qualifier":"NASA ISS acquisition time and partial-phase caption; compare phase only, no spacecraft geometry applied","source_index":0},
+    {"id":"LE09708","utc":"2026-03-03T11:04:00","stage":"total","qualifier":"ALPO report labels photograph onset of totality; minute precision","source_index":0},
+    {"id":"LE09709","utc":"2026-08-28T02:50:19","stage":"umbra_present","qualifier":"observed Campanus immersion by David Teske; global U1 must be no later than this, not a direct U1 datum","source_index":0},
+    {"id":"LE09709","utc":"2026-08-28T02:57:06","stage":"umbra_present","qualifier":"observed Tycho immersion; global U1 must be no later than this","source_index":0}
+  ],
+  "reported_contacts":[
+    {"id":"LE09705","utc":"2024-09-18T02:12:00","contact":"outer_first","qualifier":"observatory event report at minute precision; not independently calibrated timing","source_index":0},
+    {"id":"LE09706","utc":"2025-03-14T05:09:00","contact":"outer_first","qualifier":"observatory event report at minute precision; not independently calibrated timing","source_index":1}
+  ]
+}
