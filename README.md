@@ -4,7 +4,7 @@ This standalone package implements the ABH_ROOT historical longitude profile of 
 
 ## Commentaries
 
-[All findings](index.html#commentaries) indexes 420 findings linked across 121 verses. Filter by chapter or evidence type and export matching records with source ranges. The [verse index](index.html#commentary-index) opens the original IAST or generated Devanagari beside each English study reading. Direct links use `#c2.5` for a commentary and `#v2.5` for the root verse. The [epoch evidence](index.html#commentary-epoch), [numerical checks](index.html#commentary-checks) and [open questions](index.html#commentary-issues) keep external evidence and software choices distinct from the Sanskrit. II.5 and IV.40 retain the electronic readings even where recomputation differs.
+[All findings](index.html#commentaries) indexes 424 findings linked across 121 verses. Filter by chapter or evidence type and export matching records with source ranges. The [verse index](index.html#commentary-index) opens the original IAST or generated Devanagari beside each English study reading. Direct links use `#c2.5` for a commentary and `#v2.5` for the root verse. The [epoch evidence](index.html#commentary-epoch), [numerical checks](index.html#commentary-checks) and [open questions](index.html#commentary-issues) keep external evidence and software choices distinct from the Sanskrit. II.5 and IV.40 retain the electronic readings even where recomputation differs.
 
 The [22 reviews](index.html#commentary-issues) contain 18 decisions on the cited readings or computations, two conditional chronological inferences and two open textual questions. V04 [decodes the five lunar records](docs/EPOCH.md#the-night-ending-at-sunrise) and tests both adjacent nights. V17 [separates the computed diameter from the transmitted figures](docs/GOLA.md#iv40-and-the-printed-example). Each entry has numbered IAST excerpts from the composite edition. Selected entries also link to the corresponding page of [Sūryadeva’s commentary](https://sa.wikisource.org/wiki/ARYABHATIYA_OF_ARYABHATA). These are comparisons of editions. They do not establish a manuscript genealogy.
 
@@ -250,3 +250,7 @@ Full classes remain 144/148 and recent 49/49. Twenty saturated boundary minima a
 ### Pāta and mandocca revolution recurrence
 
 [Commentaries](index.html#commentary-pipeline) · [Source and transfer ledger](docs/LUNAR_REVOLUTION.md) · [Reviewed JSON](validation/lunar_revolution.json). Independent pair-count reconstruction, exact recurrence arithmetic, and three 74-phase windows (past, anchor and future NASA catalogue predictions); no constants or baseline changes.
+
+### Lunar karṇa and contact threshold obstruction
+
+[Commentaries](index.html#commentary-pipeline) · [Source and interval proof](docs/LUNAR_KARNA.md) · [Reviewed JSON](validation/lunar_karna.json). Conditional distance/latitude bounds, IV.41–43 contact iteration, and 18 uniform joint source profiles across all 74 lunar phases. No new constants or baseline changes.
