@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===380')
-    assert page.locator('#commentRows .studyCard').count()==380
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===390')
+    assert page.locator('#commentRows .studyCard').count()==390
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -314,6 +314,25 @@ def run(browser,width):
     report=json.loads(dl.value.path().read_text())
     assert len(report['entries'])==10
     assert report['eclipse_residual']['summary']['all']['hybrid_only']['matches']==146
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    go('commentary-obliquity')
+    assert page.locator('#commentRows .studyCard').count()==10
+    assert page.locator('.obliquityCase').count()==4
+    assert '19.5' in page.locator('#obliquityPole').inner_text()
+    page.locator('#obliquityNode').press('Home')
+    assert '28.500000' in page.locator('#obliquityPole').inner_text()
+    page.select_option('#obliquityPeriod','lunar')
+    assert page.locator('.obliquityCase').count()==74
+    page.select_option('#obliquityPeriod','all')
+    assert page.locator('.obliquityCase').count()==148
+    page.locator('.obliquityCase').filter(has_text='LE09702').click()
+    assert 'Extra |β|' in page.locator('#obliquityTrace').inner_text()
+    assert page.evaluate("historyLog.some(r=>r.stage==='commentary.obliquityCase')")
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    report=json.loads(dl.value.path().read_text())
+    assert len(report['entries'])==10
+    assert report['obliquity']['summary']['all']['rotated_matches']==144
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     go('commentary-solarmanda')
     assert page.locator('#commentRows .studyCard').count()==7
