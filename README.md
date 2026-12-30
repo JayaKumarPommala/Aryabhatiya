@@ -228,3 +228,7 @@ The static reader now losslessly packs its growing embedded validation register 
 ### Lunar shadow boundary inverse — opposing pāta constraints
 
 [Commentaries](index.html#commentary-obliquity) · [Source ledger](docs/LUNAR_BOUNDARIES.md) · [Reviewed JSON](validation/lunar_boundary.json). All four lunar discrepancies demand alternating signed node displacement at their fixed native minima; exact inverse-jyā intervals plus four previously correct no-eclipse controls prove no common post-state latitude-only node displacement on the full circle. Seven near-contact phases (half lunar radius clearance scale) all lie in the 25 native equinoctial-sector lunar phases. Uniform MB latitude variant repairs two but regresses two; no promotion. Frozen 70/74 lunar and 49/49 recent full-phase classifications remain.
+
+### Joint sphuṭa–karṇa–pāta–vikṣepa
+
+[Commentaries](index.html#commentary-jointsphuta) · [Source and proof ledger](docs/JOINT_SPHUTA.md) · [Reviewed data](validation/joint_sphuta.json). Exact common-origin translation witness of TS IV/VIII preserves whole transverse axis height at 3,423 states (closure 3.94e−11 yojana), preserves all 144/148 classes with inherited latitude, and proves 3/4 residuals cannot clear under any half-jyā amplitude in ±1719 yojana at the fixed first state. Nine uniform variants including conditional mean-circle convention (two repairs / twelve regressions) and second argument negative control are retained, not promoted. Frozen constants, root and historical combined profile unmodified.

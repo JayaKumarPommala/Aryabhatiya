@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===395')
-    assert page.locator('#commentRows .studyCard').count()==395
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===401')
+    assert page.locator('#commentRows .studyCard').count()==401
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -330,6 +330,18 @@ def run(browser,width):
     assert page.evaluate("historyLog.some(r=>r.stage==='commentary.obliquityCase')")
     assert page.locator('#lunarBoundaryHeading').is_visible()
     assert page.evaluate("historyLog.some(r=>r.stage==='commentary.lunarBoundaryAudit')")
+    go('commentary-jointsphuta')
+    assert page.locator('.jointCase').count()==4
+    assert 'First sphuṭa' in page.locator('#jointTrace').inner_text()
+    page.select_option('#jointProfile','mean_circle_conditional')
+    page.locator('.jointCase').filter(has_text='LE09702').click()
+    assert 'penumbral / partial / penumbral' in page.locator('#jointTrace').inner_text()
+    page.select_option('#jointPeriod','lunar')
+    assert page.locator('.jointCase').count()==74
+    page.select_option('#jointPeriod','all')
+    assert page.locator('.jointCase').count()==148
+    assert page.evaluate("historyLog.some(r=>r.stage==='commentary.jointSphutaCase')")
+
     with page.expect_download() as dl:
         page.click('#saveFindings')
     report=json.loads(dl.value.path().read_text())
