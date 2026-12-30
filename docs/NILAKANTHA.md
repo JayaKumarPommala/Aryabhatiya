@@ -183,3 +183,5 @@ each iterative step, each contact margin, centre minima, cycle closure,
 prediction SHA-256 and post-freeze reference comparisons. Local runtime logs
 stay off GitHub and the public site. [Reviewed data](../validation/nilakantha.json)
 and [audit code](../nilakantha_audit.py) are published.
+
+**Follow-up:** [Grahaṇanirṇaya audit](GRAHANANIRNAYA.md) now reconstructs the quoted literal rule with the Śaṅkara parallel and tests it against the contact midpoint. The source reading and signs are established at printed-edition/OCR level; the magnitude does not work as an accurate native eclipse-middle correction under the stated latitude interpretation. No model change.
