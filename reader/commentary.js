@@ -890,7 +890,7 @@ finding('Discrepancy','Four residuals remain · full NASA taxonomy versus source
 finding('Calculation','Existing historical correction isolation · all eight masks','All 74 lunar phases replayed with the eight subsets of the transmitted mean Moon / mandocca / pāta terms as negative controls. Omitting the mean-Moon term clears two false penumbral events but increases lunar phase MAE from '+pipeline.term_summary['7'].phase_mae_min.toFixed(3)+' to '+pipeline.term_summary['6'].phase_mae_min.toFixed(3)+' minutes. LE09702 and October 2024 remain. No mask is promoted.','1.3 1.4 1.5 3.21 4.3 4.38 4.41','pipeline','commentary-pipeline')
 const termLabels=['No terms','Mean Moon','Mandocca','Mean Moon + mandocca','Pāta','Mean Moon + pāta','Mandocca + pāta','All three (frozen)']
 function pipelinePanel(){
- const d=pipeline,s=d.summary,b=d.backend
+ const d=pipeline,s=d.summary,b=d.backend,base='https://github.com/JayaKumarPommala/Aryabhatiya/blob/feature/aryabhatiya-sanskrit-engine/'
  return '<p>Trace the actual eclipse pipeline without changing the historical combined or strict ABH_ROOT predictor. NASA labels are opened after freezing the native ledger. A separate signed-clearance diagnosis corrects the saturated minimum witness, not the prediction.</p>'+
  '<h3>Source boundaries</h3>'+table(['Passage','Sanskrit cue','Reading'],d.sources.map(x=>[a(x.url,x.verse),x.cue,x.reading]))+
  '<h3>Independent solver checks</h3>'+table(['Measure','Result'],[
