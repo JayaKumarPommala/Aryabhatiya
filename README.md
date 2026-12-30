@@ -4,7 +4,7 @@ This standalone package implements the ABH_ROOT historical longitude profile of 
 
 ## Commentaries
 
-[All findings](index.html#commentaries) indexes 413 findings linked across 121 verses. Filter by chapter or evidence type and export matching records with source ranges. The [verse index](index.html#commentary-index) opens the original IAST or generated Devanagari beside each English study reading. Direct links use `#c2.5` for a commentary and `#v2.5` for the root verse. The [epoch evidence](index.html#commentary-epoch), [numerical checks](index.html#commentary-checks) and [open questions](index.html#commentary-issues) keep external evidence and software choices distinct from the Sanskrit. II.5 and IV.40 retain the electronic readings even where recomputation differs.
+[All findings](index.html#commentaries) indexes 416 findings linked across 121 verses. Filter by chapter or evidence type and export matching records with source ranges. The [verse index](index.html#commentary-index) opens the original IAST or generated Devanagari beside each English study reading. Direct links use `#c2.5` for a commentary and `#v2.5` for the root verse. The [epoch evidence](index.html#commentary-epoch), [numerical checks](index.html#commentary-checks) and [open questions](index.html#commentary-issues) keep external evidence and software choices distinct from the Sanskrit. II.5 and IV.40 retain the electronic readings even where recomputation differs.
 
 The [22 reviews](index.html#commentary-issues) contain 18 decisions on the cited readings or computations, two conditional chronological inferences and two open textual questions. V04 [decodes the five lunar records](docs/EPOCH.md#the-night-ending-at-sunrise) and tests both adjacent nights. V17 [separates the computed diameter from the transmitted figures](docs/GOLA.md#iv40-and-the-printed-example). Each entry has numbered IAST excerpts from the composite edition. Selected entries also link to the corresponding page of [Sūryadeva’s commentary](https://sa.wikisource.org/wiki/ARYABHATIYA_OF_ARYABHATA). These are comparisons of editions. They do not establish a manuscript genealogy.
 
@@ -242,3 +242,7 @@ The static reader now losslessly packs its growing embedded validation register 
 [Commentaries](index.html#commentary-pipeline) · [Source and forensic ledger](docs/ECLIPSE_PIPELINE.md) · [Reviewed JSON](validation/eclipse_pipeline.json). Actual Python computation call tracing with explicit per-phase and per-contact checkpoints, strict Python/C11 parity, independent signed cone and original angular contact checks. No constants, epoch or frozen baseline modified.
 
 Full classes remain 144/148 and recent 49/49. Twenty saturated boundary minima are corrected in the diagnostic witness, with 64 independent contact roots matching to 0.000061 s. All eight historical-term subsets are retained as diagnostic ablations (72/74 lunar classes for mask 6, but phase MAE worsens to 218.938 min); none installed.
+
+### Lunar phase, node and apsis coupling
+
+[Commentaries](index.html#commentary-pipeline) · [Calculation ledger](docs/LUNAR_COUPLING.md) · [Reviewed JSON](validation/lunar_coupling.json). All eight historical term masks at 74 oppositions; exact phase-node identity, height/taper separation and moving-boundary attribution. No new forward correction.
