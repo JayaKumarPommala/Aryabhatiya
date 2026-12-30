@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===313')
-    assert page.locator('#commentRows .studyCard').count()==313
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===322')
+    assert page.locator('#commentRows .studyCard').count()==322
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -284,6 +284,22 @@ def run(browser,width):
     assert len(report['entries'])==20
     assert report['somesvara']['profiles']['weekly_28']['summary']['resolved']==10
     assert report['somesvara']['profiles']['weekly_28']['summary']['matches']==48
+    go('commentary-evection')
+    assert page.locator('#commentRows .studyCard').count()==9
+    assert page.locator('.evectionCase').count()==10
+    assert page.locator('#evectionMethod option').count()==8
+    page.locator('.evectionCase').filter(has_text='LE09708').click()
+    assert '2.441901' in page.locator('#evectionTrace').inner_text()
+    page.select_option('#evectionMethod','literal_latitude')
+    assert '0.098020' in page.locator('#evectionTrace').inner_text()
+    page.select_option('#evectionPeriod','transfer')
+    assert page.locator('.evectionCase').count()==9
+    assert page.evaluate("historyLog.some(r=>r.stage==='commentary.evectionCase')")
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    report=json.loads(dl.value.path().read_text())
+    assert len(report['entries'])==9
+    assert report['evection']['summaries']['all']['full']['matches']==122
     go('commentary-grahananirnaya')
     assert page.locator('#commentRows .studyCard').count()==8
     assert page.locator('.grahanaCase').count()==10
