@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===432')
-    assert page.locator('#commentRows .studyCard').count()==432
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===434')
+    assert page.locator('#commentRows .studyCard').count()==434
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -357,6 +357,8 @@ def run(browser,width):
     assert 'revolution recurrence' in page.locator('#revolutionHeading').inner_text()
     assert 'conditional contact threshold audit' in page.locator('#karnaHeading').inner_text()
     assert 'manuscript apparatus, first longitude and penumbra' in page.locator('#manuscriptHeading').inner_text()
+    assert '228 reference events' in page.locator('#lunarAxisHeading').inner_text()
+    assert '1.074530' in page.locator('#commentIntro').inner_text()
     assert '1,237 lunar phases' in page.locator('#lunarMigrationHeading').inner_text()
     assert '1170/1237' in page.locator('#commentIntro').inner_text()
     assert 'all 222 lunar phases' in page.locator('#lunarSeasonalHeading').inner_text()
