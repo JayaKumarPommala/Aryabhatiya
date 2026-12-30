@@ -14,6 +14,7 @@ class ReaderPayloadTest(TestCase):
         self.assertIn('DecompressionStream',page)
         self.assertIn('id="atlasRuntime"',page)
         self.assertIn('commentary-lunarprojection',page)
+        self.assertIn('commentary-meanclock',page)
 
     def test_roundtrip_and_legacy(self):
         d={'test':{'value':3.14,'Sanskrit':'पात'}}

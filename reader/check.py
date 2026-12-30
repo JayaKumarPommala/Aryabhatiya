@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===366')
-    assert page.locator('#commentRows .studyCard').count()==366
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===373')
+    assert page.locator('#commentRows .studyCard').count()==373
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -314,6 +314,21 @@ def run(browser,width):
     report=json.loads(dl.value.path().read_text())
     assert len(report['entries'])==10
     assert report['eclipse_residual']['summary']['all']['hybrid_only']['matches']==146
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    go('commentary-meanclock')
+    assert page.locator('#commentRows .studyCard').count()==7
+    assert page.locator('.meanClockCase').count()==49
+    assert '1872939' in page.locator('#commentIntro').inner_text()
+    page.select_option('#meanClockPeriod','all')
+    assert page.locator('.meanClockCase').count()==148
+    page.locator('.meanClockCase').filter(has_text='LE09708').click()
+    assert 'Fractional control residual min' in page.locator('#meanClockTrace').inner_text()
+    assert page.evaluate("historyLog.some(r=>r.stage==='commentary.meanClockCase')")
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    report=json.loads(dl.value.path().read_text())
+    assert len(report['entries'])==7
+    assert report['mean_clock']['calendar']['dawns_checked']==1872939
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     go('commentary-lunarprojection')
     assert page.locator('#commentRows .studyCard').count()==8
