@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===401')
-    assert page.locator('#commentRows .studyCard').count()==401
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===407')
+    assert page.locator('#commentRows .studyCard').count()==407
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -341,6 +341,20 @@ def run(browser,width):
     page.select_option('#jointPeriod','all')
     assert page.locator('.jointCase').count()==148
     assert page.evaluate("historyLog.some(r=>r.stage==='commentary.jointSphutaCase')")
+    go('commentary-firstsphuta')
+    assert page.locator('.firstCase').count()==4
+    assert 'First sphuṭa' in page.locator('#firstTrace').inner_text()
+    page.select_option('#firstProfile','plane_orbit')
+    page.locator('.firstCase').filter(has_text='LE09702').click()
+    assert 'NASA / frozen / selected' in page.locator('#firstTrace').inner_text()
+    page.select_option('#firstPeriod','lunar')
+    assert page.locator('.firstCase').count()==74
+    page.select_option('#firstPeriod','all')
+    assert page.locator('.firstCase').count()==148
+    assert page.evaluate("historyLog.some(r=>r.stage==='commentary.firstSphutaCase')")
+    # Restore the obliquity register before its existing export assertion.
+    go('commentary-obliquity')
+
 
     with page.expect_download() as dl:
         page.click('#saveFindings')
