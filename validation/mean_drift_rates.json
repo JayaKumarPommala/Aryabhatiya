@@ -1,0 +1,874 @@
+{
+  "source_sha256": "cf5b7cd026406d9f2738e45756647bddcfb570c229a805ceb0c0f2f975a42ccf",
+  "definitions": {
+    "reference": "Swiss 2.10.03 Moshier; mean elements, Lahiri, ecliptic of date, no nutation, UT",
+    "sign": "seeded Arya minus Swiss, unwrapped using five-Julian-year samples",
+    "units": "degrees per Julian century (36525 days)",
+    "warning": "Kali 3102 BCE is beyond the documented 3000 BCE lunar fit; mean-element conventions and native-to-Lahiri alignment are assumptions",
+    "scope": "phase and lunar latitude only, no global eclipse contacts or satellite-image validation"
+  },
+  "max_sample_step_deg": 0.21906515164386064,
+  "checkpoints": [
+    {
+      "label": "Kali zero",
+      "jd_ut": 588465.539675926,
+      "elapsed_days": 0.0,
+      "node_seeded_unwrapped_deg": 0.0,
+      "apogee_seeded_unwrapped_deg": 0.0,
+      "node_wrapped_deg": 0.0,
+      "apogee_wrapped_deg": 0.0,
+      "arya_node_deg": 193.71431327673682,
+      "swiss_node_deg": 193.71431327673682,
+      "arya_apogee_deg": 91.60454819222039,
+      "swiss_apogee_deg": 91.60454819222039,
+      "season": {
+        "rtu": "Vasanta",
+        "ayana": "Uttarāyaṇa",
+        "mean_rtu": "Vasanta",
+        "mean_ayana": "Uttarāyaṇa",
+        "season_boundary_distance_deg": 27.898874999999975,
+        "ayana_boundary_distance_deg": 87.89887499999998,
+        "declination_deg": 0.8544446665170751,
+        "declination_direction": "increasing",
+        "node_axis": -8.699308972128506
+      }
+    },
+    {
+      "label": "499 CE",
+      "jd_ut": 1903317.0,
+      "elapsed_days": 1314851.4603240741,
+      "node_seeded_unwrapped_deg": 16.86311887709087,
+      "apogee_seeded_unwrapped_deg": 4.926199282309284,
+      "node_wrapped_deg": 16.86311887709087,
+      "apogee_wrapped_deg": 4.926199282309284,
+      "arya_node_deg": 10.141736713869022,
+      "swiss_node_deg": 353.27861783677815,
+      "arya_apogee_deg": 28.41704876040296,
+      "swiss_apogee_deg": 23.490849478093686,
+      "season": {
+        "rtu": "Śiśira",
+        "ayana": "Uttarāyaṇa",
+        "mean_rtu": "Śiśira",
+        "mean_ayana": "Uttarāyaṇa",
+        "season_boundary_distance_deg": 12.210293716113938,
+        "ayana_boundary_distance_deg": 12.210293716113938,
+        "declination_deg": -23.424195257087586,
+        "declination_direction": "increasing",
+        "node_axis": -55.75316046832921
+      }
+    },
+    {
+      "label": "1900 CE",
+      "jd_ut": 2415021.0,
+      "elapsed_days": 1826555.4603240741,
+      "node_seeded_unwrapped_deg": 22.327186731037727,
+      "apogee_seeded_unwrapped_deg": 13.454210440837585,
+      "node_wrapped_deg": 22.327186731037727,
+      "apogee_wrapped_deg": 13.454210440837585,
+      "arya_node_deg": 258.9966246024943,
+      "swiss_node_deg": 236.66943787145658,
+      "arya_apogee_deg": 145.37757639255102,
+      "swiss_apogee_deg": 131.92336595171344,
+      "season": {
+        "rtu": "Hemanta",
+        "ayana": "Dakṣiṇāyana",
+        "mean_rtu": "Hemanta",
+        "mean_ayana": "Dakṣiṇāyana",
+        "season_boundary_distance_deg": 11.704658014370807,
+        "ayana_boundary_distance_deg": 11.704658014370807,
+        "declination_deg": -23.470640203769058,
+        "declination_direction": "decreasing",
+        "node_axis": -0.4789268141611842
+      }
+    },
+    {
+      "label": "2000 CE",
+      "jd_ut": 2451545.0,
+      "elapsed_days": 1863079.4603240741,
+      "node_seeded_unwrapped_deg": 22.69150784452586,
+      "apogee_seeded_unwrapped_deg": 14.050056494797047,
+      "node_wrapped_deg": 22.69150784452586,
+      "apogee_wrapped_deg": 14.050056494797047,
+      "arya_node_deg": 123.87893141511289,
+      "swiss_node_deg": 101.18742357058703,
+      "arya_apogee_deg": 253.66116673235015,
+      "swiss_apogee_deg": 239.6111102375531,
+      "season": {
+        "rtu": "Hemanta",
+        "ayana": "Dakṣiṇāyana",
+        "mean_rtu": "Hemanta",
+        "mean_ayana": "Dakṣiṇāyana",
+        "season_boundary_distance_deg": 13.614862445210804,
+        "ayana_boundary_distance_deg": 13.614862445210804,
+        "declination_deg": -23.28514295703816,
+        "declination_direction": "decreasing",
+        "node_axis": 76.50005116168518
+      }
+    },
+    {
+      "label": "2010 CE",
+      "jd_ut": 2455198.0,
+      "elapsed_days": 1866732.4603240741,
+      "node_seeded_unwrapped_deg": 22.727749359641393,
+      "apogee_seeded_unwrapped_deg": 14.313040755688633,
+      "node_wrapped_deg": 22.727749359641393,
+      "apogee_wrapped_deg": 14.313040755688633,
+      "arya_node_deg": 290.3353728450355,
+      "swiss_node_deg": 267.60762348539413,
+      "arya_apogee_deg": 300.5563577166697,
+      "swiss_apogee_deg": 286.2433169609811,
+      "season": {
+        "rtu": "Hemanta",
+        "ayana": "Dakṣiṇāyana",
+        "mean_rtu": "Hemanta",
+        "mean_ayana": "Dakṣiṇāyana",
+        "season_boundary_distance_deg": 13.192345108277777,
+        "ayana_boundary_distance_deg": 13.192345108277777,
+        "declination_deg": -23.32851958780536,
+        "declination_direction": "decreasing",
+        "node_axis": -23.5566464452466
+      }
+    },
+    {
+      "label": "2020 CE",
+      "jd_ut": 2458850.0,
+      "elapsed_days": 1870384.4603240741,
+      "node_seeded_unwrapped_deg": 22.763946303530588,
+      "apogee_seeded_unwrapped_deg": 14.364653822313926,
+      "node_wrapped_deg": 22.763946303530588,
+      "apogee_wrapped_deg": 14.364653822313926,
+      "arya_node_deg": 96.84479636052353,
+      "swiss_node_deg": 74.08085005699294,
+      "arya_apogee_deg": 347.3401621170899,
+      "swiss_apogee_deg": 332.975508294776,
+      "season": {
+        "rtu": "Hemanta",
+        "ayana": "Dakṣiṇāyana",
+        "mean_rtu": "Hemanta",
+        "mean_ayana": "Dakṣiṇāyana",
+        "season_boundary_distance_deg": 13.792390738039842,
+        "ayana_boundary_distance_deg": 13.792390738039842,
+        "declination_deg": -23.26652155176837,
+        "declination_direction": "decreasing",
+        "node_axis": 54.11865825837765
+      }
+    },
+    {
+      "label": "2026 CE",
+      "jd_ut": 2461406.0,
+      "elapsed_days": 1872940.4603240741,
+      "node_seeded_unwrapped_deg": 22.789257444381917,
+      "apogee_seeded_unwrapped_deg": 14.26132622522158,
+      "node_wrapped_deg": 22.789257444381917,
+      "apogee_wrapped_deg": 14.26132622522158,
+      "arya_node_deg": 321.4225856555912,
+      "swiss_node_deg": 298.6333282112093,
+      "arya_apogee_deg": 272.0442705638243,
+      "swiss_apogee_deg": 257.7829443386027,
+      "season": {
+        "rtu": "Hemanta",
+        "ayana": "Dakṣiṇāyana",
+        "mean_rtu": "Hemanta",
+        "mean_ayana": "Dakṣiṇāyana",
+        "season_boundary_distance_deg": 14.621447865551204,
+        "ayana_boundary_distance_deg": 14.621447865551204,
+        "declination_deg": -23.176467707417082,
+        "declination_direction": "decreasing",
+        "node_axis": 31.63272986164523
+      }
+    }
+  ],
+  "intervals": [
+    {
+      "start": "Kali zero",
+      "end": "499 CE",
+      "centuries": 35.99867105610059,
+      "node_drift_deg": 16.86311887709087,
+      "node_deg_century": 0.4684372612203173,
+      "apogee_drift_deg": 4.926199282309284,
+      "apogee_deg_century": 0.1368439205611857
+    },
+    {
+      "start": "499 CE",
+      "end": "1900 CE",
+      "centuries": 14.009691991786447,
+      "node_drift_deg": 5.464067853946858,
+      "node_deg_century": 0.39002055556612614,
+      "apogee_drift_deg": 8.528011158528301,
+      "apogee_deg_century": 0.6087222448236602
+    },
+    {
+      "start": "1900 CE",
+      "end": "2000 CE",
+      "centuries": 0.9999726214921287,
+      "node_drift_deg": 0.36432111348813123,
+      "node_deg_century": 0.3643310883297008,
+      "apogee_drift_deg": 0.5958460539594626,
+      "apogee_deg_century": 0.5958623677819891
+    },
+    {
+      "start": "2000 CE",
+      "end": "2010 CE",
+      "centuries": 0.10001368925393567,
+      "node_drift_deg": 0.03624151511553464,
+      "node_deg_century": 0.36236554601557697,
+      "apogee_drift_deg": 0.2629842608915851,
+      "apogee_deg_century": 2.6294826523583756
+    },
+    {
+      "start": "2010 CE",
+      "end": "2020 CE",
+      "centuries": 0.09998631074606434,
+      "node_drift_deg": 0.0361969438891947,
+      "node_deg_century": 0.36201899659168574,
+      "apogee_drift_deg": 0.05161306662529341,
+      "apogee_deg_century": 0.5162013303638668
+    },
+    {
+      "start": "2020 CE",
+      "end": "2026 CE",
+      "centuries": 0.06997946611909651,
+      "node_drift_deg": 0.025311140851329128,
+      "node_deg_century": 0.3616938261325494,
+      "apogee_drift_deg": -0.10332759709234551,
+      "apogee_deg_century": -1.4765416603278245
+    },
+    {
+      "start": "Kali zero",
+      "end": "2026 CE",
+      "centuries": 51.27831513549827,
+      "node_drift_deg": 22.789257444381917,
+      "node_deg_century": 0.4444228985325158,
+      "apogee_drift_deg": 14.26132622522158,
+      "apogee_deg_century": 0.27811612350244597
+    },
+    {
+      "start": "499 CE",
+      "end": "2026 CE",
+      "centuries": 15.279644079397674,
+      "node_drift_deg": 5.926138567291048,
+      "node_deg_century": 0.38784532784252246,
+      "apogee_drift_deg": 9.335126942912296,
+      "apogee_deg_century": 0.6109518581980143
+    },
+    {
+      "start": "1900 CE",
+      "end": "2026 CE",
+      "centuries": 1.2699520876112251,
+      "node_drift_deg": 0.4620707133441897,
+      "node_deg_century": 0.3638489340281671,
+      "apogee_drift_deg": 0.8071157843839956,
+      "apogee_deg_century": 0.6355482165490016
+    },
+    {
+      "start": "2000 CE",
+      "end": "2026 CE",
+      "centuries": 0.2699794661190965,
+      "node_drift_deg": 0.09774959985605847,
+      "node_deg_century": 0.3620630904312479,
+      "apogee_drift_deg": 0.211269730424533,
+      "apogee_deg_century": 0.7825399963245177
+    }
+  ],
+  "phase_summary": {
+    "native": {
+      "phase_time_min": {
+        "n": 668,
+        "mean_signed": -219.0947820212759,
+        "mae": 219.0947820212759,
+        "maximum_absolute": 390.99037036299706
+      },
+      "phase_angle_deg": {
+        "n": 668,
+        "mean_signed": 1.8104583368648226,
+        "mae": 1.8104583368648226,
+        "maximum_absolute": 3.0224230630584543
+      },
+      "latitude_deg": {
+        "n": 668,
+        "mean_signed": -0.0021441144471731474,
+        "mae": 0.5037452048824342,
+        "maximum_absolute": 0.8537417691900142
+      },
+      "node_deg": {
+        "n": 668,
+        "mean_signed": 9.026079569841675,
+        "mae": 9.026079569841675,
+        "maximum_absolute": 9.074870533668218
+      },
+      "apogee_deg": {
+        "n": 668,
+        "mean_signed": 12.665597755026416,
+        "mae": 12.665597755026416,
+        "maximum_absolute": 12.8747311327499
+      }
+    },
+    "node_only": {
+      "phase_time_min": {
+        "n": 668,
+        "mean_signed": -219.0947820212759,
+        "mae": 219.0947820212759,
+        "maximum_absolute": 390.99037036299706
+      },
+      "phase_angle_deg": {
+        "n": 668,
+        "mean_signed": 1.8104583368648226,
+        "mae": 1.8104583368648226,
+        "maximum_absolute": 3.0224230630584543
+      },
+      "latitude_deg": {
+        "n": 668,
+        "mean_signed": -0.0017458543955585924,
+        "mae": 1.1509386867470381,
+        "maximum_absolute": 1.8831236789746009
+      },
+      "node_deg": {
+        "n": 668,
+        "mean_signed": 22.74039284657849,
+        "mae": 22.74039284657849,
+        "maximum_absolute": 22.789183810405007
+      },
+      "apogee_deg": {
+        "n": 668,
+        "mean_signed": 12.665597755026416,
+        "mae": 12.665597755026416,
+        "maximum_absolute": 12.8747311327499
+      }
+    },
+    "apogee_only": {
+      "phase_time_min": {
+        "n": 668,
+        "mean_signed": -219.09198338913168,
+        "mae": 219.09198338913168,
+        "maximum_absolute": 407.9178223013878
+      },
+      "phase_angle_deg": {
+        "n": 668,
+        "mean_signed": 1.8042406264081323,
+        "mae": 1.8042406264081323,
+        "maximum_absolute": 3.1565811202414125
+      },
+      "latitude_deg": {
+        "n": 668,
+        "mean_signed": -0.0023933715395054174,
+        "mae": 0.5040754957190816,
+        "maximum_absolute": 0.8633683537989401
+      },
+      "node_deg": {
+        "n": 668,
+        "mean_signed": 9.026079569841675,
+        "mae": 9.026079569841675,
+        "maximum_absolute": 9.074870533668218
+      },
+      "apogee_deg": {
+        "n": 668,
+        "mean_signed": 14.270145947246808,
+        "mae": 14.270145947246808,
+        "maximum_absolute": 14.479279324970292
+      }
+    },
+    "both": {
+      "phase_time_min": {
+        "n": 668,
+        "mean_signed": -219.09198338913168,
+        "mae": 219.09198338913168,
+        "maximum_absolute": 407.9178223013878
+      },
+      "phase_angle_deg": {
+        "n": 668,
+        "mean_signed": 1.8042406264081323,
+        "mae": 1.8042406264081323,
+        "maximum_absolute": 3.1565811202414125
+      },
+      "latitude_deg": {
+        "n": 668,
+        "mean_signed": -0.0020703327717749246,
+        "mae": 1.1512423585958216,
+        "maximum_absolute": 1.8936050557666095
+      },
+      "node_deg": {
+        "n": 668,
+        "mean_signed": 22.74039284657849,
+        "mae": 22.74039284657849,
+        "maximum_absolute": 22.789183810405007
+      },
+      "apogee_deg": {
+        "n": 668,
+        "mean_signed": 14.270145947246808,
+        "mae": 14.270145947246808,
+        "maximum_absolute": 14.479279324970292
+      }
+    }
+  },
+  "seasonal": {
+    "Śiśira": {
+      "native": {
+        "phase_time_min": {
+          "n": 108,
+          "mean_signed": -218.26587781310081,
+          "mae": 218.26587781310081,
+          "maximum_absolute": 369.2507390677929
+        },
+        "latitude_deg": {
+          "n": 108,
+          "mean_signed": -0.007201048274983233,
+          "mae": 0.49729220222279025,
+          "maximum_absolute": 0.8463846292073702
+        }
+      },
+      "node_only": {
+        "phase_time_min": {
+          "n": 108,
+          "mean_signed": -218.26587781310081,
+          "mae": 218.26587781310081,
+          "maximum_absolute": 369.2507390677929
+        },
+        "latitude_deg": {
+          "n": 108,
+          "mean_signed": -0.012978906687251426,
+          "mae": 1.1318266511208634,
+          "maximum_absolute": 1.8638539978296897
+        }
+      },
+      "apogee_only": {
+        "phase_time_min": {
+          "n": 108,
+          "mean_signed": -218.56997999052206,
+          "mae": 218.56997999052206,
+          "maximum_absolute": 386.3549619913101
+        },
+        "latitude_deg": {
+          "n": 108,
+          "mean_signed": -0.008199111858302898,
+          "mae": 0.49749140118032636,
+          "maximum_absolute": 0.8561137936863861
+        }
+      },
+      "both": {
+        "phase_time_min": {
+          "n": 108,
+          "mean_signed": -218.56997999052206,
+          "mae": 218.56997999052206,
+          "maximum_absolute": 386.3549619913101
+        },
+        "latitude_deg": {
+          "n": 108,
+          "mean_signed": -0.013888203543975196,
+          "mae": 1.1320118260262073,
+          "maximum_absolute": 1.8745291535371953
+        }
+      }
+    },
+    "Vasanta": {
+      "native": {
+        "phase_time_min": {
+          "n": 111,
+          "mean_signed": -216.65362086247754,
+          "mae": 216.65362086247754,
+          "maximum_absolute": 368.78572046756744
+        },
+        "latitude_deg": {
+          "n": 111,
+          "mean_signed": -0.012393829053931188,
+          "mae": 0.49613273322008883,
+          "maximum_absolute": 0.8504468541119414
+        }
+      },
+      "node_only": {
+        "phase_time_min": {
+          "n": 111,
+          "mean_signed": -216.65362086247754,
+          "mae": 216.65362086247754,
+          "maximum_absolute": 368.78572046756744
+        },
+        "latitude_deg": {
+          "n": 111,
+          "mean_signed": -0.02503919728347264,
+          "mae": 1.148388414871834,
+          "maximum_absolute": 1.8701034020845668
+        }
+      },
+      "apogee_only": {
+        "phase_time_min": {
+          "n": 111,
+          "mean_signed": -217.12723239048108,
+          "mae": 217.12723239048108,
+          "maximum_absolute": 386.7996869981289
+        },
+        "latitude_deg": {
+          "n": 111,
+          "mean_signed": -0.012920365365690231,
+          "mae": 0.49628773510704616,
+          "maximum_absolute": 0.8593142758043459
+        }
+      },
+      "both": {
+        "phase_time_min": {
+          "n": 111,
+          "mean_signed": -217.12723239048108,
+          "mae": 217.12723239048108,
+          "maximum_absolute": 386.7996869981289
+        },
+        "latitude_deg": {
+          "n": 111,
+          "mean_signed": -0.025797115301600972,
+          "mae": 1.1484277039704651,
+          "maximum_absolute": 1.880568115195545
+        }
+      }
+    },
+    "Grīṣma": {
+      "native": {
+        "phase_time_min": {
+          "n": 116,
+          "mean_signed": -215.0445362373159,
+          "mae": 215.0445362373159,
+          "maximum_absolute": 383.80062729120255
+        },
+        "latitude_deg": {
+          "n": 116,
+          "mean_signed": 0.011399814160365713,
+          "mae": 0.5139861613689785,
+          "maximum_absolute": 0.8496372466520961
+        }
+      },
+      "node_only": {
+        "phase_time_min": {
+          "n": 116,
+          "mean_signed": -215.0445362373159,
+          "mae": 215.0445362373159,
+          "maximum_absolute": 383.80062729120255
+        },
+        "latitude_deg": {
+          "n": 116,
+          "mean_signed": 0.021970857760457242,
+          "mae": 1.1652032880861112,
+          "maximum_absolute": 1.8806642739841168
+        }
+      },
+      "apogee_only": {
+        "phase_time_min": {
+          "n": 116,
+          "mean_signed": -214.3983847442372,
+          "mae": 214.3983847442372,
+          "maximum_absolute": 401.1499424278736
+        },
+        "latitude_deg": {
+          "n": 116,
+          "mean_signed": 0.012094881270254204,
+          "mae": 0.5147053758923154,
+          "maximum_absolute": 0.857244297379069
+        }
+      },
+      "both": {
+        "phase_time_min": {
+          "n": 116,
+          "mean_signed": -214.3983847442372,
+          "mae": 214.3983847442372,
+          "maximum_absolute": 401.1499424278736
+        },
+        "latitude_deg": {
+          "n": 116,
+          "mean_signed": 0.022595248921653564,
+          "mae": 1.1658005873689172,
+          "maximum_absolute": 1.8909476015053444
+        }
+      }
+    },
+    "Varṣā": {
+      "native": {
+        "phase_time_min": {
+          "n": 114,
+          "mean_signed": -230.77812874787733,
+          "mae": 230.77812874787733,
+          "maximum_absolute": 390.99037036299706
+        },
+        "latitude_deg": {
+          "n": 114,
+          "mean_signed": -0.0008580571953481322,
+          "mae": 0.5002999642487967,
+          "maximum_absolute": 0.8534802120066725
+        }
+      },
+      "node_only": {
+        "phase_time_min": {
+          "n": 114,
+          "mean_signed": -230.77812874787733,
+          "mae": 230.77812874787733,
+          "maximum_absolute": 390.99037036299706
+        },
+        "latitude_deg": {
+          "n": 114,
+          "mean_signed": 0.007446304013024779,
+          "mae": 1.1361953417329407,
+          "maximum_absolute": 1.8831236789746009
+        }
+      },
+      "apogee_only": {
+        "phase_time_min": {
+          "n": 114,
+          "mean_signed": -231.38871436056337,
+          "mae": 231.38871436056337,
+          "maximum_absolute": 407.9178223013878
+        },
+        "latitude_deg": {
+          "n": 114,
+          "mean_signed": -0.0015923889676241504,
+          "mae": 0.500489167439513,
+          "maximum_absolute": 0.8614058826593842
+        }
+      },
+      "both": {
+        "phase_time_min": {
+          "n": 114,
+          "mean_signed": -231.38871436056337,
+          "mae": 231.38871436056337,
+          "maximum_absolute": 407.9178223013878
+        },
+        "latitude_deg": {
+          "n": 114,
+          "mean_signed": 0.006824935726724806,
+          "mae": 1.1362909013352884,
+          "maximum_absolute": 1.8936050557666095
+        }
+      }
+    },
+    "Śarad": {
+      "native": {
+        "phase_time_min": {
+          "n": 112,
+          "mean_signed": -216.437570235825,
+          "mae": 216.437570235825,
+          "maximum_absolute": 382.1027407050133
+        },
+        "latitude_deg": {
+          "n": 112,
+          "mean_signed": -0.020659720890238636,
+          "mae": 0.5028433219903242,
+          "maximum_absolute": 0.8537417691900142
+        }
+      },
+      "node_only": {
+        "phase_time_min": {
+          "n": 112,
+          "mean_signed": -216.437570235825,
+          "mae": 216.437570235825,
+          "maximum_absolute": 382.1027407050133
+        },
+        "latitude_deg": {
+          "n": 112,
+          "mean_signed": -0.04021768182000487,
+          "mae": 1.1607251434893064,
+          "maximum_absolute": 1.8761445374210175
+        }
+      },
+      "apogee_only": {
+        "phase_time_min": {
+          "n": 112,
+          "mean_signed": -215.70185821636446,
+          "mae": 215.70185821636446,
+          "maximum_absolute": 399.4872625172138
+        },
+        "latitude_deg": {
+          "n": 112,
+          "mean_signed": -0.021219057029560607,
+          "mae": 0.5033773540688318,
+          "maximum_absolute": 0.8633683537989401
+        }
+      },
+      "both": {
+        "phase_time_min": {
+          "n": 112,
+          "mean_signed": -215.70185821636446,
+          "mae": 215.70185821636446,
+          "maximum_absolute": 399.4872625172138
+        },
+        "latitude_deg": {
+          "n": 112,
+          "mean_signed": -0.04106079961102076,
+          "mae": 1.1613254164506883,
+          "maximum_absolute": 1.8871623883366224
+        }
+      }
+    },
+    "Hemanta": {
+      "native": {
+        "phase_time_min": {
+          "n": 107,
+          "mean_signed": -217.18847592021817,
+          "mae": 217.18847592021817,
+          "maximum_absolute": 379.5561911165714
+        },
+        "latitude_deg": {
+          "n": 107,
+          "mean_signed": 0.016920454255578317,
+          "mae": 0.5116678778307873,
+          "maximum_absolute": 0.8497019601020623
+        }
+      },
+      "node_only": {
+        "phase_time_min": {
+          "n": 107,
+          "mean_signed": -217.18847592021817,
+          "mae": 217.18847592021817,
+          "maximum_absolute": 379.5561911165714
+        },
+        "latitude_deg": {
+          "n": 107,
+          "mean_signed": 0.0385207877625996,
+          "mae": 1.1628746161574604,
+          "maximum_absolute": 1.8819110540927835
+        }
+      },
+      "apogee_only": {
+        "phase_time_min": {
+          "n": 107,
+          "mean_signed": -217.19280450422073,
+          "mae": 217.19280450422073,
+          "maximum_absolute": 397.362704873085
+        },
+        "latitude_deg": {
+          "n": 107,
+          "mean_signed": 0.017532270562328627,
+          "mae": 0.5118277464361399,
+          "maximum_absolute": 0.8585436630412668
+        }
+      },
+      "both": {
+        "phase_time_min": {
+          "n": 107,
+          "mean_signed": -217.19280450422073,
+          "mae": 217.19280450422073,
+          "maximum_absolute": 397.362704873085
+        },
+        "latitude_deg": {
+          "n": 107,
+          "mean_signed": 0.03906674297530152,
+          "mae": 1.1631650996351635,
+          "maximum_absolute": 1.8928799367820945
+        }
+      }
+    }
+  },
+  "ayanas": {
+    "Uttarāyaṇa": {
+      "native": {
+        "phase_time_min": {
+          "n": 335,
+          "mean_signed": -216.61621768083145,
+          "mae": 216.61621768083145,
+          "maximum_absolute": 383.80062729120255
+        },
+        "latitude_deg": {
+          "n": 335,
+          "mean_signed": -0.002480745659946651,
+          "mae": 0.5026886147650528,
+          "maximum_absolute": 0.8504468541119414
+        }
+      },
+      "node_only": {
+        "phase_time_min": {
+          "n": 335,
+          "mean_signed": -216.61621768083145,
+          "mae": 216.61621768083145,
+          "maximum_absolute": 383.80062729120255
+        },
+        "latitude_deg": {
+          "n": 335,
+          "mean_signed": -0.004872994986494259,
+          "mae": 1.1488715635516886,
+          "maximum_absolute": 1.8806642739841168
+        }
+      },
+      "apogee_only": {
+        "phase_time_min": {
+          "n": 335,
+          "mean_signed": -216.64744258104867,
+          "mae": 216.64744258104867,
+          "maximum_absolute": 401.1499424278736
+        },
+        "latitude_deg": {
+          "n": 335,
+          "mean_signed": -0.0027362937580263915,
+          "mae": 0.5030532344115402,
+          "maximum_absolute": 0.8593142758043459
+        }
+      },
+      "both": {
+        "phase_time_min": {
+          "n": 335,
+          "mean_signed": -216.64744258104867,
+          "mae": 216.64744258104867,
+          "maximum_absolute": 401.1499424278736
+        },
+        "latitude_deg": {
+          "n": 335,
+          "mean_signed": -0.005201065391985718,
+          "mae": 1.1491511059293924,
+          "maximum_absolute": 1.8909476015053444
+        }
+      }
+    },
+    "Dakṣiṇāyana": {
+      "native": {
+        "phase_time_min": {
+          "n": 333,
+          "mean_signed": -221.5882326340353,
+          "mae": 221.5882326340353,
+          "maximum_absolute": 390.99037036299706
+        },
+        "latitude_deg": {
+          "n": 333,
+          "mean_signed": -0.001805461425313917,
+          "mae": 0.5048081408864065,
+          "maximum_absolute": 0.8537417691900142
+        }
+      },
+      "node_only": {
+        "phase_time_min": {
+          "n": 333,
+          "mean_signed": -221.5882326340353,
+          "mae": 221.5882326340353,
+          "maximum_absolute": 390.99037036299706
+        },
+        "latitude_deg": {
+          "n": 333,
+          "mean_signed": 0.0014000678205478589,
+          "mae": 1.1530182250967143,
+          "maximum_absolute": 1.8831236789746009
+        }
+      },
+      "apogee_only": {
+        "phase_time_min": {
+          "n": 333,
+          "mean_signed": -221.55120612398997,
+          "mae": 221.55120612398997,
+          "maximum_absolute": 407.9178223013878
+        },
+        "latitude_deg": {
+          "n": 333,
+          "mean_signed": -0.002048389728080414,
+          "mae": 0.5051038967341761,
+          "maximum_absolute": 0.8633683537989401
+        }
+      },
+      "both": {
+        "phase_time_min": {
+          "n": 333,
+          "mean_signed": -221.55120612398997,
+          "mae": 221.55120612398997,
+          "maximum_absolute": 407.9178223013878
+        },
+        "latitude_deg": {
+          "n": 333,
+          "mean_signed": 0.0010792030473560541,
+          "mae": 1.1533461713383257,
+          "maximum_absolute": 1.8936050557666095
+        }
+      }
+    }
+  },
+  "constants_changed": false,
+  "baseline_changed": false,
+  "forecast_changed": false
+}
