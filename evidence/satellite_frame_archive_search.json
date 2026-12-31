@@ -1,0 +1,31 @@
+{
+  "scope": "Archive search and access documentation; not a retrieved granule or satellite validation.",
+  "chandrayaan1": {
+    "date": "2009-07-22",
+    "archive": "https://www.issdc.gov.in/chandrayaan1.html",
+    "access_portal": "https://pradan.issdc.gov.in/index.xhtml",
+    "mission_context": "https://esdcdoi.esac.esa.int/doi/html/data/planetary/CHANDRAYAAN-1/CH1ORB-L-C1XS-2-NPO-EDR.html",
+    "result": "ISSDC describes TMC holdings; ESA mission metadata describes nine Earth images. Neither identifies or supplies the eclipse granules. CHBrowse failed to load and browser access was denied by security policy. PRADAN was not accessible via the search tool.",
+    "frames_retrieved": 0,
+    "granules_identified": false
+  },
+  "insat3d": {
+    "date": "2020-06-21",
+    "dataset_id": "3DIMG_L1B_STD",
+    "dataset_catalog": "https://mosdac.gov.in/doi/116/",
+    "product_document": "https://satellite.imd.gov.in/dynamic/INSAT3D_Catalog.pdf",
+    "archive_access": "https://www.mosdac.gov.in/downloadapi-manual",
+    "result": "The catalog identifies the INSAT-3D full-disk L1B imager product; the product guide describes HDF5 and per-pixel latitude and longitude. MOSDAC API documentation allows anonymous searches and requires authentication for downloads through that application; anonymous open-data download may be possible elsewhere. No 2020 granule search result or image was retrieved.",
+    "frames_retrieved": 0,
+    "granules_identified": false,
+    "example_filename_pattern": "3DIMG_DDMMMYYYY_HHmm_L1B_STD.h5"
+  },
+  "next_requirements": [
+    "Original eclipse product and metadata, with provenance and licensing",
+    "Time scale and scan timing (including line timing or quantified uncertainty)",
+    "Pixel geolocation, projection, radiometric calibration and uncertainty",
+    "Chandrayaan camera geometry, spacecraft ephemeris and attitude for Earth projection",
+    "Precise matched observable for both models, independent of eclipse labels"
+  ],
+  "comparison": "Prior date-level model replay remains unchanged. Without usable frames, no satellite-derived timing or shadow residual is calculated."
+}
