@@ -305,3 +305,14 @@ not repair the remaining 17; latitude-only inverse constraints obstruct
 five solar types at the frozen common-clock distances. An exhaustive
 16-mask reference diagnostic separates direction, parallax and disc
 radii effects. No source constant, baseline or 2027 forecast was changed.
+
+### Sphuṭa-karṇa and shadow apex
+
+[Karṇa/apex audit](docs/SWISS_KARNA_APEX.md): III.21 literal inverse
+recovers one global class but regresses one and loses two Ujjain
+visible events. The complementary control repeats 651/668 global and
+658/668 local. Independent angular radius / horizontal parallax distance
+inversions prove a structural incompatibility with the frozen physical
+radius ratios. Native karṇa bounds and moving axial margins are published
+for all 17 global residuals. Neither control is promoted. Constants,
+baseline and the sealed 2027 forecast remain unchanged.
