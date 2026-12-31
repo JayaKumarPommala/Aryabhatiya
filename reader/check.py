@@ -318,6 +318,7 @@ def run(browser,width):
     go('commentary-obliquity')
     assert page.locator('#commentRows .studyCard').count()==10
     assert page.locator('.obliquityCase').count()==4
+    assert 'Date-dependent apakrama' in page.locator('#obliquityFocusHeading').inner_text()
     assert '19.5' in page.locator('#obliquityPole').inner_text()
     page.locator('#obliquityNode').press('Home')
     assert '28.500000' in page.locator('#obliquityPole').inner_text()
