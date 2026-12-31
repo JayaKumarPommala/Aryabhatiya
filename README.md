@@ -285,3 +285,12 @@ Full classes remain 144/148 and recent 49/49. Twenty saturated boundary minima a
 ### Focused four-case decision — classification limitation
 
 [Commentaries](index.html#commentary-pipeline) · [Decision and source ledger](docs/LUNAR_FOCUS.md) · [Reviewed JSON](validation/lunar_focus.json). Fresh 592 native phase-profile evaluations, full reference-vector coverage of all 74 lunar cycles, exact inverse thresholds, apsis/karṇa inversion, coupled solar ratios and all seasonal transfers. Native 70/74 extended and 73/74 historical umbral, strict original 61/74 umbral. The reference controls explain all four cases but no authenticated tested native rule satisfies the no-regression gate; no repair, constants or baseline changes. This focused investigation is closed under the present evidence and constraints rather than repeating variants.
+
+### Swiss eclipse discrepancy trace
+
+The isolated [Swiss discrepancy audit](docs/SWISS_ECLIPSE_TRACE.md) traces
+all twenty prior mismatches. Sun-facing cone geometry improves the class
+match from 648 to 650 of 668; a separate historical-only mean node/apogee
+candidate reaches 651/668 (17 remain). Neither replaces the frozen native
+engine or the sealed 2027 forecasts. All 668 classifications and case-level
+margins are published in `validation/swiss_eclipse_trace.json`.
