@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===440')
-    assert page.locator('#commentRows .studyCard').count()==440
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===444')
+    assert page.locator('#commentRows .studyCard').count()==444
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -315,6 +315,20 @@ def run(browser,width):
     assert len(report['entries'])==10
     assert report['eclipse_residual']['summary']['all']['hybrid_only']['matches']==146
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    go('commentary-suryadeva')
+    assert page.locator('#commentRows .studyCard').count()==4
+    assert page.locator('.suryadevaCase').count()==74
+    page.select_option('#suryadevaFilter','wrong')
+    assert page.locator('.suryadevaCase').count()==6
+    page.select_option('#suryadevaFilter','original')
+    assert page.locator('.suryadevaCase').count()==4
+    page.locator('.suryadevaCase').filter(has_text='2023-05-05').click()
+    assert 'Vikṣepa' in page.locator('#suryadevaTrace').inner_text()
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    report=json.loads(dl.value.path().read_text())
+    assert report['suryadevaEpoch']['summary']['phases']==74
+    assert report['suryadevaEpoch']['summary']['profiles']['suryadeva_long']['matches']==68
     go('commentary-obliquity')
     assert page.locator('#commentRows .studyCard').count()==10
     assert page.locator('.obliquityCase').count()==4
