@@ -55,6 +55,11 @@ def refresh(base):
         assert v==json.loads(current('validation/'+k+'.json'))
     reviewed={f.stem:json.loads(f.read_text()) for f in sorted((ROOT/'validation').glob('*.json'))}
     assert data.keys()<=reviewed.keys()
+    # Large per-phase tables stay in versioned JSON; the single-file reader
+    # embeds the exact metadata and summaries it renders.
+    for key in ('parameter_attribution_audit','phase_attribution_audit','clock_frame_mandocca_audit'):
+        if key in reviewed:
+            reviewed[key]={k:v for k,v in reviewed[key].items() if k!='rows'}
     packed=pack_audit(reviewed)
     if legacy:
         start=page.index('<script>const canon=')
