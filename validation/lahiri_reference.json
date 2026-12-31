@@ -1,0 +1,290 @@
+{
+  "method": "ABH_ROOT native zodiac compared directly to Swiss Lahiri as an explicit hypothesis; not an assertion that Arya specifies Lahiri.",
+  "observational_limit": "No timestamped navigated TMC or INSAT frame obtained. Satellite-derived residuals are unavailable.",
+  "constants_changed": false,
+  "baseline_changed": false,
+  "phases": [
+    {
+      "event": "Chandrayaan-1 (reported observation)",
+      "swiss_geometric_conjunction_ut": "2009-07-22T02:35:07Z",
+      "arya_native_conjunction_ut": "2009-07-22T00:54:57Z",
+      "arya_minus_swiss_minutes": -100.16328021883965
+    },
+    {
+      "event": "INSAT-3D (reported observation)",
+      "swiss_geometric_conjunction_ut": "2020-06-21T06:42:05Z",
+      "arya_native_conjunction_ut": "2020-06-21T02:18:34Z",
+      "arya_minus_swiss_minutes": -263.5247518122196
+    }
+  ],
+  "rows": [
+    {
+      "event": "Chandrayaan-1 (reported observation)",
+      "jd_ut": 2455034.607728948,
+      "ut": "2009-07-22T02:35:07Z",
+      "ahargana_days": 1866569.068053022,
+      "swiss_version": "2.10.03",
+      "backend": "Moshier (SWIEPH files unavailable)",
+      "flags": "MOSEPH|TRUEPOS|NONUT; geocentric ecliptic of date; sidereal LAHIRI=1",
+      "lahiri_mean_ayanamsa_deg": 23.990554184398718,
+      "effective_rotation_deg": 23.990554184398718,
+      "rotation_agreement_deg": 0.0,
+      "arya_native_zodiac": {
+        "sun": 95.15388957941077,
+        "moon": 96.08347252118959,
+        "node": 285.2779228538922,
+        "mandocca": 280.75210261639785,
+        "moon_latitude": 0.7184614690031967,
+        "moon_manda_karna": 3161.6665126472617
+      },
+      "swiss_tropical": {
+        "sun": 119.44356953673187,
+        "moon": 119.4435695389689,
+        "moon_latitude": 0.07092756968368627
+      },
+      "swiss_lahiri": {
+        "sun": 95.45301535233315,
+        "moon": 95.45301535457017,
+        "moon_latitude": 0.07092756968368626
+      },
+      "arya_minus_swiss_lahiri_hypothesis": {
+        "sun": -0.2991257729223662,
+        "moon": 0.6304571666194079
+      },
+      "arya_elongation": 0.9295829417788184,
+      "swiss_tropical_elongation": 2.2370159058482386e-09,
+      "swiss_lahiri_elongation": 2.2370159058482386e-09,
+      "common_rotation_invariance_deg": 0.0,
+      "node_argument_rotation_invariance_deg": 0.0,
+      "manda_argument_rotation_invariance_deg": 0.0,
+      "common_rotation_residual_invariance_deg": 0.0,
+      "geometric_chord_screen": {
+        "sun_yojana": 476490.6893792804,
+        "moon_yojana": 31614.262442526982,
+        "shadow_length_yojana": 148903.3404310251,
+        "umbra_diameter_yojana": 827.0703097152485,
+        "sun_radius_min": 15.90962881116401,
+        "moon_radius_min": 17.127870719248644,
+        "umbra_radius_min": 44.97128044613242,
+        "solar_center_separation_arcmin": 70.49199090051448,
+        "solar_outer_clearance_arcmin": 37.45449137010182,
+        "qualification": "geocentric chord screen at the logged instant; not global eclipse contact or a satellite measurement"
+      },
+      "season": {
+        "rtu": "Varṣā",
+        "ayana": "Dakṣiṇāyana",
+        "mean_sun": 95.81086213940615,
+        "mean_rtu": "Varṣā",
+        "mean_ayana": "Dakṣiṇāyana",
+        "true_sun": 95.15388957941077,
+        "season_boundary_distance_deg": 5.153889579410759,
+        "ayana_boundary_distance_deg": 5.153889579410759,
+        "declination_deg": 23.896905812596493,
+        "declination_direction": "decreasing",
+        "moon_node_argument_deg": 170.80554966729738,
+        "moon_node_axis_deg": -9.194450332702615
+      }
+    },
+    {
+      "event": "Chandrayaan-1 (reported observation)",
+      "jd_ut": 2455035.0,
+      "ut": "2009-07-22T12:00:00Z",
+      "ahargana_days": 1866569.4603240741,
+      "swiss_version": "2.10.03",
+      "backend": "Moshier (SWIEPH files unavailable)",
+      "flags": "MOSEPH|TRUEPOS|NONUT; geocentric ecliptic of date; sidereal LAHIRI=1",
+      "lahiri_mean_ayanamsa_deg": 23.990569187320773,
+      "effective_rotation_deg": 23.990569187320773,
+      "rotation_agreement_deg": 0.0,
+      "arya_native_zodiac": {
+        "sun": 95.52665904236208,
+        "moon": 101.7004021509745,
+        "node": 285.25713951544424,
+        "mandocca": 280.7957963488555,
+        "moon_latitude": 0.27911801656019075,
+        "moon_manda_karna": 3160.313919689897
+      },
+      "swiss_tropical": {
+        "sun": 119.81825712142422,
+        "moon": 125.39242499185123,
+        "moon_latitude": -0.47980955490464666
+      },
+      "swiss_lahiri": {
+        "sun": 95.82768793410345,
+        "moon": 101.40185580453046,
+        "moon_latitude": -0.47980955490464666
+      },
+      "arya_minus_swiss_lahiri_hypothesis": {
+        "sun": -0.3010288917413675,
+        "moon": 0.2985463464440272
+      },
+      "arya_elongation": 6.1737431086124275,
+      "swiss_tropical_elongation": 5.574167870427004,
+      "swiss_lahiri_elongation": 5.574167870427004,
+      "common_rotation_invariance_deg": 0.0,
+      "node_argument_rotation_invariance_deg": 0.0,
+      "manda_argument_rotation_invariance_deg": 0.0,
+      "common_rotation_residual_invariance_deg": 0.0,
+      "geometric_chord_screen": {
+        "sun_yojana": 476519.61132724443,
+        "moon_yojana": 31600.73754084586,
+        "shadow_length_yojana": 148912.3785397639,
+        "umbra_diameter_yojana": 827.1792060320363,
+        "sun_radius_min": 15.908663189926886,
+        "moon_radius_min": 17.135201331934038,
+        "umbra_radius_min": 44.99645153316917,
+        "solar_center_separation_arcmin": 370.80296522264837,
+        "solar_outer_clearance_arcmin": 337.7591007007875,
+        "qualification": "geocentric chord screen at the logged instant; not global eclipse contact or a satellite measurement"
+      },
+      "season": {
+        "rtu": "Varṣā",
+        "ayana": "Dakṣiṇāyana",
+        "mean_sun": 96.19748561005575,
+        "mean_rtu": "Varṣā",
+        "mean_ayana": "Dakṣiṇāyana",
+        "true_sun": 95.52665904236208,
+        "season_boundary_distance_deg": 5.526659042362098,
+        "ayana_boundary_distance_deg": 5.526659042362098,
+        "declination_deg": 23.881472410925877,
+        "declination_direction": "decreasing",
+        "moon_node_argument_deg": 176.44326263553023,
+        "moon_node_axis_deg": -3.556737364469768
+      }
+    },
+    {
+      "event": "INSAT-3D (reported observation)",
+      "jd_ut": 2459021.779235401,
+      "ut": "2020-06-21T06:42:05Z",
+      "ahargana_days": 1870556.2395594753,
+      "swiss_version": "2.10.03",
+      "backend": "Moshier (SWIEPH files unavailable)",
+      "flags": "MOSEPH|TRUEPOS|NONUT; geocentric ecliptic of date; sidereal LAHIRI=1",
+      "lahiri_mean_ayanamsa_deg": 24.1430524589436,
+      "effective_rotation_deg": 24.1430524589436,
+      "rotation_agreement_deg": 0.0,
+      "arya_native_zodiac": {
+        "sun": 66.04063482467033,
+        "moon": 68.19391202145245,
+        "node": 74.0292609354173,
+        "mandocca": 4.869516141050117,
+        "moon_latitude": -0.4572066817726673,
+        "moon_manda_karna": 3566.2865692577866
+      },
+      "swiss_tropical": {
+        "sun": 90.36731114093936,
+        "moon": 90.3673111458165,
+        "moon_latitude": 0.11460475901674055
+      },
+      "swiss_lahiri": {
+        "sun": 66.22425868199576,
+        "moon": 66.2242586868729,
+        "moon_latitude": 0.11460475901674055
+      },
+      "arya_minus_swiss_lahiri_hypothesis": {
+        "sun": -0.18362385732541497,
+        "moon": 1.9696533345795615
+      },
+      "arya_elongation": 2.1532771967821134,
+      "swiss_tropical_elongation": 4.877136916547897e-09,
+      "swiss_lahiri_elongation": 4.877136916547897e-09,
+      "common_rotation_invariance_deg": 0.0,
+      "node_argument_rotation_invariance_deg": 0.0,
+      "manda_argument_rotation_invariance_deg": 0.0,
+      "common_rotation_residual_invariance_deg": 0.0,
+      "geometric_chord_screen": {
+        "sun_yojana": 476871.87264361273,
+        "moon_yojana": 35660.155520758286,
+        "shadow_length_yojana": 149022.46020112897,
+        "umbra_diameter_yojana": 798.7414766454611,
+        "sun_radius_min": 15.896911591733693,
+        "moon_radius_min": 15.184594461030711,
+        "umbra_radius_min": 38.50338222878146,
+        "solar_center_separation_arcmin": 132.07689536683498,
+        "solar_outer_clearance_arcmin": 100.99538931407056,
+        "qualification": "geocentric chord screen at the logged instant; not global eclipse contact or a satellite measurement"
+      },
+      "season": {
+        "rtu": "Grīṣma",
+        "ayana": "Uttarāyaṇa",
+        "mean_sun": 65.57850007749904,
+        "mean_rtu": "Grīṣma",
+        "mean_ayana": "Uttarāyaṇa",
+        "true_sun": 66.04063482467033,
+        "season_boundary_distance_deg": 23.95936517532965,
+        "ayana_boundary_distance_deg": 23.95936517532965,
+        "declination_deg": 21.81986001592776,
+        "declination_direction": "increasing",
+        "moon_node_argument_deg": -5.83534891396485,
+        "moon_node_axis_deg": -5.83534891396485
+      }
+    },
+    {
+      "event": "INSAT-3D (reported observation)",
+      "jd_ut": 2459022.0,
+      "ut": "2020-06-21T12:00:00Z",
+      "ahargana_days": 1870556.4603240741,
+      "swiss_version": "2.10.03",
+      "backend": "Moshier (SWIEPH files unavailable)",
+      "flags": "MOSEPH|TRUEPOS|NONUT; geocentric ecliptic of date; sidereal LAHIRI=1",
+      "lahiri_mean_ayanamsa_deg": 24.14306090278103,
+      "effective_rotation_deg": 24.14306090278103,
+      "rotation_agreement_deg": 0.0,
+      "arya_native_zodiac": {
+        "sun": 66.25027914750062,
+        "moon": 71.01377756668397,
+        "node": 74.0175643665534,
+        "mandocca": 4.8941063555573825,
+        "moon_latitude": -0.23572474654007342,
+        "moon_manda_karna": 3551.7365863111822
+      },
+      "swiss_tropical": {
+        "sun": 90.5780382305534,
+        "moon": 93.22741188698804,
+        "moon_latitude": 0.3785677166474109
+      },
+      "swiss_lahiri": {
+        "sun": 66.43497732777237,
+        "moon": 69.084350984207,
+        "moon_latitude": 0.37856771664741096
+      },
+      "arya_minus_swiss_lahiri_hypothesis": {
+        "sun": -0.18469818027176643,
+        "moon": 1.9294265824769639
+      },
+      "arya_elongation": 4.76349841918335,
+      "swiss_tropical_elongation": 2.6493736564346477,
+      "swiss_lahiri_elongation": 2.6493736564346477,
+      "common_rotation_invariance_deg": 0.0,
+      "node_argument_rotation_invariance_deg": 0.0,
+      "manda_argument_rotation_invariance_deg": 0.0,
+      "common_rotation_residual_invariance_deg": 0.0,
+      "geometric_chord_screen": {
+        "sun_yojana": 476911.40940996003,
+        "moon_yojana": 35514.66674843894,
+        "shadow_length_yojana": 149034.81544061252,
+        "umbra_diameter_yojana": 799.7873233471385,
+        "sun_radius_min": 15.89559371074606,
+        "moon_radius_min": 15.246799409255365,
+        "umbra_radius_min": 38.71173615599708,
+        "solar_center_separation_arcmin": 286.1596408379371,
+        "solar_outer_clearance_arcmin": 255.01724771793565,
+        "qualification": "geocentric chord screen at the logged instant; not global eclipse contact or a satellite measurement"
+      },
+      "season": {
+        "rtu": "Grīṣma",
+        "ayana": "Uttarāyaṇa",
+        "mean_sun": 65.79608629735404,
+        "mean_rtu": "Grīṣma",
+        "mean_ayana": "Uttarāyaṇa",
+        "true_sun": 66.25027914750062,
+        "season_boundary_distance_deg": 23.749720852499365,
+        "ayana_boundary_distance_deg": 23.749720852499365,
+        "declination_deg": 21.857010628862383,
+        "declination_direction": "increasing",
+        "moon_node_argument_deg": -3.003786799869431,
+        "moon_node_axis_deg": -3.003786799869431
+      }
+    }
+  ]
+}
