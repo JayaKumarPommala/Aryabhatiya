@@ -27,5 +27,21 @@
     "Chandrayaan camera geometry, spacecraft ephemeris and attitude for Earth projection",
     "Precise matched observable for both models, independent of eclipse labels"
   ],
-  "comparison": "Prior date-level model replay remains unchanged. Without usable frames, no satellite-derived timing or shadow residual is calculated."
+  "comparison": "Prior date-level model replay remains unchanged. Without usable frames, no satellite-derived timing or shadow residual is calculated.",
+  "alternate_archive_search": {
+    "nasa_pds": {
+      "url": "https://pds-geosciences.wustl.edu/missions/chandrayaan1/default.htm",
+      "finding": "NASA PDS lists Mini-RF and M3 archives, not a TMC archive. M3 availability alone does not establish that it contains the specific Earth-rise or eclipse sequence."
+    },
+    "isro_lunar_science_atlas": {
+      "url": "https://www.sac.gov.in/data/Publication/120/Chandrayaan-1_Lunar_Science_Atlas.pdf#page=8",
+      "finding": "Page 8 reproduces TMC and M3 Earth-rise illustrations dated 22 July 2009; the caption does not identify these as the eclipse shadow images or provide exact frame times and navigation. They are reproduced illustrations, not original calibrated products."
+    },
+    "insat_presentation": {
+      "url": "https://www.researchgate.net/publication/342591896_Umbra_Casted_Due_to_Solar_Eclipse_on_June_21st_2020_Captured_by_INSAT_3D",
+      "finding": "Corrects prior claim that timezone was unstated: several individual slides explicitly say Local Time – India, including 09:00, 09:30, 10:00, 10:30 and 11:00. This does not establish exact acquisition time, pixel scan time, frame IDs or geolocation. No physical timing or shadow residual can be derived solely from these labels."
+    },
+    "original_eclipse_products_obtained": 0,
+    "satellite_measurements_compared": 0
+  }
 }

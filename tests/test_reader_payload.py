@@ -10,7 +10,15 @@ class ReaderPayloadTest(TestCase):
     def test_single_file_keeps_all_validation(self):
         page=(ROOT/'index.html').read_text()
         reviewed={p.stem:json.loads(p.read_text()) for p in (ROOT/'validation').glob('*.json')}
-        self.assertEqual(unpack_audit(page),reviewed)
+        embedded=unpack_audit(page)
+        self.assertEqual(embedded.keys(),reviewed.keys())
+        # Reader intentionally omits large raw per-phase ledgers; all other
+        # fields must be preserved, and the full ledgers remain in the repo.
+        compact={'parameter_attribution_audit','phase_attribution_audit',
+                 'clock_frame_mandocca_audit','observed_clock_apsis_audit'}
+        for key,full in reviewed.items():
+            expected={k:v for k,v in full.items() if not (key in compact and k in ('rows','sites'))}
+            self.assertEqual(embedded[key],expected, key)
         self.assertIn('DecompressionStream',page)
         self.assertIn('id="atlasRuntime"',page)
         self.assertIn('commentary-lunarprojection',page)
