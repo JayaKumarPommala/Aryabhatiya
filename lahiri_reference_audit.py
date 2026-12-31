@@ -61,6 +61,7 @@ def record(jd, event, log):
     solar_mean = track('Sun', days); lat = geometry('Moon',days)
     st, mt = swiss(jd,swe.SUN), swiss(jd,swe.MOON)
     ss, ms = swiss(jd,swe.SUN,True), swiss(jd,swe.MOON,True)
+    sn, sa = swiss(jd,swe.MEAN_NODE,True), swiss(jd,swe.MEAN_APOG,True)
     # The common true-to-sidereal offset uses the actual returned longitudes;
     # it includes the selected nutation convention, not a guessed ayanamsa.
     offset = circle(st[0]-ss[0]); moon_offset = circle(mt[0]-ms[0])
@@ -75,8 +76,10 @@ def record(jd, event, log):
       rotation_agreement_deg=delta(moon_offset-offset),
       arya_native_zodiac=dict(sun=sun,moon=moon,node=node,mandocca=apsis,moon_latitude=lat['latitude_deg'],moon_manda_karna=lat['manda_karna']),
       swiss_tropical=dict(sun=st[0],moon=mt[0],moon_latitude=mt[1]),
-      swiss_lahiri=dict(sun=ss[0],moon=ms[0],moon_latitude=ms[1]),
-      arya_minus_swiss_lahiri_hypothesis=dict(sun=delta(sun-ss[0]),moon=delta(moon-ms[0])),
+      swiss_lahiri=dict(sun=ss[0],moon=ms[0],mean_node=sn[0],mean_apogee=sa[0],moon_latitude=ms[1]),
+      arya_minus_swiss_lahiri_hypothesis=dict(sun=delta(sun-ss[0]),moon=delta(moon-ms[0]),mean_node=delta(node-sn[0]),mean_apogee=delta(apsis-sa[0]),moon_latitude=lat['latitude_deg']-ms[1]),
+      swiss_relative_angles=dict(moon_sun=delta(ms[0]-ss[0]),moon_mean_node=delta(ms[0]-sn[0]),moon_mean_apogee=delta(ms[0]-sa[0])),
+      arya_relative_angles=dict(moon_sun=delta(moon-sun),moon_mean_node=delta(moon-node),moon_mean_apogee=delta(moon-apsis)),
       arya_elongation=delta(moon-sun),swiss_tropical_elongation=delta(mt[0]-st[0]),
       swiss_lahiri_elongation=delta(ms[0]-ss[0]),
       common_rotation_invariance_deg=delta(delta(moon-sun)-delta((moon-offset)-(sun-offset))),

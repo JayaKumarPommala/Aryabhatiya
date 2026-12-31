@@ -18,5 +18,9 @@ class LahiriReferenceTests(unittest.TestCase):
             self.assertEqual(row['season']['ayana'],'Dakṣiṇāyana' if date.startswith('2009') else 'Uttarāyaṇa')
             self.assertLess(abs(delta(row['arya_elongation'])),5)
             self.assertLess(abs(jd-native_syzygy(calendar_jd(date))),1)
+            for body in ('sun','moon','mean_node','mean_apogee'):
+                self.assertLess(abs(row['arya_minus_swiss_lahiri_hypothesis'][body]),180)
+            self.assertAlmostEqual(row['swiss_relative_angles']['moon_mean_node'],delta(row['swiss_lahiri']['moon']-row['swiss_lahiri']['mean_node']),places=10)
+            self.assertAlmostEqual(row['arya_relative_angles']['moon_mean_apogee'],delta(row['arya_native_zodiac']['moon']-row['arya_native_zodiac']['mandocca']),places=10)
 
 if __name__=='__main__': unittest.main()

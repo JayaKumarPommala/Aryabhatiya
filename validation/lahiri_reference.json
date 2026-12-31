@@ -45,11 +45,26 @@
       "swiss_lahiri": {
         "sun": 95.45301535233315,
         "moon": 95.45301535457017,
+        "mean_node": 276.26610705174414,
+        "mean_apogee": 268.14966397931755,
         "moon_latitude": 0.07092756968368626
       },
       "arya_minus_swiss_lahiri_hypothesis": {
         "sun": -0.2991257729223662,
-        "moon": 0.6304571666194079
+        "moon": 0.6304571666194079,
+        "mean_node": 9.011815802148078,
+        "mean_apogee": 12.602438637080297,
+        "moon_latitude": 0.6475338993195104
+      },
+      "swiss_relative_angles": {
+        "moon_sun": 2.2370159058482386e-09,
+        "moon_mean_node": 179.18690830282605,
+        "moon_mean_apogee": -172.69664862474738
+      },
+      "arya_relative_angles": {
+        "moon_sun": 0.9295829417788184,
+        "moon_mean_node": 170.80554966729738,
+        "moon_mean_apogee": 175.33136990479176
       },
       "arya_elongation": 0.9295829417788184,
       "swiss_tropical_elongation": 2.2370159058482386e-09,
@@ -112,11 +127,26 @@
       "swiss_lahiri": {
         "sun": 95.82768793410345,
         "moon": 101.40185580453046,
+        "mean_node": 276.24531982325175,
+        "mean_apogee": 268.19309982499925,
         "moon_latitude": -0.47980955490464666
       },
       "arya_minus_swiss_lahiri_hypothesis": {
         "sun": -0.3010288917413675,
-        "moon": 0.2985463464440272
+        "moon": 0.2985463464440272,
+        "mean_node": 9.01181969219249,
+        "mean_apogee": 12.602696523856252,
+        "moon_latitude": 0.7589275714648374
+      },
+      "swiss_relative_angles": {
+        "moon_sun": 5.574167870427004,
+        "moon_mean_node": -174.8434640187213,
+        "moon_mean_apogee": -166.7912440204688
+      },
+      "arya_relative_angles": {
+        "moon_sun": 6.1737431086124275,
+        "moon_mean_node": 176.44326263553023,
+        "moon_mean_apogee": -179.095394197881
       },
       "arya_elongation": 6.1737431086124275,
       "swiss_tropical_elongation": 5.574167870427004,
@@ -179,11 +209,26 @@
       "swiss_lahiri": {
         "sun": 66.22425868199576,
         "moon": 66.2242586868729,
+        "mean_node": 64.97792626830417,
+        "mean_apogee": 352.21474132691657,
         "moon_latitude": 0.11460475901674055
       },
       "arya_minus_swiss_lahiri_hypothesis": {
         "sun": -0.18362385732541497,
-        "moon": 1.9696533345795615
+        "moon": 1.9696533345795615,
+        "mean_node": 9.05133466711311,
+        "mean_apogee": 12.654774814133532,
+        "moon_latitude": -0.5718114407894079
+      },
+      "swiss_relative_angles": {
+        "moon_sun": 4.877136916547897e-09,
+        "moon_mean_node": 1.246332418568727,
+        "moon_mean_apogee": 74.00951735995636
+      },
+      "arya_relative_angles": {
+        "moon_sun": 2.1532771967821134,
+        "moon_mean_node": -5.83534891396485,
+        "moon_mean_apogee": 63.324395880402335
       },
       "arya_elongation": 2.1532771967821134,
       "swiss_tropical_elongation": 4.877136916547897e-09,
@@ -246,11 +291,26 @@
       "swiss_lahiri": {
         "sun": 66.43497732777237,
         "moon": 69.084350984207,
+        "mean_node": 64.96622751261575,
+        "mean_apogee": 352.23944783469074,
         "moon_latitude": 0.37856771664741096
       },
       "arya_minus_swiss_lahiri_hypothesis": {
         "sun": -0.18469818027176643,
-        "moon": 1.9294265824769639
+        "moon": 1.9294265824769639,
+        "mean_node": 9.051336853937642,
+        "mean_apogee": 12.654658520866633,
+        "moon_latitude": -0.6142924631874844
+      },
+      "swiss_relative_angles": {
+        "moon_sun": 2.6493736564346477,
+        "moon_mean_node": 4.118123471591275,
+        "moon_mean_apogee": 76.84490314951626
+      },
+      "arya_relative_angles": {
+        "moon_sun": 4.76349841918335,
+        "moon_mean_node": -3.003786799869431,
+        "moon_mean_apogee": 66.11967121112659
       },
       "arya_elongation": 4.76349841918335,
       "swiss_tropical_elongation": 2.6493736564346477,
