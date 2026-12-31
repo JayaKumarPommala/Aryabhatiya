@@ -1,0 +1,16 @@
+{
+  "scope":"Actual reported observing localities; three of four are locality representatives, not surveyed telescope coordinates. No private street addresses retained. Ground height unknown; use spherical Earth surface as model convention.",
+  "sites":{
+    "hays":{"locality":"Worth, Illinois, USA","lat":41.687325,"east":-87.79,"precision":"2010 Census internal latitude; rounded locality longitude, not the telescope position","coordinate_source":"https://usboundary.com/Areas/Place/Illinois/Worthvillage/169191","report":"https://alpo-astronomy.org/content/Eclipse/Reports/2026-08-28/ALPO_Lunar_Eclipse_Report_Robert_H_Hays_Jr_2025-03-14.pdf","zone":"America/Chicago","sensitivity_deg":0.1},
+    "will":{"locality":"Springfield area, Illinois, USA","lat":39.70871666666667,"east":-89.78275,"precision":"Observer report 39°42.523′ N, 89°46.965′ W; stated decimal-minute coordinates, clock/elevation accuracy unverified","coordinate_source":"https://alpo-astronomy.org/content/Eclipse/Reports/2025-03-14/2025-03-14-MttWill.pdf","report":"https://alpo-astronomy.org/content/Eclipse/Reports/2025-03-14/2025-03-14-MttWill.pdf","zone":"America/Chicago","sensitivity_deg":0.1},
+    "shanos":{"locality":"Longboat Key, Sarasota area, Florida, USA","lat":27.3911714,"east":-82.6355239,"precision":"GNIS town point; ALPO photograph overlay gives only whole-degree 27° N, 82° W; not surveyed telescope coordinates","coordinate_source":"https://edits.nationalmap.gov/apps/gaz-domestic/public/search/names/2406041","report":"https://alpo-astronomy.org/content/Eclipse/Reports/2026-03-03/2026-03-03-GrgShns.pdf","zone":"America/New_York","sensitivity_deg":0.1},
+    "teske":{"locality":"Louisville, Mississippi, USA","lat":33.1223993,"east":-89.0553576,"precision":"GNIS city point, not surveyed telescope coordinates","coordinate_source":"https://edits.nationalmap.gov/apps/gaz-domestic/public/summary/2404962","report":"https://alpo-astronomy.org/content/Eclipse/Reports/2026-08-28/DavidTeske-LETimingReport.pdf","zone":"America/Chicago","sensitivity_deg":0.1}
+  },
+  "reported_altitudes":[
+    {"source":"shanos","date":"2026-03-03","utc":"2026-03-03T08:45:00","reported_deg":40,"note":"Figure 1 caption; approximate visual/instrument altitude"},
+    {"source":"shanos","date":"2026-03-03","utc":"2026-03-03T08:44:00","reported_deg":40,"note":"Figure 1a caption"},
+    {"source":"shanos","date":"2026-03-03","utc":"2026-03-03T09:50:00","reported_deg":26,"note":"Figure 2 caption"},
+    {"source":"shanos","date":"2026-03-03","utc":"2026-03-03T11:04:00","reported_deg":10,"note":"Figure 3 caption"},
+    {"source":"shanos","date":"2026-03-03","utc":"2026-03-03T11:09:00","reported_deg":9,"note":"Figure 4 caption"}
+  ]
+}

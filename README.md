@@ -4,6 +4,8 @@ This standalone package implements the ABH_ROOT historical longitude profile of 
 
 ## Commentaries
 
+[Observer-specific lunar reconstruction](docs/LUNAR_OBSERVER.md): four recorded sites, three eclipses, local horizon and visible-cap contact geometry, and independent altitude constraints; geocentric baseline frozen.
+
 [Reverse engineering recorded lunar contacts](docs/LUNAR_OBSERVED_PHASE.md): independently reported 2025 limb contacts isolate both midpoint and duration errors, and native phase/chord inverses bound the 2026 observations. All six profiles replayed without changing baseline or constants.
 
 [Recent recorded lunar eclipses](docs/RECENT_LUNAR_OBSERVATIONS.md): all eight 2023–26 events corroborated by post-event observations; 7/8 types and 46/50 phases, exact observation-stage constraints reveal persistent late contacts. No constants or baseline changes.
