@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===444')
-    assert page.locator('#commentRows .studyCard').count()==444
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===448')
+    assert page.locator('#commentRows .studyCard').count()==448
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -315,6 +315,18 @@ def run(browser,width):
     assert len(report['entries'])==10
     assert report['eclipse_residual']['summary']['all']['hybrid_only']['matches']==146
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    go('commentary-kaliforecast')
+    assert page.locator('#commentRows .studyCard').count()==4
+    assert '12.25' in page.locator('#commentIntro').inner_text()
+    assert page.locator('#kaliForecastWindows tbody tr').count()==79
+    page.select_option('#kaliForecastMetric','node_mean_sun')
+    assert 'quadratic' in page.locator('#kaliForecastFit').inner_text()
+    page.select_option('#kaliForecastYear','all')
+    assert page.locator('#kaliForecastPhases tbody tr').count()==668
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    report=json.loads(dl.value.path().read_text())
+    assert report['kaliDriftForecast']['summary']['phase_count']==668
     go('commentary-suryadeva')
     assert page.locator('#commentRows .studyCard').count()==4
     assert page.locator('.suryadevaCase').count()==74

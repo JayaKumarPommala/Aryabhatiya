@@ -10,3 +10,6 @@ bench_arya
 
 # Local Horizons responses (parsed reference vectors are kept in evidence/)
 .aryabhatiya/horizons/
+
+# Local raw pages and Horizons response cache for the split drift experiment
+.aryabhatiya/drift_split/
