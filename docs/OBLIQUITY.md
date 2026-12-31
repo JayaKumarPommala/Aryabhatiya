@@ -164,3 +164,20 @@ epoch samples, downstream reference chronology and residuals. The local
 JSONL logs remain untracked. The source text and both existing prediction
 profiles remain unchanged. No new observer, constant, phase offset,
 secular formula or reference initialization installed.
+
+## Focused recheck after the four-case decision (74 full moons)
+
+Replayed the exact signed-cone historical baseline independently at all 74 lunar phases, logging 286 phase/minimum/contact checkpoints and 180 seasonal 6/12/24-lunation transfers. The native 24° and zero-angle representations give the same tangent margins (max checkpoint difference 4.070e−11 yojana). Native roots sealed before NASA labels and downstream mean obliquity of date (VCW 2011, 23.435770–23.436537° over the sampled phases) are evaluated. No constants or clock changed.
+
+At every trial date rotate both the native Sun and Moon by the *same* reference angle. The geocentric shadow separation depends on their common-frame dot/cross products; the axial and transverse distances, existing tangent-cone equation and true distances remain invariant under that orthogonal rotation. Repeat minima and ingress/egress searches; the maximum common-frame difference in minimized clearance is 3.638e−12 yojana, maximum contact-time difference 0.000040233 seconds (floating-point differences). All 74 classes unchanged: 70/74. This is not a new solar-obliquity law or a physical change to lunar inclination.
+
+| Date | Wrong native boundary gap (yojana) | Common reference-tilt gap (yojana) | Moon equatorial declination change at phase (arcmin) |
+|---|---:|---:|---:|
+| 2023-04-06 | −4.938522 | −4.938522 | −3.985640 |
+| 2023-05-05 | −20.616259 | −20.616259 | +10.917487 |
+| 2023-09-29 | −6.237288 | −6.237288 | +9.611772 |
+| 2024-10-17 | −57.493016 | −57.493016 | +0.376742 |
+
+A deliberately **invalid** mixed-frame negative control rotates Sun at 24° and Moon at reference mean obliquity of date. All four target errors remain and six new regressions arise (64/74). The fact that equatorial declination changes is not evidence that ecliptic vikṣepa or geometric shadow distance changes. The 24° value matters for declination, local altitude, rising/setting, gnomon readings and local visibility, not a geocentric spherical-shadow correction with fixed orbital trajectories. In a full physical modern model Earth's oblateness and atmosphere can affect the real shadow; no dependence on that orientation is part of the frozen spherical source. No new source-backed secular obliquity correction found. The earlier solar and lunar distance/latitude limitation in [the focused decision](LUNAR_FOCUS.md) remains.
+
+Reproduce: `python lunar_obliquity_focus.py > validation/lunar_obliquity_focus.json`. [Reviewed result](../validation/lunar_obliquity_focus.json). VCW date is approximate Julian epoch derived from UT; TT−UT has negligible effect on this diagnostic common rotation, whose invariance holds for any angle. No modern obliquity values inserted into native propagation. Runtime trace remains local.

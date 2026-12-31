@@ -1263,6 +1263,13 @@ function initJointSphuta(){
  $('jointPeriod').onchange=()=>{selected=0;draw()};$('jointProfile').onchange=draw;draw()
  log('commentary.jointSphutaAudit',{summary:d.summary,cases:d.cases,frozen:d.frozen_sha256,prediction:d.predictions_sha256})
 }
+finding('Calculation','Date-dependent obliquity is a common rotation, not a lunar eclipse repair','I.8 and IV.3 separate 24° apakrama and 4½° vikṣepa. Fresh signed-cone replay of all 74 lunar phases: 286 native checkpoints and 180 transfers; VCW mean obliquity of date applied to both vectors leaves 70/74 unchanged. The deliberately invalid mixed-frame control gives 64/74, six regressions and no repairs. No source constants changed.','1.8 4.2 4.3 4.30 4.39 4.40 4.41 4.42 4.46 4.48','obliquity','commentary-obliquity')
+function obliquityFocusPanel(){
+ const d=audit.lunar_obliquity_focus,s=d.summary,b='https://github.com/JayaKumarPommala/Aryabhatiya/blob/feature/aryabhatiya-sanskrit-engine/'
+ return '<h3 id="obliquityFocusHeading">Date-dependent apakrama: focused lunar recheck</h3><p>Native 24° unchanged. Independent mean obliquity of date '+fx(s.eps_range_deg[0],6)+'–'+fx(s.eps_range_deg[1],6)+'° used solely as a common coordinate rotation. '+s.phases+' lunar phases; '+s.native_checkpoints+' checkpoints; '+s.transfers+' transfers. All classifications unchanged at '+s.native_matches+'/'+s.phases+'. Maximum contact difference '+fx(s.max_common_contact_delta_sec,8)+' seconds. Deliberately invalid mixed frames: '+s.scans.invalid_mixed.matches+'/'+s.phases+'; six regressions, no repairs.</p>'+
+ table(['Date','Boundary','Native gap yojana','Common rotation gap yojana','Moon declination change ′'],d.cases.map(r=>{const e=r.expected==='none'?'penumbra':'outer';return [r.date,e,fx(r.native_edges[e].gap,6),fx(r.profiles.common_vcw.edges[e].gap,6),fx(r.declination_delta_moon_arcmin,6)]}))+
+ '<p>'+a(b+'docs/OBLIQUITY.md','Source and decision ledger')+' · '+a(b+'lunar_obliquity_focus.py','Reproduce')+' · '+a(b+'validation/lunar_obliquity_focus.json','Reviewed JSON')+'</p>'
+}
 function obliquityPanel(){
  const d=obliquityAudit,b=d.boundary,g=d.grid
  const base='https://github.com/JayaKumarPommala/Aryabhatiya/blob/feature/aryabhatiya-sanskrit-engine/'
@@ -1282,7 +1289,7 @@ function obliquityPanel(){
  '<h3>Unresolved local shadow thresholds</h3>'+table(['NASA date','NASA / native','Native edge gap yojana','Extra |β| to tangency ′','Native equinox distance °'],d.unresolved.map(r=>{const e=r.boundaries[r.expected==='none'?'penumbra':'outer'];return [r.ut.slice(0,10),r.expected+' / '+r.kind,signed(e.baseline_gap_yojana,3),signed(e.increase_abs_beta_to_boundary_arcmin,3),fx(r.native_equinox_distance_deg,3)]}))+
  '<p>'+d.season_pattern.near_count+' of '+d.season_pattern.total_lunar+' lunar phases in two native ±30° equinoctial sectors, with '+d.season_pattern.near_mismatches+' mismatches inside and '+d.season_pattern.outside_mismatches+' outside. Local tangency sensitivity is not a sufficient global correction; longitude sectors are not independently dated tropical seasons.</p>'+
  '<h3>Inspect eclipse plane and inverse threshold</h3><div class="tools"><label>Cases <select id="obliquityPeriod"><option value="unresolved">Four unresolved</option><option value="lunar">All lunar phases</option><option value="recent">2025–26</option><option value="all">2021–26</option></select></label></div><div id="obliquityRows"></div><div id="obliquityTrace" aria-live="polite"></div>'+
- lunarBoundaryPanel()+
+ lunarBoundaryPanel()+obliquityFocusPanel()+
  '<p>'+a(base+'docs/OBLIQUITY.md','Detailed source ledger')+' · '+a(base+'obliquity_audit.py','Reproducible audit')+' · '+a(base+'validation/obliquity.json','Reviewed JSON')+'</p>'
 }
 function initObliquity(){
