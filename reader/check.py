@@ -364,6 +364,8 @@ def run(browser,width):
     assert 'Recorded lunar eclipses' in page.locator('#recentRecordedHeading').inner_text()
     assert 'Reverse engineering recorded lunar contacts' in page.locator('#observedPhaseHeading').inner_text()
     assert 'Observer-specific lunar reconstruction' in page.locator('#lunarObserverHeading').inner_text()
+    assert 'Local clock, apakrama and joint contact constraints' in page.locator('#lunarFrameHeading').inner_text()
+    assert '32.294' in page.locator('#lunarFrameHeading').evaluate("e=>e.parentElement.innerText")
     assert 'Longboat Key' in page.locator('#commentIntro').inner_text()
     assert '1.533' in page.locator('#commentIntro').inner_text()
     assert '05:09:15' in page.locator('#commentIntro').inner_text()

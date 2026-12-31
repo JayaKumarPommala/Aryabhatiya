@@ -5,6 +5,7 @@ This standalone package implements the ABH_ROOT historical longitude profile of 
 ## Commentaries
 
 [Observer-specific lunar reconstruction](docs/LUNAR_OBSERVER.md): four recorded sites, three eclipses, local horizon and visible-cap contact geometry, and independent altitude constraints; geocentric baseline frozen.
+[Local clock and apakrama joint constraints](docs/LUNAR_FRAME_CLOCK.md): independently close sidereal/mean/apparent clocks and test the common time-offset interval against the reported elevations and contacts; no predictive correction.
 
 [Reverse engineering recorded lunar contacts](docs/LUNAR_OBSERVED_PHASE.md): independently reported 2025 limb contacts isolate both midpoint and duration errors, and native phase/chord inverses bound the 2026 observations. All six profiles replayed without changing baseline or constants.
 
