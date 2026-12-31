@@ -294,3 +294,14 @@ match from 648 to 650 of 668; a separate historical-only mean node/apogee
 candidate reaches 651/668 (17 remain). Neither replaces the frozen native
 engine or the sealed 2027 forecasts. All 668 classifications and case-level
 margins are published in `validation/swiss_eclipse_trace.json`.
+
+### Ujjain local validation and reverse constraints
+
+The [Ujjain residual audit](docs/SWISS_UJJAIN_AUDIT.md) checks all 668
+phases at the representative city centre: 32 supported Swiss-visible
+events, all detected by the historical mean candidate, nine extra
+predictions and one local type mismatch (658/668). Global controls do
+not repair the remaining 17; latitude-only inverse constraints obstruct
+five solar types at the frozen common-clock distances. An exhaustive
+16-mask reference diagnostic separates direction, parallax and disc
+radii effects. No source constant, baseline or 2027 forecast was changed.
