@@ -51,15 +51,18 @@ def refresh(base):
     page=replace_once(page,old('reader/commentary.js'),current('reader/commentary.js'))
     data=unpack_audit(page)
     for k,v in data.items():
-        assert v==json.loads(old('validation/'+k+'.json'))
-        assert v==json.loads(current('validation/'+k+'.json'))
+        previous=json.loads(old('validation/'+k+'.json'))
+        present=json.loads(current('validation/'+k+'.json'))
+        # A compact reader stores a verified projection of the full ledger.
+        assert isinstance(v,dict) and all(key in previous and previous[key]==value for key,value in v.items())
+        assert all(key in present and present[key]==value for key,value in v.items())
     reviewed={f.stem:json.loads(f.read_text()) for f in sorted((ROOT/'validation').glob('*.json'))}
     assert data.keys()<=reviewed.keys()
     # Large per-phase tables stay in versioned JSON; the single-file reader
     # embeds the exact metadata and summaries it renders.
-    for key in ('parameter_attribution_audit','phase_attribution_audit','clock_frame_mandocca_audit'):
+    for key in ('parameter_attribution_audit','phase_attribution_audit','clock_frame_mandocca_audit','observed_clock_apsis_audit'):
         if key in reviewed:
-            reviewed[key]={k:v for k,v in reviewed[key].items() if k!='rows'}
+            reviewed[key]={k:v for k,v in reviewed[key].items() if k not in ('rows','sites')}
     packed=pack_audit(reviewed)
     if legacy:
         start=page.index('<script>const canon=')
