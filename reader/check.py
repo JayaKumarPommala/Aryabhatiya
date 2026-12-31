@@ -67,8 +67,8 @@ def run(browser,width):
         go(f'ch{i}')
         assert page.locator('article:visible').count()==n
     go('commentaries')
-    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===448')
-    assert page.locator('#commentRows .studyCard').count()==448
+    assert page.evaluate('catalog.every(r=>studyNotes(r).length>0) && register.length===453')
+    assert page.locator('#commentRows .studyCard').count()==453
     page.fill('#commentQuery','2.5')
     assert '9,728' in page.locator('#commentRows').inner_text()
     page.select_option('#commentKind','Discrepancy')
@@ -315,6 +315,19 @@ def run(browser,width):
     assert len(report['entries'])==10
     assert report['eclipse_residual']['summary']['all']['hybrid_only']['matches']==146
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    go('commentary-swissfull')
+    assert page.locator('#commentRows .studyCard').count()==5
+    assert page.locator('#swissPlanets tbody tr').count()==10
+    assert page.locator('#swissFuturePhases tbody tr').count()==25
+    page.select_option('#swissYear','all')
+    assert page.locator('#swissPhases tbody tr').count()==668
+    page.select_option('#swissCases','wrong')
+    assert page.locator('#swissPhases tbody tr').count()==20
+    page.select_option('#swissMetric','speed')
+    assert 'Mercury' in page.locator('#swissPlanets').inner_text()
+    with page.expect_download() as dl:
+        page.click('#saveFindings')
+    assert json.loads(dl.value.path().read_text())['swissFullScale']['summary']['validation_daily']==9862
     go('commentary-kaliforecast')
     assert page.locator('#commentRows .studyCard').count()==4
     assert '12.25' in page.locator('#commentIntro').inner_text()
