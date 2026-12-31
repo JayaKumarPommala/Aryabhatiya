@@ -316,3 +316,16 @@ inversions prove a structural incompatibility with the frozen physical
 radius ratios. Native karṇa bounds and moving axial margins are published
 for all 17 global residuals. Neither control is promoted. Constants,
 baseline and the sealed 2027 forecast remain unchanged.
+
+### Lambana, avanati, lunar plane and gati
+
+[Source and Ujjain audit](docs/SWISS_PARALLAX_PLANE.md): two inclined
+plane controls regress two global classes; separate signed solar
+parallax and literal angular bimba yield unchanged 658/668 Ujjain
+classes. All 668 phases and 1,920 recurrence pairs logged. Relative
+gati MAE 0.399838°/day, bias −0.291529°/day at reference phase times.
+Reference-only latitude decomposition isolates inclination as the
+largest contribution; 199 phases exceed the source 4.5° bound.
+Inclination substitution diagnoses eight false positives but is
+not a source-authorized forecast and no constant is changed.
+Prior 651/668 global and 658/668 local, baseline and 2027 seal retained.
