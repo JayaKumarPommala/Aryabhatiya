@@ -368,6 +368,8 @@ def run(browser,width):
     assert '32.294' in page.locator('#lunarFrameHeading').evaluate("e=>e.parentElement.innerText")
     assert 'Relative gati and the four-contact constraint' in page.locator('#lunarGatiHeading').inner_text()
     assert '0.421888' in page.locator('#lunarGatiHeading').evaluate("e=>e.parentElement.innerText")
+    assert 'Pre-syzygy displacement' in page.locator('#lunarDisplacementHeading').inner_text()
+    assert '31.356' in page.locator('#lunarDisplacementHeading').evaluate("e=>e.parentElement.innerText")
     assert 'Longboat Key' in page.locator('#commentIntro').inner_text()
     assert '1.533' in page.locator('#commentIntro').inner_text()
     assert '05:09:15' in page.locator('#commentIntro').inner_text()

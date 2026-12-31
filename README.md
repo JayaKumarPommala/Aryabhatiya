@@ -277,3 +277,7 @@ Full classes remain 144/148 and recent 49/49. Twenty saturated boundary minima a
 ### Sūryadeva manuscript-apparatus and penumbral investigation
 
 [Commentaries](index.html#commentary-pipeline) · [Source analysis](docs/LUNAR_MANUSCRIPTS.md) · [Reviewed JSON](validation/lunar_manuscript.json). Five reported palm-leaf witnesses, photographed printed apparatus, independent exact epoch residues, sequential quarter manda, and proportional latitude. Six uniform profiles × 222 lunar phases. Two contemporary repairs but two regressions for the proportional reading, with three future-window regressions; no promotion. Seven false penumbral-only cases have weak normalized magnitudes, but no source-authorized threshold is found. All four contemporary discrepancies remain in the unchanged baseline. Original leaves were not directly inspected.
+
+### Pre-syzygy lunar displacement and shadow reference partition
+
+[Commentaries](index.html#commentary-pipeline) · [Source and findings](docs/LUNAR_DISPLACEMENT.md) · [Reviewed JSON](validation/lunar_displacement.json). 222 independently solved landmarks, 74 lunar phases, 180 seasonal transfers and 50 regular-vector reference controls; separates inherited phase lag, cancelling intra-lunation displacement and reference-only shadow convention. Four class discrepancies and three recorded cases remain unresolved; no constants, epoch, historical witness or baseline changed.
