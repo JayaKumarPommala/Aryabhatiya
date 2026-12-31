@@ -4,6 +4,8 @@ This standalone package implements the ABH_ROOT historical longitude profile of 
 
 ## Commentaries
 
+[Lunar gati and four-contact constraints](docs/LUNAR_GATI.md): independently trace the native relative motion and moving shadow; IV.41–42 chord iteration and conditional dual-duration inverse; no rate or constant change.
+
 [Observer-specific lunar reconstruction](docs/LUNAR_OBSERVER.md): four recorded sites, three eclipses, local horizon and visible-cap contact geometry, and independent altitude constraints; geocentric baseline frozen.
 [Local clock and apakrama joint constraints](docs/LUNAR_FRAME_CLOCK.md): independently close sidereal/mean/apparent clocks and test the common time-offset interval against the reported elevations and contacts; no predictive correction.
 
