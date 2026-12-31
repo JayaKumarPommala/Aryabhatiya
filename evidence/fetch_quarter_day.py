@@ -9,7 +9,8 @@ from diagnostics import investigation
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE='https://ssd.jpl.nasa.gov/api/horizons.api'
 SCHEDULES={'recent':('2024-11-01','2026-12-29'),
-           'transfer':('2020-11-01','2022-12-31')}
+           'transfer':('2020-11-01','2022-12-31'),
+           'middle':('2022-11-01','2025-01-01')}
 
 def fetch_one(body,start,stop):
     params=dict(format='text',COMMAND=f"'{body}'",OBJ_DATA="'NO'",MAKE_EPHEM="'YES'",
