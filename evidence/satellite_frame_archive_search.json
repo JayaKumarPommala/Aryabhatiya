@@ -43,5 +43,18 @@
     },
     "original_eclipse_products_obtained": 0,
     "satellite_measurements_compared": 0
+  },
+  "additional_search": {
+    "nasa_photojournal": {
+      "id": "PIA12158",
+      "url": "https://science.nasa.gov/photojournal/moon-mapper-looks-homeward/",
+      "finding": "NASA publishes a 22 July 2009 false-color Earth-rise image in JPEG/TIFF made by Chandrayaan-1 M3, not TMC. Its caption does not identify a shadow, exact acquisition timestamp or calibrated eclipse product."
+    },
+    "published_tmc_gallery": {
+      "url": "https://jatan.space/capturing-a-solar-eclipse-from-luna/",
+      "finding": "Secondary published gallery attributes 2009 eclipse-shadow pictures to ISRO and describes mission operations. Published illustrations are not calibrated TMC granules and do not establish individual frame timing or navigation."
+    },
+    "original_eclipse_products_obtained": 0,
+    "satellite_measurements_compared": 0
   }
 }
