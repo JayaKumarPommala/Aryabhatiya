@@ -1,0 +1,25 @@
+{
+  "scope": "Three previously identified lunar eclipses; direct reported limb contacts and timed stage constraints. No observer positions, predicted worksheet times, or NASA times used in reverse inequalities.",
+  "sources": {
+    "hays": {"url":"https://alpo-astronomy.org/content/Eclipse/Reports/2026-08-28/ALPO_Lunar_Eclipse_Report_Robert_H_Hays_Jr_2025-03-14.pdf","note":"Robert H. Hays Jr., dated 2025-03-14 on the form, p. 1. The ALPO index mislabels the linked file under August 2026; the PDF date and four telescope timings were visually verified. Times reported to five seconds; method description blank, accuracy not independently calibrated."},
+    "will": {"url":"https://alpo-astronomy.org/content/Eclipse/Reports/2025-03-14/2025-03-14-MttWill.pdf","note":"Matthew L. Will, p. 5, binocular description during totality."},
+    "shanos": {"url":"https://alpo-astronomy.org/content/Eclipse/Reports/2026-03-03/2026-03-03-GrgShns.pdf","note":"Gregory T. Shanos, figures 2/2a, 3, 4; minute-resolution image captions. Do not treat image timestamps as independently measured limb contact times."},
+    "teske": {"url":"https://alpo-astronomy.org/content/Eclipse/Reports/2026-08-28/DavidTeske-LETimingReport.pdf","note":"David Teske, observed UTC columns, not handbook predictions. Crater crossings bound whole-disc U1/U4; not direct limb contacts."}
+  },
+  "contacts":[
+    {"date":"2025-03-14","utc":"2025-03-14T05:09:15","edge":"outer","side":"first","source":"hays"},
+    {"date":"2025-03-14","utc":"2025-03-14T06:26:05","edge":"inner","side":"first","source":"hays"},
+    {"date":"2025-03-14","utc":"2025-03-14T07:31:35","edge":"inner","side":"last","source":"hays"},
+    {"date":"2025-03-14","utc":"2025-03-14T08:47:50","edge":"outer","side":"last","source":"hays"}
+  ],
+  "stages":[
+    {"date":"2025-03-14","utc":"2025-03-14T06:35:00","edge":"inner","source":"will"},
+    {"date":"2026-03-03","utc":"2026-03-03T09:50:00","edge":"outer","source":"shanos","note":"photograph caption partial phase begins"},
+    {"date":"2026-03-03","utc":"2026-03-03T11:04:00","edge":"inner","source":"shanos"},
+    {"date":"2026-03-03","utc":"2026-03-03T11:09:00","edge":"inner","source":"shanos"},
+    {"date":"2026-08-28","utc":"2026-08-28T02:50:19","edge":"outer","source":"teske","note":"Campanus immersion"},
+    {"date":"2026-08-28","utc":"2026-08-28T02:57:06","edge":"outer","source":"teske","note":"Tycho immersion"},
+    {"date":"2026-08-28","utc":"2026-08-28T05:30:09","edge":"outer","source":"teske","note":"Tycho emersion"},
+    {"date":"2026-08-28","utc":"2026-08-28T05:31:32","edge":"outer","source":"teske","note":"Censorinus emersion; latest recorded crater emersion in table"}
+  ]
+}
