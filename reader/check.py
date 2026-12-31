@@ -370,6 +370,8 @@ def run(browser,width):
     assert '0.421888' in page.locator('#lunarGatiHeading').evaluate("e=>e.parentElement.innerText")
     assert 'Pre-syzygy displacement' in page.locator('#lunarDisplacementHeading').inner_text()
     assert '31.356' in page.locator('#lunarDisplacementHeading').evaluate("e=>e.parentElement.innerText")
+    assert 'Four-case reverse-engineering decision' in page.locator('#lunarFocusHeading').inner_text()
+    assert '592 fresh native' in page.locator('#lunarFocusHeading').evaluate("e=>e.parentElement.innerText")
     assert 'Longboat Key' in page.locator('#commentIntro').inner_text()
     assert '1.533' in page.locator('#commentIntro').inner_text()
     assert '05:09:15' in page.locator('#commentIntro').inner_text()

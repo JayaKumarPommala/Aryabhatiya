@@ -281,3 +281,7 @@ Full classes remain 144/148 and recent 49/49. Twenty saturated boundary minima a
 ### Pre-syzygy lunar displacement and shadow reference partition
 
 [Commentaries](index.html#commentary-pipeline) · [Source and findings](docs/LUNAR_DISPLACEMENT.md) · [Reviewed JSON](validation/lunar_displacement.json). 222 independently solved landmarks, 74 lunar phases, 180 seasonal transfers and 50 regular-vector reference controls; separates inherited phase lag, cancelling intra-lunation displacement and reference-only shadow convention. Four class discrepancies and three recorded cases remain unresolved; no constants, epoch, historical witness or baseline changed.
+
+### Focused four-case decision — classification limitation
+
+[Commentaries](index.html#commentary-pipeline) · [Decision and source ledger](docs/LUNAR_FOCUS.md) · [Reviewed JSON](validation/lunar_focus.json). Fresh 592 native phase-profile evaluations, full reference-vector coverage of all 74 lunar cycles, exact inverse thresholds, apsis/karṇa inversion, coupled solar ratios and all seasonal transfers. Native 70/74 extended and 73/74 historical umbral, strict original 61/74 umbral. The reference controls explain all four cases but no authenticated tested native rule satisfies the no-regression gate; no repair, constants or baseline changes. This focused investigation is closed under the present evidence and constraints rather than repeating variants.
