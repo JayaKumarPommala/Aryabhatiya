@@ -366,6 +366,8 @@ def run(browser,width):
     assert 'Observer-specific lunar reconstruction' in page.locator('#lunarObserverHeading').inner_text()
     assert 'Local clock, apakrama and joint contact constraints' in page.locator('#lunarFrameHeading').inner_text()
     assert '32.294' in page.locator('#lunarFrameHeading').evaluate("e=>e.parentElement.innerText")
+    assert 'Relative gati and the four-contact constraint' in page.locator('#lunarGatiHeading').inner_text()
+    assert '0.421888' in page.locator('#lunarGatiHeading').evaluate("e=>e.parentElement.innerText")
     assert 'Longboat Key' in page.locator('#commentIntro').inner_text()
     assert '1.533' in page.locator('#commentIntro').inner_text()
     assert '05:09:15' in page.locator('#commentIntro').inner_text()
