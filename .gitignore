@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.so
+*.dylib
+*.dll
+*.o
+bench_arya
+.venv/
+.aryabhatiya/logs/
+
+# Local Horizons responses (parsed reference vectors are kept in evidence/)
+.aryabhatiya/horizons/
+
+# Local raw pages and Horizons response cache for the split drift experiment
+.aryabhatiya/drift_split/
